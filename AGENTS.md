@@ -98,6 +98,13 @@ The bundle is served from this origin rather than injected as `srcdoc` because a
 srcdoc frame has no URL, and TypeType's router throws `Invalid URL` on the first
 path route. Never go back to injecting it.
 
+`/tt.html` is verified to be the build and not the app: a host that answers every
+unknown path with `index.html` will serve this app at `/tt.html`, and framing that
+puts Fluxus inside Fluxus. The test looks for markers in the first 64 KB that only
+the bundle carries (`/typetype[A]ssets|__FLUXUS_API_[B]ASE__/` — the character classes
+matter, because this test ships inside `index.html` and a plain literal would make the
+app pass its own test), and a HEAD length under 8 MB sends it to look.
+
 Every deploy also publishes `/tt-config.json` (written by the entrypoint to `/tmp`
 and aliased, since the html directory is root-owned): `{"api": …}` or nulls. The tab
 reads it to tell "nothing configured here" from "configured, but the server did not

@@ -2261,7 +2261,7 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   const CONFIG = {
-    version: '0.12.4',
+    version: '0.12.5',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2274,6 +2274,14 @@ html[data-reduce="on"] .title{transform:none !important}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.12.5 \u2014 TypeType wins when it can',
+        date: '2026 \u00b7 fix',
+        items: [
+          ['fix', 'The tab only frames the build itself. A host that answers every unknown path with index.html was happily serving this app at /tt.html, which put Fluxus inside Fluxus; /tt.html now has to look like the 16 MB bundle, and when it does not, the tab says which file it got instead.'],
+          ['fix', 'TypeType wins whenever the server answers. A remembered \u201cembeds\u201d choice, made back when there was no server to choose against, could keep the tab off TypeType forever. The choice is now stored with the state it was made in, so an old one no longer overrides a working server.']
+        ]
+      },
       {
         version: 'v0.12.4 \u2014 when TypeType does not appear, say why',
         date: '2026 \u00b7 fix',
@@ -6680,9 +6688,15 @@ html[data-reduce="on"] .title{transform:none !important}
      Which one is true is a question for the host, asked once per page load. */
   const TT = { html: '', busy: false, error: '', size: 0, results: [], query: '', video: null, api: null, local: false, host: null, diag: '', target: null };
 
+  /* Choosing embeds is only a choice when there was something to choose from: a
+     remembered embeds from before a server existed must not keep the tab off
+     TypeType once one answers. Which is why the mode is stored with the state it
+     was chosen in. */
   const ttMode = () => {
     const saved = store.get('tt.mode', '');
-    if (saved === 'embeds' || saved === 'build') return saved;
+    const chosenWithApi = store.get('tt.mode.api', '') === '1';
+    if (saved === 'embeds') return TT.api === true && !chosenWithApi ? 'build' : 'embeds';
+    if (saved === 'build') return 'build';
     if (ttSource()) return 'build';
     return TT.api === true ? 'build' : 'embeds';
   };
@@ -6710,22 +6724,57 @@ html[data-reduce="on"] .title{transform:none !important}
     return { ok: false, note: note };
   };
 
+  /* The build marks itself in its first bytes; the app does not. A host that answers
+     every unknown path with index.html will happily serve the app at /tt.html, and
+     framing that puts Fluxus inside Fluxus. */
+  /* The character class keeps each marker from matching itself: this very function
+     ships inside index.html, so a plain literal here would make the app pass its own
+     test and we would frame Fluxus inside Fluxus. */
+  const ttLooksLikeBuild = (text) => /typetype[A]ssets|__FLUXUS_API_[B]ASE__/.test(text);
+
+  /* Read at most the head of a response: a host that ignores Range would otherwise
+     hand over the whole 16 MB bundle to answer a yes-or-no question. */
+  const ttPreview = async (res, limit = 65536) => {
+    if (!res.body || !res.body.getReader) return (await res.text()).slice(0, limit);
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let seen = '';
+    let total = 0;
+    try {
+      for (;;) {
+        const step = await reader.read();
+        if (step.done) break;
+        seen += decoder.decode(step.value, { stream: true });
+        total += step.value.byteLength;
+        if (total >= limit) break;
+      }
+    } catch (e) { /* keep what arrived */ }
+    try { reader.cancel(); } catch (e) {}
+    return seen;
+  };
+
   const ttProbeBuild = async (t) => {
-    const read = (res) => {
+    const look = async () => {
+      const res = await fetch('/tt.html', { headers: { Range: 'bytes=0-65535' }, signal: t, cache: 'no-store' });
       const type = res.headers.get('content-type') || 'no type';
-      if (res.ok && /text\/html/i.test(type)) return { ok: true, note: '/tt.html ok' };
-      return { ok: false, note: '/tt.html ' + (res.status || type) + (res.ok ? ' is ' + type : ''), again: res.status === 405 || res.status === 501 };
+      if (!res.ok) return { ok: false, note: '/tt.html ' + res.status };
+      if (!/text\/html/i.test(type)) return { ok: false, note: '/tt.html is ' + type };
+      if (ttLooksLikeBuild(await ttPreview(res))) return { ok: true, note: '/tt.html ok' };
+      return { ok: false, note: '/tt.html answered with the app, not the build' };
     };
     try {
-      const head = read(await fetch('/tt.html', { method: 'HEAD', signal: t, cache: 'no-store' }));
-      if (head.ok || !head.again) return head;
-    } catch (e) { /* fall through to a ranged GET */ }
-    // An ingress that refuses HEAD still answers a one-byte range, and the build is
-    // 15 MB, so asking for the body to read its type is not an option.
-    try {
-      const res = await fetch('/tt.html', { headers: { Range: 'bytes=0-0' }, signal: t, cache: 'no-store' });
-      return read(res);
-    } catch (e) { return { ok: false, note: '/tt.html did not answer' }; }
+      const res = await fetch('/tt.html', { method: 'HEAD', signal: t, cache: 'no-store' });
+      if (res.ok) {
+        const type = res.headers.get('content-type') || 'no type';
+        if (!/text\/html/i.test(type)) return { ok: false, note: '/tt.html is ' + type };
+        // A real bundle is ~16 MB; anything at app size needs looking into, and so
+        // does a response with no length at all.
+        if (Number(res.headers.get('content-length') || 0) >= 8 * 1048576) return { ok: true, note: '/tt.html ok' };
+        return await look();
+      }
+      if (res.status !== 405 && res.status !== 501) return { ok: false, note: '/tt.html ' + res.status };
+    } catch (e) { /* an ingress that refuses HEAD still answers a range */ }
+    try { return await look(); } catch (e) { return { ok: false, note: '/tt.html did not answer' }; }
   };
 
   function ttProbeHost(forced) {
@@ -6748,7 +6797,7 @@ html[data-reduce="on"] .title{transform:none !important}
     });
     return TT.host;
   }
-  const ttSetMode = (mode) => store.set('tt.mode', mode);
+  const ttSetMode = (mode) => { store.set('tt.mode', mode); store.set('tt.mode.api', TT.api === true ? '1' : '0'); };
   const ttHost = (url) => { try { return new URL(url).host; } catch (e) { return 'source'; } };
 
   function ttNote(text) {
@@ -6830,7 +6879,7 @@ html[data-reduce="on"] .title{transform:none !important}
     <div class="tt-need">
       <b>${stale ? 'this deploy serves no build' : 'this build needs its server'}</b>
       <p>${stale
-        ? 'The host answers <code>/api</code>, so a server is there, but nothing is served at <code>/tt.html</code>. That means this app was built before the watch build was bundled with it. Redeploy from a current image, or watch with embeds.'
+        ? 'The host answers <code>/api</code>, so a server is there, but <code>/tt.html</code> is not the watch build: either nothing is served there, or the host answers it with this app\u2019s own index.html. That deploy predates the bundled build. Redeploy from a current image, or watch with embeds.'
         : 'It is the client half of a two-part app: search, streams and comments all come from <code>/api</code>, and no page can supply that by itself. Either run a TypeType server and set <code>TT_API</code> on the deploy that serves this app, or paste the address of one below. Embeds need neither.'}</p>
       <div class="tt-need-row">
         <input id="tt-inline-src" type="url" autocomplete="off" placeholder="https://watch.example.com" aria-label="Instance url">
