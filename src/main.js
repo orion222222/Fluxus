@@ -30,7 +30,7 @@ function launchShell() {
 }
 
 const CONFIG = {
-  version: '0.12.2',
+  version: '0.12.3',
   links: {
     // TODO: swap in your permanent invite
     discord: 'https://discord.gg/',
@@ -43,6 +43,15 @@ const CONFIG = {
     help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
   },
   changelog: [
+    {
+      version: 'v0.12.3 \u2014 the tab stops guessing',
+      date: '2026 \u00b7 fix',
+      items: [
+        ['fix', 'A host with no server behind /api no longer downloads 16 MB to discover that. The build boots its own session screen and retries /api about a hundred times a second, so the tab now asks the host first and shows its card instead of mounting anything.'],
+        ['fix', 'The card reports what the host actually answered, such as /api 404 \u00b7 /tt.html 404, and its button re-asks rather than replaying a cached answer. A server that came up after the page loaded is picked up without a reload.'],
+        ['fix', 'It also tells the two failures apart: no server at all, or a server that this deploy has no build to talk to.']
+      ]
+    },
     {
       version: 'v0.12.2 \u2014 your own watch build',
       date: '2026 \u00b7 update',
@@ -4567,7 +4576,7 @@ const ttSource = () => {
    build works and is the better tab. Where it does not, the build can only park
    on its session screen after a 15 MB download, so embeds is the honest default.
    Which one is true is a question for the host, asked once per page load. */
-const TT = { html: '', busy: false, error: '', size: 0, results: [], query: '', video: null, api: null, local: false, host: null };
+const TT = { html: '', busy: false, error: '', size: 0, results: [], query: '', video: null, api: null, local: false, host: null, diag: '' };
 
 const ttMode = () => {
   const saved = store.get('tt.mode', '');
@@ -4576,20 +4585,59 @@ const ttMode = () => {
   return TT.api === true ? 'build' : 'embeds';
 };
 
-/* Two questions for the host, asked once. /api/health says whether a TypeType
-   server is proxied here; /tt.html says whether this deploy serves the build
-   itself, which matters because a frame with a real same-origin URL can route
-   (search, watch) while a srcdoc frame cannot — `new URL` throws there. */
-function ttProbeHost() {
-  if (TT.host) return TT.host;
-  const t = AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined;
-  const json = (res) => res.ok && /application\/json/i.test(res.headers.get('content-type') || '');
-  const html = (res) => res.ok && /text\/html/i.test(res.headers.get('content-type') || '');
-  // HEAD for the build: it is 15 MB, and asking for the body just to learn the
-  // content type is how the first version of this timed out and missed it.
-  const ask = (path, test, method) => fetch(path, { method: method || 'GET', signal: t }).then(test).catch(() => false);
-  TT.host = Promise.all([ask('/api/health', json), ask('/tt.html', html, 'HEAD')])
-    .then(([api, local]) => { TT.api = api; TT.local = local; return TT.api; });
+/* Two questions for the host. /api says whether a TypeType server is proxied
+   here — two paths because servers differ on whether they answer /api/health;
+   /tt.html says whether this deploy serves the build itself, which matters
+   because a frame with a real same-origin URL can route (search, watch) while a
+   srcdoc frame cannot, since `new URL` throws there. Both answers come with a
+   reason, so the card can say what the host actually replied instead of asking
+   the reader to guess. */
+const ttProbeApi = async (t) => {
+  let note = 'no server answered';
+  const codes = [];
+  for (const path of ['/api/health', '/api/instance']) {
+    try {
+      const res = await fetch(path, { signal: t, cache: 'no-store', headers: { Accept: 'application/json' } });
+      if (!res.ok) { codes.push(res.status); note = path + ' ' + res.status; continue; }
+      const body = await res.text();
+      try { JSON.parse(body); return { ok: true, note: path + ' ok' }; }
+      catch (e) { note = path + ' answered, but not json'; }
+    } catch (e) { note = path + ' did not answer'; }
+  }
+  if (codes.length === 2 && codes[0] === codes[1]) note = '/api ' + codes[0];
+  return { ok: false, note: note };
+};
+
+const ttProbeBuild = async (t) => {
+  const read = (res) => {
+    const type = res.headers.get('content-type') || 'no type';
+    if (res.ok && /text\/html/i.test(type)) return { ok: true, note: '/tt.html ok' };
+    return { ok: false, note: '/tt.html ' + (res.status || type) + (res.ok ? ' is ' + type : ''), again: res.status === 405 || res.status === 501 };
+  };
+  try {
+    const head = read(await fetch('/tt.html', { method: 'HEAD', signal: t, cache: 'no-store' }));
+    if (head.ok || !head.again) return head;
+  } catch (e) { /* fall through to a ranged GET */ }
+  // An ingress that refuses HEAD still answers a one-byte range, and the build is
+  // 15 MB, so asking for the body to read its type is not an option.
+  try {
+    const res = await fetch('/tt.html', { headers: { Range: 'bytes=0-0' }, signal: t, cache: 'no-store' });
+    return read(res);
+  } catch (e) { return { ok: false, note: '/tt.html did not answer' }; }
+};
+
+function ttProbeHost(forced) {
+  if (TT.host && !forced) return TT.host;
+  TT.api = null;
+  TT.local = false;
+  TT.diag = '';
+  const t = AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined;
+  TT.host = Promise.all([ttProbeApi(t), ttProbeBuild(t)]).then(([api, local]) => {
+    TT.api = api.ok;
+    TT.local = local.ok;
+    TT.diag = 'this host answered: ' + api.note + ' \u00b7 ' + local.note;
+    return TT.api;
+  });
   return TT.host;
 }
 const ttSetMode = (mode) => store.set('tt.mode', mode);
@@ -4659,26 +4707,32 @@ function ttWatchBoot(frame) {
     if (!/loading session/i.test(text)) { clearInterval(timer); return; }
     if (ticks < 6) return;
     clearInterval(timer);
-    ttNeedServer();
+    ttNeedServer(TT.api ? 'no-bundle' : 'no-api');
   }, 1000);
 }
 
-function ttNeedServer() {
+function ttNeedServer(kind) {
   const shell = $('#ttShell');
   if (!shell) return;
-  ttNote('needs its server');
+  // Two ways to be unprovisioned, and they need different sentences: no server at
+  // all, or a server this deploy never got a build to talk to.
+  const stale = kind === 'no-bundle';
+  ttNote(stale ? 'no build served' : 'needs its server');
   shell.innerHTML = `
     <div class="tt-need">
-      <b>this build needs its server</b>
-      <p>It is the client half of a two-part app: search, streams and comments all come from <code>/api</code> on its own origin, and a page served from a cdn has no server behind it. Point it at a host that runs the server, or watch with plain embeds until then.</p>
+      <b>${stale ? 'this deploy serves no build' : 'this build needs its server'}</b>
+      <p>${stale
+        ? 'The host answers <code>/api</code>, so a server is there, but nothing is served at <code>/tt.html</code>. That means this app was built before the watch build was bundled with it. Redeploy from a current image, or watch with embeds.'
+        : 'It is the client half of a two-part app: search, streams and comments all come from <code>/api</code>, and no page can supply that by itself. Either run a TypeType server and set <code>TT_API</code> on the deploy that serves this app, or paste the address of one below. Embeds need neither.'}</p>
       <div class="tt-need-row">
         <input id="tt-inline-src" type="url" autocomplete="off" placeholder="https://watch.example.com" aria-label="Instance url">
         <button class="btn primary" data-tt-usesrc>Use it</button>
       </div>
+      ${TT.diag ? `<p class="tt-diag">${TT.diag}</p>` : ''}
       <div class="tt-need-acts">
         <button class="btn" data-tt-embeds>${icon('play')} Watch with embeds</button>
         <button class="btn" data-tt-openbuild>Open the build</button>
-        <button class="btn" data-tt-retry>Retry</button>
+        <button class="btn" data-tt-retry>Check again</button>
       </div>
     </div>`;
   const input = $('#tt-inline-src', shell);
@@ -4693,7 +4747,10 @@ function ttNeedServer() {
   $('[data-tt-usesrc]', shell).onclick = use;
   input.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); use(); } };
   $('[data-tt-embeds]', shell).onclick = () => { ttSetMode('embeds'); renderYouTube(true); };
-  $('[data-tt-retry]', shell).onclick = () => renderYouTube(true);
+  $('[data-tt-retry]', shell).onclick = () => {
+    ttNote('asking the host…');
+    ttProbeHost(true).then(() => renderYouTube(true));
+  };
   $('[data-tt-openbuild]', shell).onclick = () => {
     const url = ttSource() || TT_URL;
     if (!window.open(url, '_blank')) toast('POPUP BLOCKED', 'err');
@@ -5010,10 +5067,18 @@ function renderYouTube(force) {
     if (!window.open(url, '_blank')) toast('POPUP BLOCKED', 'err');
   };
   if (mode === 'embeds') { ttRenderEmbeds(); return; }
-  if (src) ttMountSource();
-  else if (TT.local) ttMount();
-  else if (TT.html) ttMount();
-  else ttFetch();
+  if (src) { ttMountSource(); return; }
+  // Ask before mounting anything. A build with no server behind it boots its own
+  // session screen and retries /api about a hundred times a second, so the honest
+  // answer is the card, not a 16 MB download that leads to a broken frame.
+  if (TT.api === null) {
+    ttNote('asking the host…');
+    ttProbeHost().then(() => renderYouTube(true), () => { TT.api = false; renderYouTube(true); });
+    return;
+  }
+  if (!TT.api) { ttNeedServer('no-api'); return; }
+  if (!TT.local) { ttNeedServer('no-bundle'); return; }
+  ttMount();
 }
 
 /* ================= movies ================= */

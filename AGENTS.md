@@ -86,9 +86,12 @@ docker run -p 8080:8080 -e TT_API=https://watch.example.com/api fluxus
 bundle so its own routes (`/search`, `/watch`) resolve, and its artwork
 (`/reactions/*.webp`) fetched from the same upstream. Paths carrying a file
 extension never reach the page fallback — they used to answer with the 15 MB bundle,
-which the browser then reported as a broken image. The app asks `/api/health` once per load and opens the tab on TypeType when
-it answers json; with `TT_API` unset both `/api/` and `/tt.html` return 404 and the
-tab stays on embeds, which needs nothing behind it.
+which the browser then reported as a broken image. The app asks the host once per load and only mounts the bundle when both answers are
+yes: `/api` (health, or instance on servers that skip health) answers json, and
+`/tt.html` answers html. Anything less and it shows a card saying what the host
+replied. Do not relax that into "mount it and see": a bundle with no server behind it
+runs its own session bootstrap and retries `/api` around a hundred times a second,
+which is both a hammering problem and a tab that never settles.
 
 The bundle is served from this origin rather than injected as `srcdoc` because a
 srcdoc frame has no URL, and TypeType's router throws `Invalid URL` on the first
