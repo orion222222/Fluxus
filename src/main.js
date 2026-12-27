@@ -30,7 +30,7 @@ function launchShell() {
 }
 
 const CONFIG = {
-  version: '0.13.0',
+  version: '0.13.1',
   links: {
     // TODO: swap in your permanent invite
     discord: 'https://discord.gg/',
@@ -43,6 +43,15 @@ const CONFIG = {
     help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
   },
   changelog: [
+    {
+      version: 'v0.13.1 \u2014 one way in, and it starts at about:blank',
+      date: '2026 \u00b7 rebuild',
+      items: [
+        ['new', 'The tab opens on a live TypeType server. Every launch goes through a window created at about:blank and sent there after it opens: no referrer from Fluxus, an origin of its own for its session, and no handle back into this page.'],
+        ['fix', 'No frame and no link to the instance \u2014 the address is shown, not anchored \u2014 so about:blank is the only way in.'],
+        ['note', 'Change address still takes your own server, and it opens the same way.']
+      ]
+    },
     {
       version: 'v0.13.0 \u2014 the YouTube tab is a front door to TypeType',
       date: '2026 \u00b7 rebuild',
@@ -4565,14 +4574,17 @@ function renderBrowserPage() {
 }
 
 /* ================= youtube ================= */
-/* TypeType (github.com/TypeType-Video/TypeType) is a whole app, not a widget: a
-   web client plus its own server, and the server is what resolves streams, history
-   and playlists. No static file stands in for it, so this tab does not pretend to
-   be one. It frames the instance the deploy names — your own, self-hosted — and
-   where framing is refused it offers the door instead of a blank rectangle. */
+/* TypeType (github.com/TypeType-Video/TypeType) is a whole app: a client plus a
+   server that resolves streams, history and playlists. That server is live at the
+   address below, and this tab is only a way in.
 
-const TT_PUBLIC = 'https://watch.typetype.video';
-const TT_REPO = 'https://github.com/TypeType-Video/TypeType';
+   The way in is deliberate: no frame and no link. A window is opened at about:blank
+   and then sent to the instance, so the page it lands on got no referrer from here,
+   has an origin of its own to keep its session and storage in, and — once opener is
+   severed — cannot reach back into Fluxus. Links would give a second, worse way in,
+   so there are none: the address is shown, not anchored. */
+
+const TT_DEFAULT = 'https://p01--typer1--869sxnw6rvbd.code.run';
 
 const ttClean = (raw) => {
   const v = String(raw || '').trim();
@@ -4584,75 +4596,71 @@ const ttClean = (raw) => {
   } catch (e) { return ''; }
 };
 
-/* A deploy can name its instance at start (TT_URL, published as tt-config.json); a
-   pasted one wins over it, because the person at the screen is the one who knows
-   which server is theirs. */
-const ttUrl = () => ttClean(store.get('tt.url', '')) || ttClean(window.__TT_INSTANCE__ || '');
+/* The deploy can name an instance at start (TT_URL, published as tt-config.json) and
+   a pasted address beats it, because the person at the screen is the one who knows
+   which server is theirs. The address above is what both fall back to. */
+const ttUrl = () => ttClean(store.get('tt.url', '')) || ttClean(window.__TT_INSTANCE__ || '') || TT_DEFAULT;
 const ttHostOf = (url) => { try { return new URL(url).host; } catch (e) { return url; } };
-/* The public instance answers with x-frame-options: DENY, so a frame of it is a
-   white rectangle that looks like our bug. Known, so it is not attempted. */
-const ttFrameable = (url) => !/^(www\.)?watch\.typetype\.video$/i.test(ttHostOf(url));
 
-// The deploy's own instance arrives once at start. Read it before the tab first
-// paints, and repaint if it lands late and nobody has chosen otherwise.
+// The deploy's own instance arrives once at start; read it before the tab paints.
 fetch('/tt-config.json', { cache: 'no-store' })
   .then((res) => (res.ok ? res.json() : null))
   .then((cfg) => {
     if (!cfg || !cfg.instance) return;
     window.__TT_INSTANCE__ = String(cfg.instance);
-    if (!$('#ttFrame') && !store.get('tt.url', '') && location.hash.indexOf('#/youtube') === 0) renderYouTube(true);
+    if (!store.get('tt.url', '') && location.hash.indexOf('#/youtube') === 0) renderYouTube(true);
   })
   .catch(() => {});
 
-const ttDoor = (url) => `
+const ttOpen = (url) => {
+  const win = window.open('about:blank', 'typetype', 'popup=yes,width=1280,height=880');
+  if (!win) {
+    toast('POPUP BLOCKED · ALLOW POPUPS FOR THIS SITE', 'err');
+    return false;
+  }
+  // Severed before the jump, so the instance never gets a handle on this page.
+  try { win.opener = null; } catch (e) {}
+  try { win.location.replace(url); } catch (e) { try { win.location.href = url; } catch (e2) {} }
+  return true;
+};
+
+const ttRouter = () => `
   <div class="tt-door">
     <span class="tt-door-kicker">type type</span>
-    <h2>${url ? 'this server will not be framed' : 'the watch app runs on its own server'}</h2>
-    <p>${url
-      ? '<code>' + esc(ttHostOf(url)) + '</code> sends <code>x-frame-options: DENY</code>, so no page can show it in a frame. Open it directly, or point this tab at an instance that allows framing.'
-      : 'TypeType is a whole app, not a widget: the client here, the streams from a server. Run the project\u2019s Docker stack, then give this tab that address.'}</p>
+    <h2>opens in its own window</h2>
+    <p>TypeType keeps its session, subscriptions and stream keys in an origin of its own, so it is not embedded here and not linked either. One way in: a window that starts at <code>about:blank</code>, sent there after it opens. No referrer from this page, and no way back into it.</p>
     <div class="tt-door-acts">
-      <a class="btn" href="${esc(url || TT_PUBLIC)}" target="_blank" rel="noopener">${icon('ext')} Open ${url ? esc(ttHostOf(url)) : 'TypeType'}</a>
-      <a class="btn" href="${TT_REPO}" target="_blank" rel="noopener">${icon('ext')} The project</a>
-      <button class="btn" data-tt-source>My own server</button>
+      <button class="btn" data-tt-launch>${icon('ext')} Open TypeType</button>
+      <button class="btn" data-tt-source>Change address</button>
     </div>
+    <code class="tt-addr">${esc(ttHostOf(ttUrl()))}</code>
   </div>`;
 
 function renderYouTube(force) {
-  // A live frame is left alone, so a re-render does not restart the app mid-video.
-  if (!force && $('#ttFrame')) return;
   const url = ttUrl();
-  const framable = !!url && ttFrameable(url);
-  const note = !url ? 'not set up' : (framable ? 'framed' : 'refuses framing');
   $('#view').innerHTML = `
     <div class="tt-page">
       <div class="tt-bar">
         <span class="tt-dot"></span>
         <b>YouTube</b>
-        <span class="tt-sub">${esc(url ? ttHostOf(url) : 'type type')}</span>
-        <span class="tt-note" id="ttNote">${esc(note)}</span>
+        <span class="tt-sub">${esc(ttHostOf(url))}</span>
+        <span class="tt-note">about:blank only</span>
         <div class="tt-acts">
-          ${url ? `<button class="tt-btn" data-tt-open>${icon('ext')} Open</button>` : ''}
-          <button class="tt-btn" data-tt-source>${icon('globe')} Server</button>
-          ${framable ? `<button class="tt-btn" data-tt-reload>${icon('reload')} Reload</button>` : ''}
+          <button class="tt-btn" data-tt-launch>${icon('ext')} Open</button>
         </div>
       </div>
-      <div class="tt-shell" id="ttShell">${framable ? '' : ttDoor(url)}</div>
+      <div class="tt-shell" id="ttShell">${ttRouter()}</div>
       <div class="tt-pick" id="ttPick" hidden>
         <form class="tt-pick-form" id="ttPickForm">
           <input id="ttPickInput" type="text" spellcheck="false" autocomplete="off" placeholder="https://watch.example.com" value="${esc(url)}" aria-label="TypeType server address">
           <button class="btn" type="submit">Use it</button>
-          ${url ? '<button class="btn" type="button" data-tt-clear>Forget</button>' : ''}
+          <button class="btn" type="button" data-tt-clear>Reset</button>
         </form>
-        <small>a TypeType instance, yours. With or without <code>/api</code>: this tab only needs the front door.</small>
+        <small>an address of your own, if you run a TypeType server. It still opens the same way: about:blank first.</small>
       </div>
     </div>`;
 
-  if (framable) {
-    $('#ttShell').innerHTML = `<iframe class="tt-frame" id="ttFrame" src="${esc(url)}" title="TypeType"
-      referrerpolicy="no-referrer" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
-  }
-
+  $$('#view [data-tt-launch]').forEach((b) => { b.onclick = () => { if (!ttOpen(url)) return; toast('OPENED · ' + ttHostOf(url).toUpperCase()); }; });
   const pick = $('#ttPick');
   const openPick = () => {
     pick.hidden = false;
@@ -4666,17 +4674,8 @@ function renderYouTube(force) {
     if (!next) { toast('THAT IS NOT AN ADDRESS', 'err'); return; }
     store.set('tt.url', next);
     renderYouTube(true);
-    toast('SERVING ' + ttHostOf(next).toUpperCase());
   };
-  const clear = $('#view [data-tt-clear]');
-  if (clear) clear.onclick = () => { store.del('tt.url'); renderYouTube(true); };
-  const open = $('#view [data-tt-open]');
-  if (open) open.onclick = () => { if (!window.open(url, '_blank', 'noopener')) toast('POPUP BLOCKED', 'err'); };
-  const reload = $('#view [data-tt-reload]');
-  if (reload) reload.onclick = () => {
-    const frame = $('#ttFrame');
-    if (frame) { frame.src = frame.src; toast('RELOADED'); }
-  };
+  $('#view [data-tt-clear]').onclick = () => { store.del('tt.url'); renderYouTube(true); };
 }
 
 /* ================= movies ================= */
