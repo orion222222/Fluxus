@@ -91,10 +91,19 @@ location, because the html directory is root-owned and the server runs as uid 10
 and the tab reads it at start so a deploy opens on its own instance without anyone
 typing anything.
 
-The public instance, `watch.typetype.video`, answers `x-frame-options: DENY` and can
-never be framed. That is checked by host, not discovered by trial, so the tab shows a
-door — open it directly, or run your own — instead of a white rectangle that looks
-like our bug. A self-hosted stack does not set the header, so framing works there.
+The tab frames the instance (`TT_DEFAULT` in `src/main.js` is a live one), and "New
+tab" creates a window at about:blank and sends it there afterwards — no referrer,
+its own storage origin, and `opener` severed before the jump.
+
+The public instance, `watch.typetype.video`, answers `x-frame-options: DENY` and
+cannot be framed at all; a self-hosted stack (like `code.run` deployments) sets no
+such header. If a future default refuses framing, the frame will stay blank — check
+the header before blaming the tab.
+
+Games follow the same rule from the other side: `blankWindow()` opens about:blank and
+`openGameWindow()` writes the game into it. Nothing may build a new-tab address from
+`location.href` — this build is often previewed inside an editor, and there that
+address is the editor, which is exactly how "open in new tab" used to reopen it.
 
 To run one: the project's own stack, `scripts/install-stack.sh` in
 `github.com/TypeType-Video/TypeType`. Do not vendor its web client here; a previous
