@@ -96,9 +96,18 @@ path route. Never go back to injecting it.
 
 `vendor/typetype.html` is that bundle, 15.8 MB, MIT licensed — `typetype.LICENSE`
 sits beside it and has to stay with it. It is vendored rather than fetched at run
-time so a deploy cannot change shape because a CDN moved; the copy came from
-`orion222222/typer1` at commit `8d30e1e` (2026-12-23, reports itself as instance
-version 1.25.x). To refresh it, replace the file and update that sentence.
+time so a deploy cannot change shape because a CDN moved.
+
+It is one hand edit away from the build the owner uploaded as `typetype (2).html`
+(main, `ddd3254`): the router's `parseLocation` is given two lines that normalise
+the pathname before parsing, so a document served at `/tt.html` resolves to the
+home route instead of rendering the not-found screen. The stock router treats the
+filename as a route, which is why an unpatched copy only works when it owns `/`.
+Anything served from `/tt.html` needs that edit — the previous copy carried the same
+one plus an api-base override this build gets from `window.__FLUXUS_API_BASE__`.
+
+To refresh it: replace the file, re-apply the normalisation, check `/tt.html` renders
+home and that `/search` still works (the patch must leave real paths alone).
 
 Playback is the part an upstream owns: the build streams through that server's
 `/api/sabr/playback`, so a shared or public instance will refuse a foreign origin

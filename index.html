@@ -2257,7 +2257,7 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   const CONFIG = {
-    version: '0.12.1',
+    version: '0.12.2',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2270,6 +2270,14 @@ html[data-reduce="on"] .title{transform:none !important}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.12.2 \u2014 your own watch build',
+        date: '2026 \u00b7 update',
+        items: [
+          ['fix', 'The TypeType build that ships is now the newer copy, with the first-run storage shim that keeps it booting where storage is unavailable, and an asset map so its own artwork can be served from elsewhere.'],
+          ['fix', 'It loads from /tt.html like the one before it: the router is normalised so a document served under a filename resolves to the home route instead of the not-found screen.']
+        ]
+      },
       {
         version: 'v0.12.1 \u2014 the watch build ships with the app',
         date: '2026 \u00b7 fix',
