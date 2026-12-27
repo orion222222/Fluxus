@@ -1957,6 +1957,45 @@ textarea.code,.field-row input,.set-title,.sk-input{
 .set-pane .panel h3{font-size:11px; letter-spacing:.14em; color:var(--text-3); margin:0 0 5px}
 .set-pane .panel .hint{font-size:12.5px; line-height:1.6; margin:0 0 14px; max-width:76ch}
 
+/* The pane filters rows by hiding them, and [hidden] loses to display:flex. */
+.set-pane [hidden]{display:none !important}
+.set-rail-head{display:flex; flex-direction:column; gap:8px; padding:2px 8px 10px}
+.set-find{
+  display:flex; align-items:center; gap:7px; padding:7px 9px;
+  border:1px solid var(--hair); border-radius:10px; background:var(--pill); color:var(--dim);
+  transition:border-color .16s var(--ease), background .16s var(--ease);
+}
+.set-find .ico{width:13px; height:13px; flex:none; opacity:.75}
+.set-find input{flex:1; min-width:0; border:0; background:transparent; color:var(--ink); font-family:var(--sans); font-size:12px; outline:none}
+.set-find input::placeholder{color:var(--dim)}
+.set-find input::-webkit-search-cancel-button{filter:grayscale(1); opacity:.6}
+.set-find:focus-within{border-color:var(--hair-2); background:var(--surface-2)}
+.set-nohits{margin:0; padding:16px 18px; border:1px dashed var(--line-soft); border-radius:var(--r-lg); color:var(--dim); font-family:var(--sans); font-size:12.5px; line-height:1.5}
+
+.perf-profiles{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:0 0 10px}
+.perf-card{
+  display:flex; flex-direction:column; gap:4px; text-align:left; padding:11px 12px;
+  border:1px solid var(--hair); border-radius:12px; background:var(--glass-2); color:var(--ink); cursor:pointer;
+  transition:background .16s var(--ease), border-color .16s var(--ease);
+}
+.perf-card b{font-family:var(--sans); font-size:12.5px; font-weight:600; letter-spacing:.01em}
+.perf-card small{font-family:var(--sans); font-size:11px; line-height:1.4; color:var(--dim)}
+.perf-card:hover{background:var(--surface-2); border-color:var(--hair-2)}
+.perf-card[aria-pressed="true"]{background:var(--sel); border-color:transparent}
+.perf-card[aria-pressed="true"] b{color:var(--sel-ink)}
+.perf-card[aria-pressed="true"] small{color:rgba(18,18,18,.62)}
+.perf-current{margin:0 0 4px; font-family:var(--sans); font-size:11.5px; color:var(--dim)}
+
+.perf-stats{display:grid; grid-template-columns:repeat(auto-fit, minmax(92px, 1fr)); gap:8px; margin:2px 0 12px}
+.stat-cell{display:flex; flex-direction:column; gap:3px; padding:10px 11px; border:1px solid var(--line-soft); border-radius:10px; background:var(--pill)}
+.stat-cell b{font-family:var(--sans); font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+.stat-cell span{font-family:var(--sans); font-size:9px; letter-spacing:.11em; text-transform:uppercase; color:var(--dim)}
+
+details.disclosure{border:1px solid var(--hair); border-radius:var(--r-lg); background:var(--glass-2); padding:14px 18px}
+details.disclosure summary{cursor:pointer; font-family:var(--sans); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-2)}
+details.disclosure summary:hover{color:var(--ink)}
+details.disclosure p{margin:10px 0 0; font-size:12.5px; line-height:1.6; color:var(--dim); max-width:76ch}
+
 .settings-scope .row{border-top:1px solid var(--line-soft); padding:13px 0; gap:20px}
 .settings-scope .panel .row:first-of-type{border-top:0; padding-top:0}
 .settings-scope .panel .row:last-child{padding-bottom:0}
@@ -2027,7 +2066,11 @@ textarea.code,.field-row input,.set-title,.sk-input{
   .set-shell{grid-template-columns:1fr}
   .set-rail{position:relative; top:0; flex-direction:row; overflow-x:auto; scrollbar-width:none}
   .set-rail::-webkit-scrollbar{display:none}
-  .set-rail-head,.set-rail-foot{display:none}
+  .set-rail-head{flex-direction:row; align-items:center; gap:8px; width:100%; padding:0 0 6px}
+  .set-rail-head .eyebrow{display:none}
+  .set-find{flex:1}
+  .set-rail-foot{display:none}
+  .perf-profiles{grid-template-columns:1fr}
   .set-tab{flex:none; padding:8px 14px; border-radius:999px; width:auto}
   .set-tab small{display:none}
   .settings-scope .row{align-items:flex-start}
@@ -2214,7 +2257,7 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   const CONFIG = {
-    version: '0.10.1',
+    version: '0.11.0',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2227,6 +2270,18 @@ html[data-reduce="on"] .title{transform:none !important}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.11.0 \u2014 settings, sorted',
+        date: '2026 \u00b7 housekeeping',
+        items: [
+          ['new', 'Settings is five pages now, one job each: General for where it opens and how games launch, Appearance for what you look at, Performance for what runs, Privacy for the cloak and the data, Community for the forms. Nothing appears on two pages any more \u2014 motion used to live in three places and the default browser hid under Appearance.'],
+          ['new', 'A Performance page with three power profiles (Full, Balanced, Battery saver), a cover-wall budget of thirty, twelve or none, and a Detect button that reads this device\u2019s cores, memory and data-saver flag before suggesting one. A profile only flips the switches below it, so the page can never claim something is on when it is not.'],
+          ['new', 'The pixel field is a switch, and the theme pack is no longer fetched on start unless you want it: that was one API call and up to forty downloads on every load.'],
+          ['new', 'A live readout of this session \u2014 DOM nodes, JS heap where the browser reports it, boot time, the last route\u2019s render time, how many covers are painted \u2014 plus a Find box that filters the page you are on and names the page a setting lives on when it is elsewhere.'],
+          ['polish', 'The long "what this cannot hide" paragraph folds away behind its own heading instead of sitting in the middle of the privacy page, and the read-only "opaque links now" row is gone: the switch above it already says so.'],
+          ['polish', 'Reset settings and Wipe everything now sit together under one "on this device" heading instead of being split between General and Privacy.']
+        ]
+      },
       {
         version: 'v0.10.1 — edges filed down',
         date: '2026 \u00b7 housekeeping',
@@ -3132,6 +3187,7 @@ html[data-reduce="on"] .title{transform:none !important}
     navpos: 'left', typepair: 'arcade', bg3d: 'on',
     contrast: 'auto', reduce: 'off', lettering: 'on', frameStrict: false,
     landing: 'home', newTabGames: false, awake: false,
+    fx: 'on', artTiles: 'full', packOnStart: 'on',
     forms: { suggestions: CONFIG.forms.suggestions, help: CONFIG.forms.help }
   };
 
@@ -3525,6 +3581,7 @@ html[data-reduce="on"] .title{transform:none !important}
     root.dataset.bg3d = SETTINGS.bg3d === 'off' ? 'off' : 'on';
     root.dataset.type = TYPEPAIRS.some((t) => t.id === SETTINGS.typepair) ? SETTINGS.typepair : 'arcade';
     root.dataset.reduce = reduceMotionOn() ? 'on' : 'off';
+    root.dataset.fx = SETTINGS.fx === 'off' ? 'off' : 'on';
     renderXmasScene();
     setLettering(SETTINGS.lettering !== 'off');
     applyContrast();
@@ -3556,6 +3613,7 @@ html[data-reduce="on"] .title{transform:none !important}
     applyCloak();
     syncWake();
     syncSnow();
+    syncBg();
   }
 
   /* ---------------- keep the screen awake while playing ---------------- */
@@ -4338,8 +4396,10 @@ html[data-reduce="on"] .title{transform:none !important}
   let bgArtSeq = 0;
 
   function bgArtPicks() {
+    const want = artTileCount();
+    if (!want) return Promise.resolve([]);
     const hit = store.get(BGART_KEY, null);
-    if (hit && Array.isArray(hit.u) && hit.u.length >= 8 && Date.now() - hit.t < 24 * 3600 * 1000) return Promise.resolve(hit.u);
+    if (hit && Array.isArray(hit.u) && hit.u.length >= 8 && Date.now() - hit.t < 24 * 3600 * 1000) return Promise.resolve(hit.u.slice(0, want));
     const sources = CONFIG.stashes.filter((st) => st.covers && st.loader).slice(0, 2);
     return Promise.all(sources.map((st) => getStashGames(st).catch(() => []))).then((lists) => {
       const pool = [];
@@ -4362,8 +4422,14 @@ html[data-reduce="on"] .title{transform:none !important}
       if (layer.dataset.built) { layer.innerHTML = ''; delete layer.dataset.built; }
       return;
     }
-    if (layer.dataset.built) return;
-    layer.dataset.built = '1';
+    const want = artTileCount();
+    if (!want) {
+      bgArtSeq++;
+      if (layer.dataset.built) { layer.innerHTML = ''; delete layer.dataset.built; }
+      return;
+    }
+    if (layer.dataset.built && layer.dataset.built === String(want)) return;
+    layer.dataset.built = String(want);
     const seq = ++bgArtSeq;
     bgArtPicks().then((urls) => {
       if (seq !== bgArtSeq || SETTINGS.bg !== 'art' || !urls.length) return;
@@ -7532,24 +7598,145 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   const SET_SECTIONS = [
-    ['appearance', 'Appearance', 'Themes, type, colour, wallpaper, motion'],
-    ['general', 'General', 'Where it opens and how games launch'],
-    ['privacy', 'Privacy', 'Panic, cloak, cache and local data'],
-    ['suggestions', 'Suggestions', 'Send a game or an idea'],
-    ['help', 'Need help?', 'Broken game, dead mirror, lost save']
+    ['general', 'General', 'Start page, browser, sessions'],
+    ['appearance', 'Appearance', 'Theme, type, layout, wallpaper'],
+    ['performance', 'Performance', 'What runs, what stops, what it costs'],
+    ['privacy', 'Privacy', 'Panic, cloak, frames, local data'],
+    ['community', 'Community', 'Suggest a game, report a break']
   ];
-  // Appearance carries the most markup: themes, shape, colour, type, wallpaper, motion.
+
+  /* ---------------- performance ---------------- */
+
+  // A profile only ever sets the switches listed here, so the toggles below always
+  // tell the truth about what is actually running.
+  // Canonical booleans here, so comparing a profile against the live switches is
+  // a plain === on both sides. applyProfile translates them back to 'on'/'off'.
+  const PERF_SETS = {
+    full: { fx: true, artTiles: 'full', bg3d: true, glow: true, solid: false },
+    balanced: { fx: true, artTiles: 'light', bg3d: false, glow: true, solid: true },
+    saver: { fx: false, artTiles: 'off', bg3d: false, glow: false, solid: true, reduce: true }
+  };
+  const PERF_PROFILES = [
+    { id: 'full', name: 'Full', note: 'Thirty covers, the drifting wall, glow and frosted glass.' },
+    { id: 'balanced', name: 'Balanced', note: 'Twelve covers, no drifting wall, flat panels.' },
+    { id: 'saver', name: 'Battery saver', note: 'No covers, no pixel field, no glow. Stops the page animations too.' }
+  ];
+  const PERF_FLAGS = {
+    fx: () => SETTINGS.fx !== 'off',
+    artTiles: () => SETTINGS.artTiles || 'full',
+    bg3d: () => SETTINGS.bg3d !== 'off',
+    glow: () => SETTINGS.glow !== 'off',
+    solid: () => !!SETTINGS.solid,
+    reduce: () => SETTINGS.reduce === 'on'
+  };
+
+  function currentProfile() {
+    const ids = Object.keys(PERF_SETS);
+    for (let i = 0; i < ids.length; i++) {
+      const set = PERF_SETS[ids[i]];
+      if (Object.keys(set).every((k) => PERF_FLAGS[k]() === set[k])) return ids[i];
+    }
+    return 'custom';
+  }
+
+  function applyProfile(id) {
+    const set = PERF_SETS[id];
+    if (!set) return;
+    Object.keys(set).forEach((k) => {
+      const v = set[k];
+      if (k === 'artTiles') SETTINGS.artTiles = v;
+      else if (k === 'solid') SETTINGS.solid = !!v;
+      else SETTINGS[k] = v ? 'on' : 'off';
+    });
+    saveSettings();
+    applySettings();
+    toast('POWER: ' + id.toUpperCase());
+  }
+
+  const ART_TILE_COUNTS = { full: 30, light: 12, off: 0 };
+  const artTileCount = () => {
+    const n = ART_TILE_COUNTS[SETTINGS.artTiles];
+    return typeof n === 'number' ? n : ART_TILE_COUNTS.full;
+  };
+
+  // Measured in boot() and render(), so the readout is this session rather than a guess.
+  let bootMs = 0;
+  let lastRenderMs = 0;
+
+  function diagStats() {
+    let heap = 'n/a';
+    try {
+      const mem = performance.memory;
+      if (mem && mem.usedJSHeapSize) heap = (mem.usedJSHeapSize / 1048576).toFixed(1) + ' MB';
+    } catch (e) {}
+    return {
+      nodes: document.getElementsByTagName('*').length,
+      heap,
+      ready: bootMs ? bootMs + ' ms' : '—',
+      last: lastRenderMs ? Math.round(lastRenderMs) + ' ms' : '—',
+      covers: document.querySelectorAll('#bgArt .tile').length,
+      frames: document.querySelectorAll('iframe').length
+    };
+  }
+
+  function diagCellsHTML() {
+    const s = diagStats();
+    return [
+      ['DOM nodes', s.nodes], ['JS heap', s.heap], ['boot', s.ready],
+      ['last render', s.last], ['covers', s.covers], ['frames', s.frames]
+    ].map(([k, v]) => `<div class="stat-cell"><b>${esc(String(v))}</b><span>${esc(k)}</span></div>`).join('');
+  }
+
+  function deviceNote() {
+    const bits = [];
+    if (navigator.hardwareConcurrency) bits.push(navigator.hardwareConcurrency + ' cores');
+    if (navigator.deviceMemory) bits.push(navigator.deviceMemory + ' GB RAM');
+    let save = false;
+    try { save = !!(navigator.connection && navigator.connection.saveData); } catch (e) {}
+    bits.push(save ? 'data saver on' : 'data saver off');
+    return 'This device reports ' + bits.join(', ') + '. Detection suggests a profile; nothing is measured or sent anywhere.';
+  }
+
+  /* ---------------- panels ---------------- */
+
+  // Appearance is only what you look at. Everything that exists to save work lives
+  // under Performance, so no switch appears in two places.
   function appearancePanelHTML() {
     return `
     <div class="panel">
-      <h3>Themes</h3>
-      <p class="hint">Default and Christmas live in the file. Every other tile comes from the Themes4Fluxus repo — a <b>.json</b> in <b>themes/</b> is a skin, an image in <b>backgrounds/</b> becomes a wallpaper theme on its own. Both appear here on the next check, no rebuild.</p>
+      <h3>Theme</h3>
+      <p class="hint">Default and Christmas live in the file. Every other tile comes from the Themes4Fluxus repo — a <b>.json</b> in <b>themes/</b> is a skin, an image in <b>backgrounds/</b> is a wallpaper on its own.</p>
       <div class="theme-grid" id="themeGrid">${themeTilesHTML()}</div>
       <div class="pack-row">${themeStatusHTML()}</div>
     </div>
     <div class="panel">
-      <h3>Shape</h3>
-      <p class="hint">Corners, spacing and the furniture around the pages.</p>
+      <h3>Type &amp; colour</h3>
+      <p class="hint">The display face, and the tint used by pills, switches and the title glow.</p>
+      <div class="row">
+        <div class="r-label">Type pairing<small>Display face on top, Inter underneath.</small></div>
+        <div class="tabs" style="margin:0">
+          ${TYPEPAIRS.map((t) => `<button class="tab" data-type-opt="${t.id}" aria-selected="${(SETTINGS.typepair || 'arcade') === t.id}" title="${esc(t.note)}">${esc(t.name)}</button>`).join('')}
+        </div>
+      </div>
+      <div class="row">
+        <div class="r-label">Accent<small>Mono keeps it pure black and white.</small></div>
+        <div class="opt-grid">
+          ${ACCENTS.map((a) => `
+            <button class="opt" data-accent="${a.id}" aria-pressed="${SETTINGS.accent === a.id}">
+              <span class="dot" style="background:${a.color || 'var(--ink)'}"></span>${esc(a.name)}
+            </button>`).join('')}
+          <button class="opt" data-accent="custom" aria-pressed="${SETTINGS.accent === 'custom'}">
+            <span class="dot" style="background:${esc(SETTINGS.accentCustom)}"></span>Custom
+          </button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="r-label">Custom tint<small>Used when Custom is the accent.</small></div>
+        <input class="color-input" type="color" id="accentPick" value="${esc(SETTINGS.accentCustom)}" aria-label="Custom accent color">
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Layout</h3>
       <div class="row">
         <div class="r-label">Corners<small>Square pixel blocks or soft pills.</small></div>
         <div class="tabs" style="margin:0">
@@ -7563,67 +7750,19 @@ html[data-reduce="on"] .title{transform:none !important}
         </div>
       </div>
       <div class="row">
-        <div class="r-label">Taskbar labels<small>Icons only when this is off.</small></div>
-        <button class="switch" role="switch" data-toggle="docklabels" aria-checked="${SETTINGS.docklabels === 'on'}" aria-label="Taskbar labels"><i></i></button>
-      </div>
-      <div class="row">
-        <div class="r-label">Title glow<small>The halo behind the wordmark and page titles.</small></div>
-        <button class="switch" role="switch" data-toggle="glow" aria-checked="${SETTINGS.glow === 'on'}" aria-label="Title glow"><i></i></button>
-      </div>
-    </div>
-    <div class="panel">
-      <h3>Layout</h3>
-      <p class="hint">Where the taskbar lives, and which pair of typefaces carries the pages.</p>
-      <div class="row">
-        <div class="r-label">Taskbar<small>Left is a transparent rail. Bottom is the classic floating dock.</small></div>
+        <div class="r-label">Taskbar<small>Left is a transparent rail, bottom is the floating dock.</small></div>
         <div class="tabs" style="margin:0">
           ${[['left', 'Left rail'], ['bottom', 'Bottom']].map(([id, name]) => `<button class="tab" data-nav-opt="${id}" aria-selected="${(SETTINGS.navpos || 'left') === id}">${name}</button>`).join('')}
         </div>
       </div>
       <div class="row">
-        <div class="r-label">Type pairing<small>Display face on top, Inter underneath. Every page follows.</small></div>
-        <div class="tabs" style="margin:0">
-          ${TYPEPAIRS.map((t) => `<button class="tab" data-type-opt="${t.id}" aria-selected="${(SETTINGS.typepair || 'arcade') === t.id}" title="${esc(t.note)}">${esc(t.name)}</button>`).join('')}
-        </div>
+        <div class="r-label">Taskbar labels<small>Icons only when this is off.</small></div>
+        <button class="switch" role="switch" data-toggle="docklabels" aria-checked="${SETTINGS.docklabels === 'on'}" aria-label="Taskbar labels"><i></i></button>
       </div>
     </div>
     <div class="panel">
-      <h3>Reading &amp; motion</h3>
-      <p class="hint">How easy the small text is to read, and how much the page moves on its own. Both follow your system, and both can be forced here.</p>
-      <div class="row">
-        <div class="r-label">Boost contrast<small>${esc(contrastNote())}</small></div>
-        <button class="switch" role="switch" data-toggle="contrast" aria-checked="${contrastBoost()}" aria-label="Boost contrast"><i></i></button>
-      </div>
-      <div class="row">
-        <div class="r-label">Reduce motion<small>Stops the page fades, the card tilt, the drifting title and the pulsing dot.</small></div>
-        <button class="switch" role="switch" data-toggle="reduce" aria-checked="${reduceMotionOn()}" aria-label="Reduce motion"><i></i></button>
-      </div>
-      <div class="row">
-        <div class="r-label">House lettering<small>The house style that reshapes letters. Charming in a wordmark, rough in a paragraph, and it breaks search and copy-paste.</small></div>
-        <button class="switch" role="switch" data-toggle="lettering" aria-checked="${SETTINGS.lettering !== 'off'}" aria-label="House lettering"><i></i></button>
-      </div>
-    </div>
-    <div class="panel">
-      <h3>Colors</h3>
-      <p class="hint">A tint for the active pill, switches, tabs and the title glow. Mono keeps it pure black and white.</p>
-      <div class="opt-grid">
-        ${ACCENTS.map((a) => `
-          <button class="opt" data-accent="${a.id}" aria-pressed="${SETTINGS.accent === a.id}">
-            <span class="dot" style="background:${a.color || 'var(--ink)'}"></span>${esc(a.name)}
-          </button>`).join('')}
-        <button class="opt" data-accent="custom" aria-pressed="${SETTINGS.accent === 'custom'}">
-          <span class="dot" style="background:${esc(SETTINGS.accentCustom)}"></span>Custom
-        </button>
-      </div>
-      <div class="row">
-        <div class="r-label">Pick a custom tint<small>Used when Custom is selected.</small></div>
-        <input class="color-input" type="color" id="accentPick" value="${esc(SETTINGS.accentCustom)}" aria-label="Custom accent color">
-      </div>
-    </div>
-    <div class="panel">
-      <h3>Custom background</h3>
-      <p class="hint">Pick what sits behind every page.</p>
-      <div class="opt-grid">
+      <h3>Wallpaper</h3>
+      <div class="opt-grid" style="margin-bottom:12px">
         ${BG_MODES.map((m) => `<button class="opt" data-bgmode="${m.id}" aria-pressed="${SETTINGS.bg === m.id}">${esc(m.name)}</button>`).join('')}
       </div>
       <div class="bg-preview" id="bgPreview" style="${SETTINGS.bgImage ? `background-image:url('${esc(SETTINGS.bgImage)}')` : ''}">${SETTINGS.bgImage ? '' : 'no custom image'}</div>
@@ -7637,16 +7776,40 @@ html[data-reduce="on"] .title{transform:none !important}
         <button class="btn sm ghost" data-bgclear>${icon('trash')} Clear</button>
       </div>
       <div class="row" style="margin-top:14px">
-        <div class="r-label">Backdrop dim<small>How far the wallpaper or art wall is faded behind the UI.</small></div>
+        <div class="r-label">Backdrop dim<small>How far the wallpaper or art wall fades behind the UI.</small></div>
         <div class="tabs" style="margin:0">
           ${[35, 55, 75, 90].map((d) => `<button class="tab" data-bgdim="${d}" aria-selected="${Number(SETTINGS.bgDim) === d}">${d}%</button>`).join('')}
         </div>
       </div>
     </div>
     <div class="panel">
-      <h3>Motion</h3>
+      <h3>Effects</h3>
       <div class="row">
-        <div class="r-label">Drifting title<small>The home title slides side to side and up and down at the same time.</small></div>
+        <div class="r-label">CRT scanlines<small>A faint scanline pass over the whole arcade.</small></div>
+        <button class="switch" role="switch" data-toggle="scanlines" aria-checked="${SETTINGS.scanlines === 'on'}" aria-label="Scanlines"><i></i></button>
+      </div>
+      <div class="row">
+        <div class="r-label">Pixel cursor<small>Swaps the pointer for a chunky pixel arrow.</small></div>
+        <button class="switch" role="switch" data-toggle="cursor" aria-checked="${SETTINGS.cursor === 'pixel'}" aria-label="Pixel cursor"><i></i></button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Reading &amp; motion</h3>
+      <p class="hint">These two follow your system settings as well, so they can be forced here but never ignored.</p>
+      <div class="row">
+        <div class="r-label">Boost contrast<small>${esc(contrastNote())}</small></div>
+        <button class="switch" role="switch" data-toggle="contrast" aria-checked="${contrastBoost()}" aria-label="Boost contrast"><i></i></button>
+      </div>
+      <div class="row">
+        <div class="r-label">House lettering<small>Reshapes letters in the house style. Charming in a wordmark, rough in a paragraph, and it breaks search and copy-paste.</small></div>
+        <button class="switch" role="switch" data-toggle="lettering" aria-checked="${SETTINGS.lettering !== 'off'}" aria-label="House lettering"><i></i></button>
+      </div>
+      <div class="row">
+        <div class="r-label">Reduce motion<small>Stops the page fades, the card tilt, the drifting title and the pulsing dot.</small></div>
+        <button class="switch" role="switch" data-toggle="reduce" aria-checked="${reduceMotionOn()}" aria-label="Reduce motion"><i></i></button>
+      </div>
+      <div class="row">
+        <div class="r-label">Drifting title<small>The home wordmark slides side to side and up and down at once.</small></div>
         <button class="switch" role="switch" data-toggle="motion" aria-checked="${SETTINGS.motion === 'on'}" aria-label="Title motion"><i></i></button>
       </div>
       <div class="row">
@@ -7655,25 +7818,38 @@ html[data-reduce="on"] .title{transform:none !important}
           ${[['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']].map(([id, name]) => `<button class="tab" data-speed="${id}" aria-selected="${SETTINGS.titlespeed === id}">${name}</button>`).join('')}
         </div>
       </div>
+    </div>`;
+  }
+
+  function generalPanelHTML() {
+    return `
+    <div class="panel">
+      <h3>Start</h3>
+      <p class="hint">Where Fluxus lands when there is nothing to restore.</p>
       <div class="row">
-        <div class="r-label">Living art wall<small>The cover wall leans with the cursor and drifts in 3D.</small></div>
-        <button class="switch" role="switch" data-toggle="bg3d" aria-checked="${SETTINGS.bg3d !== 'off'}" aria-label="Living art wall"><i></i></button>
+        <div class="r-label">Landing page<small>Also the fallback when "Remember last session" is off.</small></div>
+        <div class="tabs" style="margin:0">
+          ${[['home', 'Home'], ['games', 'Games'], ['youtube', 'YouTube'], ['music', 'Music'], ['fmhy', 'FMHY']].map(([id, name]) => `<button class="tab" data-landing="${id}" aria-selected="${SETTINGS.landing === id}">${name}</button>`).join('')}
+        </div>
       </div>
       <div class="row">
-        <div class="r-label">CRT scanlines<small>A faint scanline pass over the whole arcade.</small></div>
-        <button class="switch" role="switch" data-toggle="scanlines" aria-checked="${SETTINGS.scanlines === 'on'}" aria-label="Scanlines"><i></i></button>
+        <div class="r-label">Remember last session<small>Reopens the page you were on when you come back.</small></div>
+        <button class="switch" role="switch" data-toggle="remember" aria-checked="${SETTINGS.remember}" aria-label="Remember session"><i></i></button>
       </div>
     </div>
     <div class="panel">
-      <h3>Interface</h3>
+      <h3>Playing</h3>
       <div class="row">
-        <div class="r-label">Pixel cursor<small>Swaps the pointer for a chunky pixel arrow.</small></div>
-        <button class="switch" role="switch" data-toggle="cursor" aria-checked="${SETTINGS.cursor === 'pixel'}" aria-label="Pixel cursor"><i></i></button>
+        <div class="r-label">Keep the screen awake<small>Holds a screen wake lock while a game is open, so the display does not sleep mid-run.</small></div>
+        <button class="switch" role="switch" data-toggle="awake" aria-checked="${SETTINGS.awake}" aria-label="Keep screen awake"><i></i></button>
       </div>
       <div class="row">
-        <div class="r-label">Solid dock<small>Drops the frosted glass and makes the taskbar flat.</small></div>
-        <button class="switch" role="switch" data-toggle="solid" aria-checked="${SETTINGS.solid}" aria-label="Solid dock"><i></i></button>
+        <div class="r-label">Open games in a new tab<small>Game cards launch into their own tab instead of the in-page player.</small></div>
+        <button class="switch" role="switch" data-toggle="newTabGames" aria-checked="${SETTINGS.newTabGames}" aria-label="Open games in a new tab"><i></i></button>
       </div>
+    </div>
+    <div class="panel">
+      <h3>Browser</h3>
       <div class="row">
         <div class="r-label">Default browser<small>Used every time you launch the hidden browser.</small></div>
         <div class="tabs" style="margin:0">
@@ -7682,40 +7858,70 @@ html[data-reduce="on"] .title{transform:none !important}
       </div>
     </div>`;
   }
-
-  // Landing page, launch mode and the default browser.
-  function generalPanelHTML() {
+  function performancePanelHTML() {
+    const profile = currentProfile();
+    const named = PERF_PROFILES.find((p) => p.id === profile);
     return `
     <div class="panel">
-      <h3>Where it opens</h3>
-      <p class="hint">The page Fluxus lands on when there is nothing to restore.</p>
+      <h3>Power</h3>
+      <p class="hint">One click for the expensive parts. A profile only flips the switches below, so nothing here can drift out of step with what is actually running.</p>
+      <div class="perf-profiles">
+        ${PERF_PROFILES.map((p) => `<button class="perf-card" data-power="${p.id}" aria-pressed="${profile === p.id}"><b>${esc(p.name)}</b><small>${esc(p.note)}</small></button>`).join('')}
+      </div>
+      <p class="perf-current">${named ? 'Running the ' + esc(named.name) + ' profile. Change any switch below and it becomes Custom.' : 'Custom — some switches below are set by hand.'}</p>
       <div class="row">
-        <div class="r-label">Landing page<small>Also the fallback when "Remember last session" is off.</small></div>
+        <div class="r-label">Match this device<small>${esc(deviceNote())}</small></div>
+        <button class="btn sm" data-sact="auto-perf">${icon('reload')} Detect</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>What costs what</h3>
+      <p class="hint">In order: cover images, then frosted glass, then anything that moves.</p>
+      <div class="row">
+        <div class="r-label">Cover wall<small>Thumbnails on the wall behind the pages. Twelve is a quarter of the requests.</small></div>
         <div class="tabs" style="margin:0">
-          ${[['home', 'Home'], ['games', 'Games'], ['youtube', 'YouTube'], ['music', 'Music'], ['fmhy', 'FMHY']].map(([id, name]) => `<button class="tab" data-landing="${id}" aria-selected="${SETTINGS.landing === id}">${name}</button>`).join('')}
+          ${[['full', 'Full · 30'], ['light', 'Light · 12'], ['off', 'Off']].map(([id, name]) => `<button class="tab" data-art-tiles="${id}" aria-selected="${(SETTINGS.artTiles || 'full') === id}">${name}</button>`).join('')}
         </div>
       </div>
-    </div>
-    <div class="panel">
-      <h3>Playing</h3>
-      <p class="hint">Small things that make a session less annoying.</p>
       <div class="row">
-        <div class="r-label">Keep the screen awake<small>Holds a screen wake lock while a game is open, so the display does not sleep mid-run.</small></div>
-        <button class="switch" role="switch" data-toggle="awake" aria-checked="${SETTINGS.awake}" aria-label="Keep screen awake"><i></i></button>
+        <div class="r-label">Living art wall<small>The covers lean with the cursor and drift in 3D — the largest per-frame cost on the page.</small></div>
+        <button class="switch" role="switch" data-toggle="bg3d" aria-checked="${SETTINGS.bg3d !== 'off'}" aria-label="Living art wall"><i></i></button>
       </div>
       <div class="row">
-        <div class="r-label">Open games in a new tab<small>Game cards launch straight into their own tab instead of the in-page player.</small></div>
-        <button class="switch" role="switch" data-toggle="newTabGames" aria-checked="${SETTINGS.newTabGames}" aria-label="Open games in a new tab"><i></i></button>
+        <div class="r-label">Frosted glass<small>Blur behind the dock, the rail and panels. Off paints flat surfaces instead.</small></div>
+        <button class="switch" role="switch" data-toggle="solid" aria-checked="${SETTINGS.solid}" aria-label="Frosted glass"><i></i></button>
+      </div>
+      <div class="row">
+        <div class="r-label">Title glow<small>A blurred halo behind the wordmark and page titles.</small></div>
+        <button class="switch" role="switch" data-toggle="glow" aria-checked="${SETTINGS.glow === 'on'}" aria-label="Title glow"><i></i></button>
+      </div>
+      <div class="row">
+        <div class="r-label">Pixel field<small>The drifting canvas behind everything. Off clears it and stops the loop.</small></div>
+        <button class="switch" role="switch" data-toggle="fx" aria-checked="${SETTINGS.fx !== 'off'}" aria-label="Pixel field"><i></i></button>
       </div>
     </div>
     <div class="panel">
-      <h3>Reset</h3>
-      <p class="hint">Puts every setting back to its default. Saves, playlists and the game list cache are left alone.</p>
-      <button class="btn sm" data-sact="reset-settings">${icon('reload')} Reset settings</button>
+      <h3>Speed</h3>
+      <div class="row">
+        <div class="r-label">Cache stash lists<small>Keeps game lists for six hours so stashes open instantly instead of refetching.</small></div>
+        <button class="switch" role="switch" data-toggle="cache" aria-checked="${SETTINGS.cache}" aria-label="Cache stashes"><i></i></button>
+      </div>
+      <div class="row">
+        <div class="r-label">Check for themes on start<small>One API call and up to forty downloads each time the page opens. Off means the pack is read only when you press Check now.</small></div>
+        <button class="switch" role="switch" data-toggle="packOnStart" aria-checked="${SETTINGS.packOnStart !== 'off'}" aria-label="Check for themes on start"><i></i></button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>This session</h3>
+      <p class="hint">Read from the page itself. Nothing leaves the device.</p>
+      <div class="perf-stats" id="diagGrid">${diagCellsHTML()}</div>
+      <div class="row">
+        <div class="r-label">Measure again<small>Heap is Chromium only. The rest reads in any browser.</small></div>
+        <button class="btn sm" data-sact="diag">${icon('reload')} Measure</button>
+      </div>
     </div>`;
   }
 
-  // Panic key, disguise, frame policy and everything stored on the device.
   function privacyPanelHTML() {
     let bytes = 0;
     store.keys().forEach((k) => { bytes += k.length + String(localStorage.getItem(k) || '').length; });
@@ -7723,7 +7929,7 @@ html[data-reduce="on"] .title{transform:none !important}
     return `
     <div class="panel">
       <h3>Panic button</h3>
-      <p class="hint">Slams a decoy page over the arcade and rewrites the tab title. Press the same combo again to come back.</p>
+      <p class="hint">Slams a decoy page over the arcade and rewrites the tab title. The same combo brings you back.</p>
       <div class="row">
         <div class="r-label">Enable panic<small>Works from any page, modals included.</small></div>
         <button class="switch" role="switch" data-toggle="panic" aria-checked="${SETTINGS.panic}" aria-label="Panic button"><i></i></button>
@@ -7747,13 +7953,13 @@ html[data-reduce="on"] .title{transform:none !important}
     </div>
     <div class="panel">
       <h3>Cloak tab</h3>
-      <p class="hint">Wears another site's real favicon and the tab title that goes with it, so the tab strip reads as schoolwork. Tooltips stay hidden and the status bar never names a link.</p>
+      <p class="hint">Wears another site's favicon and the tab title that goes with it. Tooltips stay hidden and the status bar never names a link.</p>
       <div class="row">
         <div class="r-label">Enable cloak<small>Applies instantly and sticks between visits.</small></div>
         <button class="switch" role="switch" data-toggle="cloak" aria-checked="${SETTINGS.cloak}" aria-label="Cloak tab"><i></i></button>
       </div>
       <div class="row">
-        <div class="r-label">Hide hover details<small>Drops tooltips and blanks the link preview, so hovering never names a site. Always on while the cloak is on.</small></div>
+        <div class="r-label">Hide hover details<small>Drops tooltips and blanks the link preview. Always on while the cloak is on.</small></div>
         <button class="switch" role="switch" data-toggle="hoverCloak" aria-checked="${SETTINGS.cloak || SETTINGS.hoverCloak}" ${SETTINGS.cloak ? 'disabled' : ''} aria-label="Hide hover details"><i></i></button>
       </div>
       <div class="row">
@@ -7772,81 +7978,87 @@ html[data-reduce="on"] .title{transform:none !important}
       </div>` : ''}
     </div>
     <div class="panel">
-      <h3>Privacy</h3>
-      <p class="hint">Everything stays on this device. No analytics, no accounts, no remote logging.</p>
-      <div class="row">
-        <div class="r-label">Cache stash lists<small>Keeps game lists for 6 hours so stashes open instantly.</small></div>
-        <button class="switch" role="switch" data-toggle="cache" aria-checked="${SETTINGS.cache}" aria-label="Cache stashes"><i></i></button>
-      </div>
-      <div class="row">
-        <div class="r-label">Remember last session<small>Restores your last opened page when you come back.</small></div>
-        <button class="switch" role="switch" data-toggle="remember" aria-checked="${SETTINGS.remember}" aria-label="Remember session"><i></i></button>
-      </div>
-      <div class="row">
-        <div class="r-label">Clear on exit<small>Wipes saves, cache and settings the next time Fluxus opens after this tab closes. Refreshing the page is not a close.</small></div>
-        <button class="switch" role="switch" data-toggle="clearExit" aria-checked="${SETTINGS.clearExit}" aria-label="Clear on exit"><i></i></button>
-      </div>
-      <div class="row">
-        <div class="r-label">Quiet history<small>Each jump replaces the last one, so the back button keeps no trail of what was opened.</small></div>
-        <button class="switch" role="switch" data-toggle="quiet" aria-checked="${SETTINGS.quiet}" aria-label="Quiet history"><i></i></button>
-      </div>
-      <div class="row">
-        <div class="r-label">Strict frame isolation<small>Frames are always sandboxed, with no referrer and no opener back to this tab. Strict also denies them this page's storage, which a few games need to keep their saves.</small></div>
-        <button class="switch" role="switch" data-toggle="frameStrict" aria-checked="${!!SETTINGS.frameStrict}" aria-label="Strict frame isolation"><i></i></button>
-      </div>
-    </div>
-    <div class="panel">
       <h3>Game pages</h3>
-      <p class="hint">A game page can wear a school name while still showing the real one inside the page.</p>
+      <p class="hint">A game page can wear a school name in the tab strip while still showing the real one inside the page.</p>
       <div class="row">
-        <div class="r-label">School titles on game pages<small>The tab strip reads a random school document — "Lab Report Draft - Google Docs" — while the player header still shows the game. Each game keeps the same name between visits.</small></div>
+        <div class="r-label">School titles on game pages<small>The tab reads a random document — "Lab Report Draft - Google Docs" — while the player header shows the game. Each game keeps the same name between visits.</small></div>
         <button class="switch" role="switch" data-toggle="gameCloak" aria-checked="${SETTINGS.gameCloak}" aria-label="School titles on game pages"><i></i></button>
       </div>
       <div class="row">
-        <div class="r-label">Hide game names in the address bar<small>Game links become short opaque codes and the map from code to game stays in this browser. Switched on automatically while the tab cloak is on.</small></div>
+        <div class="r-label">Hide game names in the address bar<small>Game links become short opaque codes and the map stays in this browser. On automatically while the tab cloak is on.</small></div>
         <button class="switch" role="switch" data-toggle="hideRoute" aria-checked="${SETTINGS.hideRoute}" aria-label="Hide game names in the address bar"><i></i></button>
       </div>
+    </div>
+    <div class="panel">
+      <h3>Frames &amp; history</h3>
       <div class="row">
-        <div class="r-label">Opaque links now<small>${hideRoutes() ? 'On — the address bar shows a code instead of a game name.' : 'Off — the address bar still spells out the game.'}</small></div>
-        <span class="stat">${hideRoutes() ? 'active' : 'off'}</span>
+        <div class="r-label">Quiet history<small>Each jump replaces the last, so the back button keeps no trail of what was opened.</small></div>
+        <button class="switch" role="switch" data-toggle="quiet" aria-checked="${SETTINGS.quiet}" aria-label="Quiet history"><i></i></button>
+      </div>
+      <div class="row">
+        <div class="r-label">Strict frame isolation<small>Frames are always sandboxed with no referrer and no opener. Strict also denies them this page's storage, which a few games need to keep their saves.</small></div>
+        <button class="switch" role="switch" data-toggle="frameStrict" aria-checked="${!!SETTINGS.frameStrict}" aria-label="Strict frame isolation"><i></i></button>
+      </div>
+      <div class="row">
+        <div class="r-label">Clear on exit<small>Wipes saves, cache and settings the next time Fluxus opens after this tab closes. A refresh is not a close.</small></div>
+        <button class="switch" role="switch" data-toggle="clearExit" aria-checked="${SETTINGS.clearExit}" aria-label="Clear on exit"><i></i></button>
       </div>
     </div>
     <div class="panel">
-      <h3>What this cannot hide</h3>
-      <p class="hint">A page can only control itself. DNS lookups, TLS names, device management agents and screen recording all sit below the browser, and no script can mask them. What Fluxus does control: no referrer is sent to the CDNs, no third-party logos or analytics are fetched, frames are sandboxed with no route back into this tab, and quiet history keeps the back button clean. Game lists, theme packs and form links are treated as untrusted input: URLs are held to http and https, theme CSS loses its import rules, and a sweep after every render strips script-bearing attributes. A theme pack still runs its own CSS, so only load packs from a repository you trust. Point the browser tab at about:blank and the tab strip shows nothing either.</p>
-    </div>
-    <div class="panel">
-      <h3>Local data</h3>
-      <p class="hint">${fmt(Math.round(bytes / 1024))} KB stored &middot; ${saves} game save${saves === 1 ? '' : 's'}</p>
-      <div class="tabs" style="margin:0">
-        <button class="btn sm" data-sact="clear-saves">Clear game saves</button>
-        <button class="btn sm" data-sact="clear-cache">Clear stash cache</button>
-        <button class="btn sm" data-sact="wipe">Wipe everything</button>
+      <h3>On this device</h3>
+      <p class="hint">${fmt(Math.round(bytes / 1024))} KB stored &middot; ${saves} game save${saves === 1 ? '' : 's'}. Everything stays local: no analytics, no accounts, no remote logging.</p>
+      <div class="row">
+        <div class="r-label">Game saves<small>Progress written by the game pages themselves.</small></div>
+        <button class="btn sm" data-sact="clear-saves">Clear saves</button>
+      </div>
+      <div class="row">
+        <div class="r-label">Stash cache<small>Game lists kept for six hours. Clearing only costs one refetch.</small></div>
+        <button class="btn sm" data-sact="clear-cache">Clear cache</button>
+      </div>
+      <div class="row">
+        <div class="r-label">Reset settings<small>Back to factory. Saves, playlists and the cache are left alone.</small></div>
+        <button class="btn sm" data-sact="reset-settings">${icon('reload')} Reset</button>
+      </div>
+      <div class="row">
+        <div class="r-label">Wipe everything<small>Settings, saves, playlists and cache. The one that cannot be undone.</small></div>
+        <button class="btn sm" data-sact="wipe">${icon('trash')} Wipe</button>
       </div>
     </div>
     <div class="panel">
       <h3>Backup</h3>
       <p class="hint">One file with everything this device remembers: settings, game saves, playlists, saved tracks and your theme choice.</p>
       <div class="row">
-        <div class="r-label">Save a copy<small>Writes a .json to your downloads. Keep it anywhere.</small></div>
+        <div class="r-label">Save a copy<small>Writes a .json to your downloads.</small></div>
         <button class="btn sm" data-sact="export-profile">${icon('doc')} Download</button>
       </div>
       <div class="row">
         <div class="r-label">Restore a copy<small>Replaces what is here now, after asking. The page reloads when it is done.</small></div>
         <button class="btn sm" data-sact="import-profile">${icon('reload')} Choose file</button>
       </div>
-    </div>`;
+    </div>
+    <details class="disclosure">
+      <summary>What this cannot hide</summary>
+      <p>A page can only control itself. DNS lookups, TLS names, device management agents and screen recording sit below the browser, and no script can mask them. What Fluxus does control: no referrer is sent to the CDNs, no third-party logos or analytics are fetched, frames are sandboxed with no route back into this tab, and quiet history keeps the back button clean. Game lists, theme packs and form links are treated as untrusted input — URLs are held to http and https, theme CSS loses its import rules, and a sweep after every render strips script-bearing attributes. A theme pack still runs its own CSS, so only load packs from a repository you trust.</p>
+    </details>`;
   }
 
   // Section dispatch. Each panel builds its own markup, so a new tab is one
   // function plus a row in SET_SECTIONS.
   function settingsPanelHTML(tab) {
-    if (tab === 'appearance') return appearancePanelHTML();
     if (tab === 'general') return generalPanelHTML();
+    if (tab === 'performance') return performancePanelHTML();
     if (tab === 'privacy') return privacyPanelHTML();
-    if (tab === 'suggestions') return formPanel('suggestions', 'Suggestions', 'Games, stashes, features — drop it in the form and it goes on the board.');
-    return formPanel('help', 'Need help?', 'Broken game, dead mirror or a save that will not load? File it in the bug form and it gets looked at.');
+    if (tab === 'community') return formPanel('suggestions', 'Suggestions', 'Games, stashes, features — drop it in the form and it goes on the board.')
+      + formPanel('help', 'Need help?', 'Broken game, dead mirror or a save that will not load? File it in the bug form and it gets looked at.');
+    return appearancePanelHTML();
   }
+
+  // Sections people linked to before the split. They still land somewhere sensible.
+  const SECTION_ALIASES = { suggestions: 'community', help: 'community', sounds: 'appearance', color: 'appearance', motion: 'appearance', data: 'performance' };
+  const normaliseSection = (id) => {
+    const key = SECTION_ALIASES[id] || id;
+    return SET_SECTIONS.some(([s]) => s === key) ? key : 'general';
+  };
 
   function settingsHTML(tab, mode) {
     const body = settingsPanelHTML(tab);
@@ -7861,12 +8073,63 @@ html[data-reduce="on"] .title{transform:none !important}
     return `
     <div class="set-shell settings-scope">
       <nav class="set-rail" aria-label="Settings sections">
-        <div class="set-rail-head"><span class="eyebrow">sections</span></div>
+        <div class="set-rail-head">
+          <span class="eyebrow">sections</span>
+          <label class="set-find">
+            ${icon('search')}
+            <input id="setFind" type="search" placeholder="Find a setting" autocomplete="off" spellcheck="false" aria-label="Find a setting" value="${esc(state.settingsFind || '')}">
+          </label>
+        </div>
         ${SET_SECTIONS.map(([id, name, desc]) => `<button class="set-tab" data-stab="${id}" aria-current="${tab === id}"><b>${esc(name)}</b><small>${esc(desc)}</small></button>`).join('')}
         <div class="set-rail-foot"><span>saves on flip</span><span>v${esc(CONFIG.version)}</span></div>
       </nav>
-      <div class="set-pane">${body}</div>
+      <div class="set-pane">${body}<p class="set-nohits" id="setNoHits" hidden></p></div>
     </div>`;
+  }
+
+  // Filters the pane in place: a row survives on its own text, a panel survives
+  // whole when its heading or hint matches. Nothing is re-rendered, so focus and
+  // scroll stay put while typing.
+  // The house lettering rewrites a to ₳ in the DOM, so both sides of the
+  // comparison are folded back before matching.
+  const unletter = (text) => String(text || '').toLowerCase().replace(/₳/g, 'a');
+
+  function filterSettings(container, raw) {
+    const pane = container.querySelector('.set-pane');
+    if (!pane) return;
+    const q = unletter(String(raw || '').trim());
+    const note = container.querySelector('#setNoHits');
+    const panels = Array.prototype.slice.call(pane.querySelectorAll('.panel'));
+    let hits = 0;
+    panels.forEach((panel) => {
+      const head = unletter(((panel.querySelector('h3') || {}).textContent || '') + ' ' + ((panel.querySelector('p.hint') || {}).textContent || ''));
+      const whole = q && head.indexOf(q) >= 0;
+      let shown = 0;
+      Array.prototype.slice.call(panel.children).forEach((child) => {
+        if (child.tagName === 'H3' || (child.tagName === 'P' && child.classList.contains('hint'))) return;
+        const hit = !q || whole || unletter(child.textContent).indexOf(q) >= 0;
+        if (child.classList.contains('row') || child.classList.contains('field-row') || child.classList.contains('opt-grid') || child.classList.contains('theme-grid') || child.classList.contains('perf-profiles') || child.classList.contains('bg-preview')) {
+          child.hidden = !!q && !hit;
+          if (!child.hidden && q) shown++;
+        }
+      });
+      const visible = !q || whole || shown > 0;
+      panel.hidden = !visible;
+      if (visible) hits++;
+    });
+    if (note) {
+      if (!q || hits) {
+        note.hidden = true;
+      } else {
+        const elsewhere = SET_SECTIONS.filter(([id]) => id !== state.settingsTab)
+          .filter(([id, name, desc]) => unletter(name + ' ' + desc + ' ' + settingsPanelHTML(id)).indexOf(q) >= 0)
+          .map(([, name]) => name);
+        note.hidden = false;
+        note.textContent = elsewhere.length
+          ? 'Nothing here. That setting lives under ' + elsewhere.join(', ') + '.'
+          : 'No setting matches "' + String(raw).trim() + '".';
+      }
+    }
   }
 
   function wireSettings(container, rerender) {
@@ -7876,12 +8139,22 @@ html[data-reduce="on"] .title{transform:none !important}
       const tab = e.target.closest('[data-stab]');
       if (tab) {
         state.settingsTab = tab.dataset.stab;
+        state.settingsFind = '';
         if (!window.__FLUX_LAUNCHED) {
           const next = '#/settings?tab=' + state.settingsTab;
           if (location.hash !== next) history.replaceState(null, '', next);
         }
         rerender();
         if ($('#settingsBody')) window.scrollTo(0, 0);
+        return;
+      }
+      const power = e.target.closest('[data-power]');
+      if (power) { applyProfile(power.dataset.power); rerender(); return; }
+      const artTiles = e.target.closest('[data-art-tiles]');
+      if (artTiles) {
+        SETTINGS.artTiles = artTiles.dataset.artTiles;
+        saveSettings(); applySettings(); rerender();
+        toast('COVER WALL: ' + artTiles.textContent.toUpperCase());
         return;
       }
       const toggle = e.target.closest('[data-toggle]');
@@ -7909,6 +8182,8 @@ html[data-reduce="on"] .title{transform:none !important}
         if (key === 'bg3d') SETTINGS.bg3d = SETTINGS.bg3d === 'off' ? 'on' : 'off';
         if (key === 'awake') SETTINGS.awake = !SETTINGS.awake;
         if (key === 'newTabGames') SETTINGS.newTabGames = !SETTINGS.newTabGames;
+        if (key === 'fx') SETTINGS.fx = SETTINGS.fx === 'off' ? 'on' : 'off';
+        if (key === 'packOnStart') SETTINGS.packOnStart = SETTINGS.packOnStart === 'off' ? 'on' : 'off';
         saveSettings(); applySettings(); rerender(); return;
       }
       const accent = e.target.closest('[data-accent]');
@@ -7993,6 +8268,23 @@ html[data-reduce="on"] .title{transform:none !important}
           return;
         }
         if (a === 'panic-now') { setPanic(true); return; }
+        if (a === 'diag') {
+          const grid = container.querySelector('#diagGrid');
+          if (grid) grid.innerHTML = diagCellsHTML();
+          toast('MEASURED');
+          return;
+        }
+        if (a === 'auto-perf') {
+          const cores = navigator.hardwareConcurrency || 8;
+          const mem = navigator.deviceMemory || 8;
+          let save = false;
+          try { save = !!(navigator.connection && navigator.connection.saveData); } catch (e) {}
+          const pick = save || mem <= 2 ? 'saver' : (cores <= 4 || mem <= 4) ? 'balanced' : 'full';
+          applyProfile(pick);
+          rerender();
+          toast('DEVICE SAYS: ' + pick.toUpperCase());
+          return;
+        }
         if (a === 'reset-settings') {
           SETTINGS = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), { forms: SETTINGS.forms });
           saveSettings(); applySettings(); renderDock();
@@ -8014,6 +8306,7 @@ html[data-reduce="on"] .title{transform:none !important}
     // the three text fields in here are one-word actions, so Enter should commit
     container.onkeydown = (e) => {
       if (e.key !== 'Enter' || !e.target.matches('input')) return;
+      if (e.target.id === 'setFind') return;
       const id = e.target.id;
       const sel = id === 'bgUrl' ? '[data-bgurl]'
         : id === 'cloakInput' ? '[data-cloak-custom]'
@@ -8021,6 +8314,17 @@ html[data-reduce="on"] .title{transform:none !important}
       const btn = sel && container.querySelector(sel);
       if (btn) { e.preventDefault(); btn.click(); }
     };
+    const find = container.querySelector('#setFind');
+    if (find) {
+      find.oninput = () => {
+        state.settingsFind = find.value;
+        filterSettings(container, find.value);
+      };
+      find.onkeydown = (e) => {
+        if (e.key === 'Escape') { find.value = ''; state.settingsFind = ''; filterSettings(container, ''); find.blur(); }
+      };
+      if (find.value) filterSettings(container, find.value);
+    }
     container.onchange = (e) => {
       const el = e.target;
       if (el.id === 'accentPick') {
@@ -8047,14 +8351,14 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   function renderSettings(tab) {
-    state.settingsTab = tab || state.settingsTab || 'appearance';
+    state.settingsTab = normaliseSection(tab || state.settingsTab || 'general');
     const view = $('#view');
     view.innerHTML = `
     <div class="page-head">
       <div>
         <div class="eyebrow">config</div>
         <h1 class="page-title">Settings</h1>
-        <p class="page-sub">Themes, colors, backgrounds, cloak and panic. Every change saves the moment you flip it.</p>
+        <p class="page-sub">Every change saves the moment you flip it.</p>
       </div>
       <span class="chip">v${CONFIG.version}</span>
     </div>
@@ -8070,7 +8374,7 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   function openSettingsModal() {
-    state.settingsTab = state.settingsTab || 'appearance';
+    state.settingsTab = normaliseSection(state.settingsTab || 'general');
     openModal({
       title: 'Settings',
       wide: true,
@@ -8110,6 +8414,7 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   function render() {
+    const started = performance.now();
     const token = ++state.token;
     const { seg, q } = parseRoute();
     const root = seg[0] || 'home';
@@ -8139,6 +8444,8 @@ html[data-reduce="on"] .title{transform:none !important}
       case 'settings': renderSettings(q.get('tab') || undefined); break;
       // #/privacy and friends are what people type; they mean the settings panel.
       case 'privacy':
+      case 'performance':
+      case 'community':
       case 'appearance':
       case 'general': renderSettings(root); break;
       case 'wiki': renderFmhy(); break;
@@ -8163,6 +8470,10 @@ html[data-reduce="on"] .title{transform:none !important}
     syncSnow();
     musPaintBar();
     musPaintMini();
+    lastRenderMs = performance.now() - started;
+    // the settings page renders its readout before its own duration is known
+    const diagGrid = document.getElementById('diagGrid');
+    if (diagGrid) diagGrid.innerHTML = diagCellsHTML();
   }
 
   /* ================= title motion ================= */
@@ -8786,6 +9097,15 @@ html[data-reduce="on"] .title{transform:none !important}
       !document.body.classList.contains('immersive');
 
     const sync = () => {
+      if (running && SETTINGS.fx === 'off') {
+        running = false;
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      if (SETTINGS.fx === 'off') {
+        ctx.clearRect(0, 0, w, h);
+        return;
+      }
       if (shouldRun()) {
         if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
         return;
@@ -9010,7 +9330,7 @@ html[data-reduce="on"] .title{transform:none !important}
     renderXmasScene();
     useThemeCache();
     applySettings();
-    refreshThemePack();
+    if (SETTINGS.packOnStart !== 'off') refreshThemePack();
     initBgField();
     initLettering();
     initBgParallax();
@@ -9023,6 +9343,7 @@ html[data-reduce="on"] .title{transform:none !important}
     if (window.__FLUX_LAUNCHED) LAUNCH_ROUTE = window.__FLUX_ROUTE || target;
     else if (!location.hash) location.replace(target);
     render();
+    bootMs = Math.round(performance.now());
   }
   window.addEventListener('hashchange', render);
   window.addEventListener('pagehide', () => {
