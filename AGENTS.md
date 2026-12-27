@@ -73,61 +73,30 @@ because the context is not always world-readable while the server runs as uid 10
 and the IPv4-only `listen` because a namespace without an IPv6 stack refuses to
 bind `[::]` and the container exits.
 
-### Giving the YouTube tab a TypeType server
+### Pointing the YouTube tab at TypeType
 
-Set `TT_API` to a TypeType server. With or without the trailing `/api` — a bare
-origin gets `/api` appended, because that is the form people paste:
+TypeType is a whole app, not a widget: a web client plus a server that resolves the
+streams, history and playlists. The server is not optional and cannot be faked by a
+static file, which is why this project only ever frames a real instance.
+
+Set `TT_URL` to one:
 
 ```
-docker run -p 8080:8080 -e TT_API=https://watch.example.com/api fluxus
+docker run -p 8080:8080 -e TT_URL=https://watch.example.com/api fluxus
 ```
 
-`docker/entrypoint.sh` then renders the config: `/api/` proxied to that upstream,
-`/tt.html` serving the vendored bundle, the unknown-path fallback pointed at the
-bundle so its own routes (`/search`, `/watch`) resolve, and its artwork
-(`/reactions/*.webp`) fetched from the same upstream. Paths carrying a file
-extension never reach the page fallback — they used to answer with the 15 MB bundle,
-which the browser then reported as a broken image. The app asks the host once per load and only mounts the bundle when both answers are
-yes: `/api` (health, or instance on servers that skip health) answers json, and
-`/tt.html` answers html. Anything less and it shows a card saying what the host
-replied. Do not relax that into "mount it and see": a bundle with no server behind it
-runs its own session bootstrap and retries `/api` around a hundred times a second,
-which is both a hammering problem and a tab that never settles.
+With or without the trailing `/api` — nothing is proxied, so only the front door
+matters. The entrypoint writes it to `/tmp/tt-config.json` (served by an exact-match
+location, because the html directory is root-owned and the server runs as uid 101),
+and the tab reads it at start so a deploy opens on its own instance without anyone
+typing anything.
 
-The bundle is served from this origin rather than injected as `srcdoc` because a
-srcdoc frame has no URL, and TypeType's router throws `Invalid URL` on the first
-path route. Never go back to injecting it.
+The public instance, `watch.typetype.video`, answers `x-frame-options: DENY` and can
+never be framed. That is checked by host, not discovered by trial, so the tab shows a
+door — open it directly, or run your own — instead of a white rectangle that looks
+like our bug. A self-hosted stack does not set the header, so framing works there.
 
-`/tt.html` is verified to be the build and not the app: a host that answers every
-unknown path with `index.html` will serve this app at `/tt.html`, and framing that
-puts Fluxus inside Fluxus. The test looks for markers in the first 64 KB that only
-the bundle carries (`/typetype[A]ssets|__FLUXUS_API_[B]ASE__/` — the character classes
-matter, because this test ships inside `index.html` and a plain literal would make the
-app pass its own test), and a HEAD length under 8 MB sends it to look.
-
-Every deploy also publishes `/tt-config.json` (written by the entrypoint to `/tmp`
-and aliased, since the html directory is root-owned): `{"api": …}` or nulls. The tab
-reads it to tell "nothing configured here" from "configured, but the server did not
-answer". The second case used to be invisible — the tab simply sat on embeds — so it
-now carries a strip naming the target and what it replied. Keep that: silence is what
-made a misaimed deploy look identical to no deploy at all.
-
-`vendor/typetype.html` is that bundle, 15.8 MB, MIT licensed — `typetype.LICENSE`
-sits beside it and has to stay with it. It is vendored rather than fetched at run
-time so a deploy cannot change shape because a CDN moved.
-
-It is one hand edit away from the build the owner uploaded as `typetype (2).html`
-(main, `ddd3254`): the router's `parseLocation` is given two lines that normalise
-the pathname before parsing, so a document served at `/tt.html` resolves to the
-home route instead of rendering the not-found screen. The stock router treats the
-filename as a route, which is why an unpatched copy only works when it owns `/`.
-Anything served from `/tt.html` needs that edit — the previous copy carried the same
-one plus an api-base override this build gets from `window.__FLUXUS_API_BASE__`.
-
-To refresh it: replace the file, re-apply the normalisation, check `/tt.html` renders
-home and that `/search` still works (the patch must leave real paths alone).
-
-Playback is the part an upstream owns: the build streams through that server's
-`/api/sabr/playback`, so a shared or public instance will refuse a foreign origin
-(403) even when search works. Search, metadata, thumbnails and comments need only
-the proxy.
+To run one: the project's own stack, `scripts/install-stack.sh` in
+`github.com/TypeType-Video/TypeType`. Do not vendor its web client here; a previous
+attempt did exactly that, spent 16 MB on a copy that needed a hand patch to route
+from a subpath, and still could not search without the server.

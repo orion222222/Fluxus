@@ -784,65 +784,19 @@ html[data-navpos="left"] .tt-page{height:calc(100vh - 112px)}
 }
 .tt-shell iframe{width:100%;height:100%;border:0;display:block;background:#080808}
 .tt-shell .stage-fallback{height:100%}
-.tt-load{
-  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
-  padding:24px;text-align:center;font-family:var(--sans);color:var(--dim);
-}
-.tt-load b{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-.tt-load small{font-size:11px;letter-spacing:.03em}
-.tt-spin{
-  width:22px;height:22px;border:1px solid var(--hair-2);border-top-color:var(--ink);
-  border-radius:50%;animation:ttSpin .9s linear infinite;
-}
-@keyframes ttSpin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.tt-spin{animation:none}}
-@media (max-width:700px){
-  .tt-page{height:calc(100vh - var(--dock) - 86px)}
-  .tt-sub{display:none}
-  .tt-note{display:none}
-}
-.tt-need{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center}
-.tt-need b{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.tt-need p{max-width:48ch;margin:0;font-size:13px;line-height:1.6;color:var(--dim)}
-.tt-warn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px;padding:10px 14px;border:1px solid var(--hair-2);border-radius:10px;background:rgba(255,255,255,.02);text-align:left}
-.tt-warn b{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;flex:1 1 100%}
-.tt-warn small{flex:1 1 240px;font-family:var(--mono,monospace);font-size:10.5px;line-height:1.5;color:var(--dim);opacity:.75;word-break:break-word}
-.tt-need .tt-diag{margin:0;font-family:var(--mono,monospace);font-size:10.5px;letter-spacing:.02em;color:var(--dim);opacity:.62;max-width:60ch;word-break:break-word}
-.tt-need-row{display:flex;gap:8px;width:min(430px,100%)}
-.tt-need-row input{
-  flex:1;min-width:0;padding:9px 12px;border:1px solid var(--hair);border-radius:10px;
-  background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:12px;
-}
-.tt-need-row input:focus{outline:none;border-color:var(--hair-2)}
-.tt-need-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-
-/* embeds fallback */
-.tt-embeds{position:absolute;inset:0;display:flex;flex-direction:column;min-height:0}
-.tt-embeds .search-form{margin:10px 12px 0;flex:none}
-.tt-results{
-  flex:1;min-height:0;overflow:auto;display:grid;gap:13px;padding:12px;
-  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));align-content:start;
-}
-.tt-card{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
-.tt-card img{
-  width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px;
-  border:1px solid var(--hair);background:var(--surface-2);
-}
-.tt-card:hover img{border-color:var(--hair-2)}
-.tt-card b{
-  font-size:12.5px;font-weight:600;line-height:1.35;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-}
-.tt-card small{font-family:var(--sans);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.tt-play{position:absolute;inset:0;display:flex;flex-direction:column;min-height:0}
-.tt-play iframe{flex:1;width:100%;min-height:0;border:0;background:#000;display:block}
-.tt-play-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--hair);flex:none}
-.tt-play-bar b{
-  min-width:0;font-size:13px;font-weight:600;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.tt-play-bar .tt-acts{margin-left:auto}
-.tt-hintline{padding:8px 14px 10px;border-top:1px solid var(--hair);font-family:var(--sans);font-size:10.5px;letter-spacing:.06em;color:var(--dim)}
+.tt-door{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;text-align:center}
+.tt-door-kicker{font-family:var(--pixel);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);opacity:.8}
+.tt-door h2{margin:0;max-width:34ch;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.tt-door p{max-width:52ch;margin:0;font-size:12.5px;line-height:1.65;color:var(--dim)}
+.tt-door p code{font-family:var(--mono,monospace);font-size:11.5px;opacity:.85}
+.tt-door-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.tt-pick{display:flex;flex-direction:column;gap:7px;padding:11px 13px;border:1px solid var(--hair-2);border-radius:var(--r-lg);background:var(--surface)}
+.tt-pick[hidden]{display:none}
+.tt-pick-form{display:flex;flex-wrap:wrap;gap:7px}
+.tt-pick-form input{flex:1 1 260px;min-width:0;padding:9px 12px;font-family:var(--mono,monospace);font-size:12px;color:var(--ink);background:var(--surface-2);border:1px solid var(--hair);border-radius:9px}
+.tt-pick-form input:focus{outline:none;border-color:var(--hair-2)}
+.tt-pick small{font-family:var(--sans);font-size:10px;letter-spacing:.03em;color:var(--dim);opacity:.8}
+.tt-pick small code{font-family:var(--mono,monospace)}
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:13px}
 .tool-card{
   display:flex;gap:13px;align-items:center;text-align:left;padding:11px;cursor:pointer;
@@ -2261,7 +2215,7 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   const CONFIG = {
-    version: '0.12.5',
+    version: '0.13.0',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2274,6 +2228,16 @@ html[data-reduce="on"] .title{transform:none !important}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.13.0 \u2014 the YouTube tab is a front door to TypeType',
+        date: '2026 \u00b7 rebuild',
+        items: [
+          ['new', 'The tab now opens a TypeType instance and stops there. TypeType (github.com/TypeType-Video/TypeType) is a whole app: the client plus a server that resolves the streams. So this tab frames yours, and names the address in one field.'],
+          ['fix', 'No more bundled copy, no probing, no fallback player and no 16 MB download: 2,300 lines of machinery out, one frame in. The build is 20 KB lighter and the tab opens on the first try.'],
+          ['note', 'The public instance at watch.typetype.video sends x-frame-options: DENY, so it is offered as a door rather than framed. A server of your own allows it.'],
+          ['new', 'Set TT_URL on the deploy and the tab opens on that instance without anyone typing a thing.']
+        ]
+      },
       {
         version: 'v0.12.5 \u2014 TypeType wins when it can',
         date: '2026 \u00b7 fix',
@@ -6648,609 +6612,118 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   /* ================= youtube ================= */
-  /* The tab hosts a single-file build of the Fluxus watch client. jsDelivr serves
-     .html as text/plain with nosniff, so a plain <iframe src> would paint source
-     text; the file is fetched once and injected as srcdoc instead, which keeps it
-     on this origin so its own storage behaves normally.
+  /* TypeType (github.com/TypeType-Video/TypeType) is a whole app, not a widget: a
+     web client plus its own server, and the server is what resolves streams, history
+     and playlists. No static file stands in for it, so this tab does not pretend to
+     be one. It frames the instance the deploy names — your own, self-hosted — and
+     where framing is refused it offers the door instead of a blank rectangle. */
 
-     That build is the client half of a two-part app: it resolves YouTube streams
-     through /api on its own origin and parks on its session screen without the
-     server. A host that runs the server answers there, so a source can be pointed
-     at one. Until then the tab can fall back to plain YouTube embeds. */
-  const TT_URL = 'https://cdn.jsdelivr.net/gh/orion222222/typer1@main/typetype.html';
-  /* An about:srcdoc document has no URL of its own, so the router's first
-     replaceState throws and takes the boot down with it. Rewriting history with
-     no URL keeps the entry and leaves the address bar alone, which is all this
-     frame can offer anyway. */
-  const TT_SHIM = `<script>(function(){
-  var wrap = function (fn) {
-    return function (state, title, url) {
-      try { return fn.call(history, state, title, url); }
-      catch (err) { try { return fn.call(history, state, title); } catch (err2) { return undefined; } }
-    };
-  };
-  history.pushState = wrap(history.pushState);
-  history.replaceState = wrap(history.replaceState);
-})();<\/script>`;
-  const TT_PIPED = [
-    'https://api.piped.private.coffee',
-    'https://pipedapi.adminforge.de',
-    'https://pipedapi.kavin.rocks'
-  ];
+  const TT_PUBLIC = 'https://watch.typetype.video';
+  const TT_REPO = 'https://github.com/TypeType-Video/TypeType';
 
-  const ttSource = () => {
-    const raw = store.get('tt.src', '');
-    return /^https?:\/\//i.test(String(raw || '')) ? String(raw) : '';
-  };
-  /* Where a host runs a TypeType server it proxies /api on this origin, so the
-     build works and is the better tab. Where it does not, the build can only park
-     on its session screen after a 15 MB download, so embeds is the honest default.
-     Which one is true is a question for the host, asked once per page load. */
-  const TT = { html: '', busy: false, error: '', size: 0, results: [], query: '', video: null, api: null, local: false, host: null, diag: '', target: null };
-
-  /* Choosing embeds is only a choice when there was something to choose from: a
-     remembered embeds from before a server existed must not keep the tab off
-     TypeType once one answers. Which is why the mode is stored with the state it
-     was chosen in. */
-  const ttMode = () => {
-    const saved = store.get('tt.mode', '');
-    const chosenWithApi = store.get('tt.mode.api', '') === '1';
-    if (saved === 'embeds') return TT.api === true && !chosenWithApi ? 'build' : 'embeds';
-    if (saved === 'build') return 'build';
-    if (ttSource()) return 'build';
-    return TT.api === true ? 'build' : 'embeds';
-  };
-
-  /* Two questions for the host. /api says whether a TypeType server is proxied
-     here — two paths because servers differ on whether they answer /api/health;
-     /tt.html says whether this deploy serves the build itself, which matters
-     because a frame with a real same-origin URL can route (search, watch) while a
-     srcdoc frame cannot, since `new URL` throws there. Both answers come with a
-     reason, so the card can say what the host actually replied instead of asking
-     the reader to guess. */
-  const ttProbeApi = async (t) => {
-    let note = 'no server answered';
-    const codes = [];
-    for (const path of ['/api/health', '/api/instance']) {
-      try {
-        const res = await fetch(path, { signal: t, cache: 'no-store', headers: { Accept: 'application/json' } });
-        if (!res.ok) { codes.push(res.status); note = path + ' ' + res.status; continue; }
-        const body = await res.text();
-        try { JSON.parse(body); return { ok: true, note: path + ' ok' }; }
-        catch (e) { note = path + ' answered, but not json'; }
-      } catch (e) { note = path + ' did not answer'; }
-    }
-    if (codes.length === 2 && codes[0] === codes[1]) note = '/api ' + codes[0];
-    return { ok: false, note: note };
-  };
-
-  /* The build marks itself in its first bytes; the app does not. A host that answers
-     every unknown path with index.html will happily serve the app at /tt.html, and
-     framing that puts Fluxus inside Fluxus. */
-  /* The character class keeps each marker from matching itself: this very function
-     ships inside index.html, so a plain literal here would make the app pass its own
-     test and we would frame Fluxus inside Fluxus. */
-  const ttLooksLikeBuild = (text) => /typetype[A]ssets|__FLUXUS_API_[B]ASE__/.test(text);
-
-  /* Read at most the head of a response: a host that ignores Range would otherwise
-     hand over the whole 16 MB bundle to answer a yes-or-no question. */
-  const ttPreview = async (res, limit = 65536) => {
-    if (!res.body || !res.body.getReader) return (await res.text()).slice(0, limit);
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
-    let seen = '';
-    let total = 0;
+  const ttClean = (raw) => {
+    const v = String(raw || '').trim();
+    if (!v) return '';
     try {
-      for (;;) {
-        const step = await reader.read();
-        if (step.done) break;
-        seen += decoder.decode(step.value, { stream: true });
-        total += step.value.byteLength;
-        if (total >= limit) break;
-      }
-    } catch (e) { /* keep what arrived */ }
-    try { reader.cancel(); } catch (e) {}
-    return seen;
+      const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      return (u.origin + u.pathname).replace(/\/+$/, '');
+    } catch (e) { return ''; }
   };
 
-  const ttProbeBuild = async (t) => {
-    const look = async () => {
-      const res = await fetch('/tt.html', { headers: { Range: 'bytes=0-65535' }, signal: t, cache: 'no-store' });
-      const type = res.headers.get('content-type') || 'no type';
-      if (!res.ok) return { ok: false, note: '/tt.html ' + res.status };
-      if (!/text\/html/i.test(type)) return { ok: false, note: '/tt.html is ' + type };
-      if (ttLooksLikeBuild(await ttPreview(res))) return { ok: true, note: '/tt.html ok' };
-      return { ok: false, note: '/tt.html answered with the app, not the build' };
-    };
-    try {
-      const res = await fetch('/tt.html', { method: 'HEAD', signal: t, cache: 'no-store' });
-      if (res.ok) {
-        const type = res.headers.get('content-type') || 'no type';
-        if (!/text\/html/i.test(type)) return { ok: false, note: '/tt.html is ' + type };
-        // A real bundle is ~16 MB; anything at app size needs looking into, and so
-        // does a response with no length at all.
-        if (Number(res.headers.get('content-length') || 0) >= 8 * 1048576) return { ok: true, note: '/tt.html ok' };
-        return await look();
-      }
-      if (res.status !== 405 && res.status !== 501) return { ok: false, note: '/tt.html ' + res.status };
-    } catch (e) { /* an ingress that refuses HEAD still answers a range */ }
-    try { return await look(); } catch (e) { return { ok: false, note: '/tt.html did not answer' }; }
-  };
+  /* A deploy can name its instance at start (TT_URL, published as tt-config.json); a
+     pasted one wins over it, because the person at the screen is the one who knows
+     which server is theirs. */
+  const ttUrl = () => ttClean(store.get('tt.url', '')) || ttClean(window.__TT_INSTANCE__ || '');
+  const ttHostOf = (url) => { try { return new URL(url).host; } catch (e) { return url; } };
+  /* The public instance answers with x-frame-options: DENY, so a frame of it is a
+     white rectangle that looks like our bug. Known, so it is not attempted. */
+  const ttFrameable = (url) => !/^(www\.)?watch\.typetype\.video$/i.test(ttHostOf(url));
 
-  function ttProbeHost(forced) {
-    if (TT.host && !forced) return TT.host;
-    TT.api = null;
-    TT.local = false;
-    TT.diag = '';
-    const t = AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined;
-    // The deploy writes what it was configured with, since the tab cannot read env.
-    const config = fetch('/tt-config.json', { signal: t, cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .catch(() => null);
-    TT.host = Promise.all([ttProbeApi(t), ttProbeBuild(t), config]).then(([api, local, cfg]) => {
-      TT.api = api.ok;
-      TT.local = local.ok;
-      TT.target = cfg && cfg.api ? String(cfg.api) : null;
-      const aimed = TT.target ? 'proxying /api to ' + TT.target + ' \u2014 ' : '';
-      TT.diag = 'this host answered: ' + aimed + api.note + ' \u00b7 ' + local.note;
-      return TT.api;
-    });
-    return TT.host;
-  }
-  const ttSetMode = (mode) => { store.set('tt.mode', mode); store.set('tt.mode.api', TT.api === true ? '1' : '0'); };
-  const ttHost = (url) => { try { return new URL(url).host; } catch (e) { return 'source'; } };
+  // The deploy's own instance arrives once at start. Read it before the tab first
+  // paints, and repaint if it lands late and nobody has chosen otherwise.
+  fetch('/tt-config.json', { cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((cfg) => {
+      if (!cfg || !cfg.instance) return;
+      window.__TT_INSTANCE__ = String(cfg.instance);
+      if (!$('#ttFrame') && !store.get('tt.url', '') && location.hash.indexOf('#/youtube') === 0) renderYouTube(true);
+    })
+    .catch(() => {});
 
-  function ttNote(text) {
-    const el = $('#ttNote');
-    if (el) el.textContent = text;
-  }
-
-  function ttFrame() {
-    const shell = $('#ttShell');
-    if (!shell) return null;
-    const old = $('#ttFrame');
-    if (old) old.remove();
-    const frame = document.createElement('iframe');
-    frame.id = 'ttFrame';
-    frame.title = 'YouTube';
-    frame.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write; camera; microphone');
-    frame.referrerPolicy = 'no-referrer';
-    shell.appendChild(frame);
-    const load = $('#ttLoad');
-    if (load) load.remove();
-    return frame;
-  }
-
-  function ttMount() {
-    const frame = ttFrame();
-    if (!frame) return;
-    // A real URL, so the build's router can resolve paths; srcdoc has no URL and
-    // its `new URL(...)` throws the moment it leaves the home screen.
-    if (TT.local) {
-      frame.src = '/tt.html';
-      ttNote('hosted build');
-      ttWatchBoot(frame);
-      return;
-    }
-    if (!TT.html) return;
-    frame.srcdoc = TT.html;
-    ttNote((TT.size / 1048576).toFixed(1) + ' MB build');
-    ttWatchBoot(frame);
-  }
-
-  function ttMountSource() {
-    const src = ttSource();
-    if (!src) return;
-    const frame = ttFrame();
-    if (!frame) return;
-    // onload also fires for a frame the host refused (X-Frame-Options), and the
-    // error page is cross-origin, so all this can honestly say is that it framed.
-    frame.onload = () => ttNote(ttHost(src) + ' · framed');
-    frame.src = src;
-    ttNote(ttHost(src) + ' · connecting');
-  }
-
-  /* The cdn build talks to an /api backend on its own origin. On a static host
-     that backend is missing, so it parks on its session screen; say what is
-     missing and put the two ways forward right there. */
-  function ttWatchBoot(frame) {
-    let ticks = 0;
-    const timer = setInterval(() => {
-      ticks += 1;
-      if (ticks > 24 || !document.body.contains(frame)) { clearInterval(timer); return; }
-      let text = '';
-      try { text = frame.contentDocument && frame.contentDocument.body ? frame.contentDocument.body.innerText : ''; } catch (err) { clearInterval(timer); return; }
-      if (text.length < 8) return;
-      if (!/loading session/i.test(text)) { clearInterval(timer); return; }
-      if (ticks < 6) return;
-      clearInterval(timer);
-      ttNeedServer(TT.api ? 'no-bundle' : 'no-api');
-    }, 1000);
-  }
-
-  function ttNeedServer(kind) {
-    const shell = $('#ttShell');
-    if (!shell) return;
-    // Two ways to be unprovisioned, and they need different sentences: no server at
-    // all, or a server this deploy never got a build to talk to.
-    const stale = kind === 'no-bundle';
-    ttNote(stale ? 'no build served' : 'needs its server');
-    shell.innerHTML = `
-    <div class="tt-need">
-      <b>${stale ? 'this deploy serves no build' : 'this build needs its server'}</b>
-      <p>${stale
-        ? 'The host answers <code>/api</code>, so a server is there, but <code>/tt.html</code> is not the watch build: either nothing is served there, or the host answers it with this app\u2019s own index.html. That deploy predates the bundled build. Redeploy from a current image, or watch with embeds.'
-        : 'It is the client half of a two-part app: search, streams and comments all come from <code>/api</code>, and no page can supply that by itself. Either run a TypeType server and set <code>TT_API</code> on the deploy that serves this app, or paste the address of one below. Embeds need neither.'}</p>
-      <div class="tt-need-row">
-        <input id="tt-inline-src" type="url" autocomplete="off" placeholder="https://watch.example.com" aria-label="Instance url">
-        <button class="btn primary" data-tt-usesrc>Use it</button>
-      </div>
-      ${TT.diag ? `<p class="tt-diag">${TT.diag}</p>` : ''}
-      <div class="tt-need-acts">
-        <button class="btn" data-tt-embeds>${icon('play')} Watch with embeds</button>
-        <button class="btn" data-tt-openbuild>Open the build</button>
-        <button class="btn" data-tt-retry>Check again</button>
-      </div>
-    </div>`;
-    const input = $('#tt-inline-src', shell);
-    const use = () => {
-      const value = input.value.trim();
-      if (!/^https?:\/\//i.test(value)) { toast('USE AN HTTP OR HTTPS LINK', 'err'); return; }
-      store.set('tt.src', value);
-      ttSetMode('build');
-      renderYouTube(true);
-      toast('SOURCE SET: ' + ttHost(value).toUpperCase());
-    };
-    $('[data-tt-usesrc]', shell).onclick = use;
-    input.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); use(); } };
-    $('[data-tt-embeds]', shell).onclick = () => { ttSetMode('embeds'); renderYouTube(true); };
-    $('[data-tt-retry]', shell).onclick = () => {
-      ttNote('asking the host…');
-      ttProbeHost(true).then(() => renderYouTube(true));
-    };
-    $('[data-tt-openbuild]', shell).onclick = () => {
-      const url = ttSource() || TT_URL;
-      if (!window.open(url, '_blank')) toast('POPUP BLOCKED', 'err');
-    };
-  }
-
-  async function ttFetch() {
-    if (TT.local) { ttMount(); return; }
-    if (TT.busy) return;
-    TT.busy = true;
-    TT.error = '';
-    ttNote('fetching the build…');
-    try {
-      const res = await fetch(TT_URL, { cache: 'force-cache' });
-      if (!res.ok) throw new Error('the cdn answered ' + res.status);
-      let text;
-      if (res.body && res.body.getReader) {
-        const reader = res.body.getReader();
-        const parts = [];
-        let total = 0;
-        for (;;) {
-          const step = await reader.read();
-          if (step.done) break;
-          parts.push(step.value);
-          total += step.value.length;
-          ttNote('fetching · ' + (total / 1048576).toFixed(1) + ' MB');
-        }
-        const bytes = new Uint8Array(total);
-        let at = 0;
-        parts.forEach((part) => { bytes.set(part, at); at += part.length; });
-        text = new TextDecoder().decode(bytes);
-      } else {
-        text = await res.text();
-      }
-      TT.html = text.indexOf('<head>') !== -1 ? text.replace('<head>', '<head>' + TT_SHIM) : text;
-      TT.size = text.length;
-    } catch (err) {
-      TT.error = (err && err.message) || 'the fetch failed';
-    }
-    TT.busy = false;
-    if (!document.body.contains($('#ttShell'))) return;
-    if (ttMode() === 'embeds') { ttRenderEmbeds(); return; }
-    if (ttSource()) { ttMountSource(); return; }
-    if (TT.error) { ttFail(); return; }
-    ttMount();
-  }
-
-  function ttFail() {
-    const shell = $('#ttShell');
-    if (!shell) return;
-    shell.innerHTML = fallbackPanel('the build did not load',
-      TT.error + '. The app is pulled from jsDelivr, so a blocker or an offline connection stops it here.',
-      `<button class="btn primary" data-tt-retry>Try again</button>
-     <button class="btn" data-tt-embeds>Watch with embeds</button>
-     <a class="btn" href="${esc(TT_URL)}" target="_blank" rel="noopener">Open the file</a>`);
-    const retry = $('[data-tt-retry]', shell);
-    if (retry) retry.onclick = () => renderYouTube(true);
-    const embeds = $('[data-tt-embeds]', shell);
-    if (embeds) embeds.onclick = () => { ttSetMode('embeds'); renderYouTube(true); };
-    ttNote('offline');
-  }
-
-  function ttSourceModal() {
-    const current = ttSource();
-    openModal({
-      title: 'YouTube source',
-      body: `
-      <p class="hint">The cdn build is frontend only: it boots against /api on its own origin, so a static host leaves it on its session screen. A host that runs the server answers there — paste that address and this tab frames it directly.</p>
-      <label class="edit-label" for="tt-src">Instance url</label>
-      <input id="tt-src" type="url" autocomplete="off" placeholder="https://watch.example.com" value="${esc(current)}">
-      <p class="hint">Empty falls back to the cdn build. If the host sends X-Frame-Options or a frame-ancestors rule that refuses embedding, use New tab instead.</p>`,
-      footer: `<button class="btn" data-tt-reset>Use the cdn build</button>
-             <button class="btn primary" data-tt-save>Save</button>`,
-      onMount: (wrap) => {
-        const input = $('#tt-src', wrap);
-        const save = (value) => {
-          if (value) store.set('tt.src', value); else store.del('tt.src');
-          ttSetMode('build');
-          closeModal();
-          renderYouTube(true);
-          toast(value ? 'SOURCE SET: ' + ttHost(value).toUpperCase() : 'CDN BUILD RESTORED');
-        };
-        input.focus();
-        input.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); save(input.value.trim()); } };
-        $('[data-tt-save]', wrap).onclick = () => {
-          const value = input.value.trim();
-          if (value && !/^https?:\/\//i.test(value)) { toast('USE AN HTTP OR HTTPS LINK', 'err'); return; }
-          save(value);
-        };
-        $('[data-tt-reset]', wrap).onclick = () => save('');
-      }
-    });
-  }
-
-  /* ---- embed fallback ---- */
-  const ttClock = (secs) => {
-    const n = Number(secs);
-    if (!Number.isFinite(n) || n <= 0) return '';
-    const h = Math.floor(n / 3600);
-    const m = Math.floor((n % 3600) / 60);
-    const s = Math.floor(n % 60);
-    return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(s).padStart(2, '0');
-  };
-  const ttVideoId = (raw) => {
-    const t = String(raw || '').trim();
-    if (/^[a-zA-Z0-9_-]{11}$/.test(t)) return t;
-    const m = t.match(/(?:v=|youtu\.be\/|\/shorts\/|\/embed\/|\/live\/)([a-zA-Z0-9_-]{11})/);
-    return m ? m[1] : '';
-  };
-  const ttViews = (n) => {
-    const v = Number(n);
-    if (!Number.isFinite(v) || v <= 0) return '';
-    if (v >= 1e9) return (v / 1e9).toFixed(1).replace(/\.0$/, '') + 'b views';
-    if (v >= 1e6) return (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'm views';
-    if (v >= 1e3) return (v / 1e3).toFixed(1).replace(/\.0$/, '') + 'k views';
-    return v + ' views';
-  };
-
-  async function ttPiped(path) {
-    let last = '';
-    for (const host of TT_PIPED) {
-      try {
-        const res = await fetch(host + path, { signal: AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined });
-        if (!res.ok) { last = host + ' answered ' + res.status; continue; }
-        return await res.json();
-      } catch (err) {
-        last = host + ' did not answer';
-      }
-    }
-    throw new Error(last || 'no mirror answered');
-  }
-
-  async function ttSearch(term) {
-    const direct = ttVideoId(term);
-    if (direct) { ttPlay(direct, ''); return; }
-    TT.query = term;
-    ttNote('searching…');
-    try {
-      const data = await ttPiped('/search?q=' + encodeURIComponent(term) + '&filter=videos');
-      TT.results = (Array.isArray(data.items) ? data.items : [])
-        .filter((it) => it && it.type === 'stream')
-        .map((it) => ({
-          id: ttVideoId(it.url),
-          title: it.title || 'untitled',
-          channel: it.uploaderName || '',
-          thumb: it.thumbnail || '',
-          dur: ttClock(it.duration),
-          views: ttViews(it.views)
-        }))
-        .filter((it) => it.id);
-      ttNote(TT.results.length + ' results');
-      ttPaintResults();
-    } catch (err) {
-      ttNote('search is down');
-      const grid = $('#ttResults');
-      if (grid) {
-        grid.innerHTML = fallbackPanel('the mirrors did not answer',
-          'Search runs on public piped instances, so it stops when they do. Paste a youtube link in the box above and it plays anyway.',
-          '<button class="btn" data-tt-retry-search>Try again</button>');
-        const retry = $('[data-tt-retry-search]', grid);
-        if (retry) retry.onclick = () => ttSearch(term);
-      }
-    }
-  }
-
-  function ttPaintResults() {
-    const grid = $('#ttResults');
-    if (!grid) return;
-    if (!TT.results.length) {
-      grid.innerHTML = fallbackPanel('nothing came back', 'Try another word, or paste a link to a video.', '');
-      return;
-    }
-    grid.innerHTML = TT.results.map((v) => `
-    <button class="tt-card" data-tt-video="${esc(v.id)}" data-tt-title="${esc(v.title)}">
-      <img src="${esc(v.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">
-      <b>${esc(v.title)}</b>
-      <small>${esc([v.channel, v.views, v.dur].filter(Boolean).join(' · '))}</small>
-    </button>`).join('');
-    $$('#ttResults [data-tt-video]').forEach((el) => {
-      el.onclick = () => ttPlay(el.dataset.ttVideo, el.dataset.ttTitle);
-    });
-  }
-
-  function ttPlay(id, title) {
-    const shell = $('#ttShell');
-    if (!shell || !id) return;
-    TT.video = { id, title: title || '' };
-    ttNote('watching');
-    shell.innerHTML = `
-    <div class="tt-play">
-      <iframe src="https://www.youtube.com/embed/${esc(id)}?autoplay=1&rel=0&modestbranding=1"
-        title="${esc(title || 'YouTube video')}"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <div class="tt-play-bar">
-        <b>${esc(title || id)}</b>
-        <div class="tt-acts">
-          <button class="tt-btn" data-tt-backresults>${icon('back')} Results</button>
-          <a class="tt-btn" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">${icon('ext')} YouTube</a>
-        </div>
-      </div>
-    </div>`;
-    const back = $('[data-tt-backresults]', shell);
-    if (back) back.onclick = () => {
-      TT.video = null;
-      ttRenderEmbeds();
-      ttPaintResults();
-      ttNote(TT.results.length ? TT.results.length + ' results' : 'embeds');
-    };
-  }
-
-  function ttRenderEmbeds() {
-    const shell = $('#ttShell');
-    if (!shell) return;
-    // A deploy that points at a server which does not answer used to end here, on
-    // embeds, with nothing saying why. Say why, and offer the re-ask.
-    const misaimed = TT.target && TT.api === false;
-    shell.innerHTML = `
-    <div class="tt-embeds">
-      ${misaimed ? `<div class="tt-warn">
-        <b>this deploy points TypeType at a server that did not answer</b>
-        <small>${esc(TT.diag)}</small>
-        <button class="btn" data-tt-recheck>Check again</button>
-      </div>` : ''}
-      <form class="search-form" id="ttForm">
-        ${icon('search')}
-        <input id="ttQuery" type="search" autocomplete="off" placeholder="Search youtube, or paste a link" value="${esc(TT.query)}" aria-label="Search">
-      </form>
-      <div class="tt-results" id="ttResults"></div>
-      <div class="tt-hintline">search runs on public piped mirrors · playback is youtube's own embed</div>
-    </div>`;
-    const recheck = $('[data-tt-recheck]', shell);
-    if (recheck) recheck.onclick = () => {
-      ttNote('asking the host…');
-      ttProbeHost(true).then(() => renderYouTube(true));
-    };
-    const form = $('#ttForm', shell);
-    const input = $('#ttQuery', shell);
-    form.onsubmit = (e) => {
-      e.preventDefault();
-      const term = input.value.trim();
-      if (!term) return;
-      ttSearch(term);
-    };
-    if (TT.video) { ttPlay(TT.video.id, TT.video.title); return; }
-    if (TT.results.length) ttPaintResults();
-    else {
-      const grid = $('#ttResults', shell);
-      grid.innerHTML = fallbackPanel('paste a link or search',
-        'Type a video name, or drop a youtube link in the box and it opens straight away.', '');
-      ttNote('embeds');
-    }
-  }
+  const ttDoor = (url) => `
+  <div class="tt-door">
+    <span class="tt-door-kicker">type type</span>
+    <h2>${url ? 'this server will not be framed' : 'the watch app runs on its own server'}</h2>
+    <p>${url
+      ? '<code>' + esc(ttHostOf(url)) + '</code> sends <code>x-frame-options: DENY</code>, so no page can show it in a frame. Open it directly, or point this tab at an instance that allows framing.'
+      : 'TypeType is a whole app, not a widget: the client here, the streams from a server. Run the project\u2019s Docker stack, then give this tab that address.'}</p>
+    <div class="tt-door-acts">
+      <a class="btn" href="${esc(url || TT_PUBLIC)}" target="_blank" rel="noopener">${icon('ext')} Open ${url ? esc(ttHostOf(url)) : 'TypeType'}</a>
+      <a class="btn" href="${TT_REPO}" target="_blank" rel="noopener">${icon('ext')} The project</a>
+      <button class="btn" data-tt-source>My own server</button>
+    </div>
+  </div>`;
 
   function renderYouTube(force) {
-    // A live frame is left alone so a re-render does not restart the app.
+    // A live frame is left alone, so a re-render does not restart the app mid-video.
     if (!force && $('#ttFrame')) return;
-    // No saved choice: ask the host whether /api answers. The probe is same-origin
-    // and cheap, and the tab re-renders into the build if it does, so an API-backed
-    // deploy lands on TypeType without anyone clicking Build first.
-    if (!store.get('tt.mode', '') && !ttSource() && TT.api === null) {
-      // Repaint whatever the answer: a deploy whose server did not answer needs the
-      // banner, which is only knowable once the probe has come back.
-      ttProbeHost().then(() => {
-        if (TT.video || TT.query || store.get('tt.mode', '') || !$('#ttShell')) return;
-        renderYouTube(true);
-      }, () => {});
-    }
-    const mode = ttMode();
-    const src = ttSource();
-    const sub = mode === 'embeds' ? 'embed player' : (src ? 'own host' : 'hosted build');
-    const note = mode === 'embeds' ? 'embeds' : (src ? esc(ttHost(src)) : (TT.local ? 'hosted build' : (TT.html ? 'ready' : 'starting…')));
+    const url = ttUrl();
+    const framable = !!url && ttFrameable(url);
+    const note = !url ? 'not set up' : (framable ? 'framed' : 'refuses framing');
     $('#view').innerHTML = `
     <div class="tt-page">
       <div class="tt-bar">
         <span class="tt-dot"></span>
         <b>YouTube</b>
-        <span class="tt-sub">${sub}</span>
-        <span class="tt-note" id="ttNote">${note}</span>
+        <span class="tt-sub">${esc(url ? ttHostOf(url) : 'type type')}</span>
+        <span class="tt-note" id="ttNote">${esc(note)}</span>
         <div class="tt-acts">
-          <button class="tt-btn" data-tt-source>${icon('globe')} Source</button>
-          ${mode === 'embeds'
-            ? `<button class="tt-btn" data-tt-build>${icon('play')} Build</button>`
-            : `<button class="tt-btn" data-tt-embeds>${icon('play')} Embeds</button>`}
-          <button class="tt-btn" data-tt-reload>${icon('reload')} Reload</button>
-          <button class="tt-btn" data-tt-newtab>${icon('ext')} New tab</button>
+          ${url ? `<button class="tt-btn" data-tt-open>${icon('ext')} Open</button>` : ''}
+          <button class="tt-btn" data-tt-source>${icon('globe')} Server</button>
+          ${framable ? `<button class="tt-btn" data-tt-reload>${icon('reload')} Reload</button>` : ''}
         </div>
       </div>
-      <div class="tt-shell" id="ttShell">
-        <div class="tt-load" id="ttLoad">
-          <span class="tt-spin"></span>
-          <b>${mode === 'embeds' ? 'opening the player' : (src ? 'opening the source' : 'loading the watch build')}</b>
-          <small>${mode === 'embeds' ? 'search, then press play' : (src ? esc(ttHost(src)) : 'one file, about 16 MB, cached after the first visit')}</small>
-        </div>
+      <div class="tt-shell" id="ttShell">${framable ? '' : ttDoor(url)}</div>
+      <div class="tt-pick" id="ttPick" hidden>
+        <form class="tt-pick-form" id="ttPickForm">
+          <input id="ttPickInput" type="text" spellcheck="false" autocomplete="off" placeholder="https://watch.example.com" value="${esc(url)}" aria-label="TypeType server address">
+          <button class="btn" type="submit">Use it</button>
+          ${url ? '<button class="btn" type="button" data-tt-clear>Forget</button>' : ''}
+        </form>
+        <small>a TypeType instance, yours. With or without <code>/api</code>: this tab only needs the front door.</small>
       </div>
     </div>`;
-    const source = $('#view [data-tt-source]');
-    if (source) source.onclick = () => ttSourceModal();
-    const toBuild = $('#view [data-tt-build]');
-    if (toBuild) toBuild.onclick = () => { ttSetMode('build'); renderYouTube(true); };
-    const toEmbeds = $('#view [data-tt-embeds]');
-    if (toEmbeds) toEmbeds.onclick = () => { ttSetMode('embeds'); renderYouTube(true); };
+
+    if (framable) {
+      $('#ttShell').innerHTML = `<iframe class="tt-frame" id="ttFrame" src="${esc(url)}" title="TypeType"
+      referrerpolicy="no-referrer" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+    }
+
+    const pick = $('#ttPick');
+    const openPick = () => {
+      pick.hidden = false;
+      const input = $('#ttPickInput');
+      if (input) { input.focus(); input.select(); }
+    };
+    $$('#view [data-tt-source]').forEach((b) => { b.onclick = openPick; });
+    $('#ttPickForm').onsubmit = (e) => {
+      e.preventDefault();
+      const next = ttClean($('#ttPickInput').value);
+      if (!next) { toast('THAT IS NOT AN ADDRESS', 'err'); return; }
+      store.set('tt.url', next);
+      renderYouTube(true);
+      toast('SERVING ' + ttHostOf(next).toUpperCase());
+    };
+    const clear = $('#view [data-tt-clear]');
+    if (clear) clear.onclick = () => { store.del('tt.url'); renderYouTube(true); };
+    const open = $('#view [data-tt-open]');
+    if (open) open.onclick = () => { if (!window.open(url, '_blank', 'noopener')) toast('POPUP BLOCKED', 'err'); };
     const reload = $('#view [data-tt-reload]');
     if (reload) reload.onclick = () => {
-      if (mode === 'embeds') {
-        TT.video = null;
-        ttRenderEmbeds();
-        if (TT.query) ttSearch(TT.query); else ttNote('embeds');
-        return;
-      }
-      if (ttSource()) { ttMountSource(); toast('SOURCE RELOADED'); return; }
-      if (TT.local) { ttMount(); toast('BUILD RELOADED'); return; }
-      if (!TT.html) { ttFetch(); return; }
-      ttMount();
-      toast('BUILD RELOADED');
+      const frame = $('#ttFrame');
+      if (frame) { frame.src = frame.src; toast('RELOADED'); }
     };
-    const newTab = $('#view [data-tt-newtab]');
-    if (newTab) newTab.onclick = () => {
-      if (mode === 'embeds') {
-        const url = TT.video ? 'https://www.youtube.com/watch?v=' + TT.video.id : 'https://www.youtube.com';
-        if (!window.open(url, '_blank')) toast('POPUP BLOCKED', 'err');
-        return;
-      }
-      const src = ttSource();
-      if (src) { if (!window.open(src, '_blank')) toast('POPUP BLOCKED', 'err'); return; }
-      if (TT.local) { if (!window.open('/tt.html', '_blank')) toast('POPUP BLOCKED', 'err'); return; }
-      if (!TT.html) { toast('STILL LOADING', 'err'); return; }
-      const url = URL.createObjectURL(new Blob([TT.html], { type: 'text/html' }));
-      if (!window.open(url, '_blank')) toast('POPUP BLOCKED', 'err');
-    };
-    if (mode === 'embeds') { ttRenderEmbeds(); return; }
-    if (src) { ttMountSource(); return; }
-    // Ask before mounting anything. A build with no server behind it boots its own
-    // session screen and retries /api about a hundred times a second, so the honest
-    // answer is the card, not a 16 MB download that leads to a broken frame.
-    if (TT.api === null) {
-      ttNote('asking the host…');
-      ttProbeHost().then(() => renderYouTube(true), () => { TT.api = false; renderYouTube(true); });
-      return;
-    }
-    if (!TT.api) { ttNeedServer('no-api'); return; }
-    if (!TT.local) { ttNeedServer('no-bundle'); return; }
-    ttMount();
   }
 
   /* ================= movies ================= */

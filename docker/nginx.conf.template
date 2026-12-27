@@ -25,16 +25,9 @@ server {
     add_header Referrer-Policy "no-referrer" always;
     add_header X-Frame-Options "SAMEORIGIN" always;
 
-    # The YouTube tab injects a TypeType build, and that build asks /api on its
-    # own origin. This is that origin, so /api is proxied when TT_API names a
-    # TypeType server; when it does not, the line below is dropped and the tab
-    # falls back to embeds. Same origin, so no CORS and no patched build.
-    # __TT_API_LOCATION__
-
-    # What this deploy was configured with, written at start. The tab reads it to
-    # tell "no server here" apart from "a server here that is not answering", and
-    # exact-match locations win over the regexes below, so it never falls back to
-    # the page.
+    # What this deploy was configured with, written at start: the TypeType
+    # instance the YouTube tab should open on. An exact-match location, so it wins
+    # over the fallback below and the app never receives the page instead of it.
     location = /tt-config.json {
         default_type application/json;
         add_header Cache-Control "no-store" always;

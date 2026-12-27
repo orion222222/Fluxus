@@ -30,16 +30,12 @@ RUN npm run build && test -s dist/index.html
 FROM nginxinc/nginx-unprivileged:1.27-alpine
 
 ENV PORT=8080
-# Base url of a TypeType server, e.g. https://watch.example.com/api. Empty keeps
-# /api unmapped, which is what tells the app to stay on embeds.
-ENV TT_API=
+# Address of a TypeType instance, e.g. https://watch.example.com. Published to the
+# app at /tt-config.json, which the YouTube tab opens on. Empty leaves the tab
+# offering the project and asking for a server.
+ENV TT_URL=
 
 COPY --from=build /app/dist/index.html /usr/share/nginx/html/index.html
-# Typetype's frontend, vendored at vendor/typetype.html rather than fetched at run
-# time: it is the client half of the YouTube tab's build mode, and a deploy should
-# not change shape because a CDN moved. Served to the tab as /tt.html when TT_API
-# names a server, 404 otherwise.
-COPY --chmod=0644 vendor/typetype.html /usr/share/nginx/html/tt.html
 COPY --chmod=0755 docker/entrypoint.sh /docker-entrypoint.d/40-fluxus.sh
 # --chmod because the build context is not always world-readable and the server
 # runs as uid 101. conf.d is writable by that user, so the rendered copy lands
