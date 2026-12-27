@@ -30,8 +30,12 @@ RUN npm run build && test -s dist/index.html
 FROM nginxinc/nginx-unprivileged:1.27-alpine
 
 ENV PORT=8080
+# Base url of a TypeType server, e.g. https://watch.example.com/api. Empty keeps
+# /api unmapped, which is what tells the app to stay on embeds.
+ENV TT_API=
 
 COPY --from=build /app/dist/index.html /usr/share/nginx/html/index.html
+COPY --chmod=0755 docker/entrypoint.sh /docker-entrypoint.d/40-fluxus.sh
 # --chmod because the build context is not always world-readable and the server
 # runs as uid 101. conf.d is writable by that user, so the rendered copy lands
 # beside the stock one, which we replace.
@@ -39,7 +43,7 @@ COPY --chmod=0644 docker/nginx.conf.template /etc/nginx/fluxus.conf
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "sed \"s/__PORT__/${PORT:-8080}/\" /etc/nginx/fluxus.conf > /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'"]
+CMD ["nginx", "-g", "daemon off;"]
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD wget -qO- "http://127.0.0.1:${PORT}/" > /dev/null || exit 1

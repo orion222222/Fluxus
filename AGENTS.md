@@ -72,3 +72,28 @@ Two things that bit us here, so keep them: the template's mode (`COPY --chmod`)
 because the context is not always world-readable while the server runs as uid 101,
 and the IPv4-only `listen` because a namespace without an IPv6 stack refuses to
 bind `[::]` and the container exits.
+
+### Giving the YouTube tab a TypeType server
+
+Set `TT_API` to a TypeType server, base url including the `/api`:
+
+```
+docker run -p 8080:8080 -e TT_API=https://watch.example.com/api fluxus
+```
+
+`docker/entrypoint.sh` then renders three things into the config: `/api/` proxied
+to that upstream, `/tt.html` serving the TypeType build from jsDelivr (Content-Type
+rewritten, because jsDelivr serves `.html` as `text/plain` + nosniff), and the
+unknown-path fallback pointed at the build so its own routes (`/search`, `/watch`)
+resolve. The app asks `/api/health` once per load and opens the tab on TypeType when
+it answers json; with `TT_API` unset both `/api/` and `/tt.html` return 404 and the
+tab stays on embeds, which needs nothing behind it.
+
+The build is served from this origin rather than injected as `srcdoc` because a
+srcdoc frame has no URL, and TypeType's router throws `Invalid URL` on the first
+path route. Never go back to injecting it.
+
+Playback is the part an upstream owns: the build streams through that server's
+`/api/sabr/playback`, so a shared or public instance will refuse a foreign origin
+(403) even when search works. Search, metadata, thumbnails and comments need only
+the proxy.

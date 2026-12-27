@@ -30,7 +30,7 @@ function launchShell() {
 }
 
 const CONFIG = {
-  version: '0.11.1',
+  version: '0.12.0',
   links: {
     // TODO: swap in your permanent invite
     discord: 'https://discord.gg/',
@@ -43,6 +43,14 @@ const CONFIG = {
     help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
   },
   changelog: [
+    {
+      version: 'v0.12.0 \u2014 youtube can carry its own server',
+      date: '2026 \u00b7 feature',
+      items: [
+        ['new', 'The YouTube tab now asks the host one question \u2014 does /api answer? \u2014 and picks its flavour from that. A deploy that proxies /api to a TypeType server opens straight into the real TypeType interface, search and streams included; anything else stays on embeds, which needs nothing behind it. The question is asked once per load and costs one small same-origin request.'],
+        ['new', 'Docker: set TT_API to a TypeType server and the image proxies /api to it, same origin as the app, so the injected build has no CORS wall and needs no patched copy. Left unset, the route is not created at all.']
+      ]
+    },
     {
       version: 'v0.11.1 \u2014 youtube opens on the thing that works',
       date: '2026 \u00b7 fix',
@@ -4534,21 +4542,40 @@ const TT_PIPED = [
   'https://pipedapi.adminforge.de',
   'https://pipedapi.kavin.rocks'
 ];
-const TT = { html: '', busy: false, error: '', size: 0, results: [], query: '', video: null };
 
 const ttSource = () => {
   const raw = store.get('tt.src', '');
   return /^https?:\/\//i.test(String(raw || '')) ? String(raw) : '';
 };
-/* The build has no API of its own on a static host, so it can only park on its
-   session screen — and getting there costs a 15 MB download first. The tab
-   therefore opens on embeds unless a source has been set or the reader picked
-   the build themselves (the Build button, or the card's own link). */
+/* Where a host runs a TypeType server it proxies /api on this origin, so the
+   build works and is the better tab. Where it does not, the build can only park
+   on its session screen after a 15 MB download, so embeds is the honest default.
+   Which one is true is a question for the host, asked once per page load. */
+const TT = { html: '', busy: false, error: '', size: 0, results: [], query: '', video: null, api: null, local: false, host: null };
+
 const ttMode = () => {
   const saved = store.get('tt.mode', '');
   if (saved === 'embeds' || saved === 'build') return saved;
-  return ttSource() ? 'build' : 'embeds';
+  if (ttSource()) return 'build';
+  return TT.api === true ? 'build' : 'embeds';
 };
+
+/* Two questions for the host, asked once. /api/health says whether a TypeType
+   server is proxied here; /tt.html says whether this deploy serves the build
+   itself, which matters because a frame with a real same-origin URL can route
+   (search, watch) while a srcdoc frame cannot — `new URL` throws there. */
+function ttProbeHost() {
+  if (TT.host) return TT.host;
+  const t = AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined;
+  const json = (res) => res.ok && /application\/json/i.test(res.headers.get('content-type') || '');
+  const html = (res) => res.ok && /text\/html/i.test(res.headers.get('content-type') || '');
+  // HEAD for the build: it is 15 MB, and asking for the body just to learn the
+  // content type is how the first version of this timed out and missed it.
+  const ask = (path, test, method) => fetch(path, { method: method || 'GET', signal: t }).then(test).catch(() => false);
+  TT.host = Promise.all([ask('/api/health', json), ask('/tt.html', html, 'HEAD')])
+    .then(([api, local]) => { TT.api = api; TT.local = local; return TT.api; });
+  return TT.host;
+}
 const ttSetMode = (mode) => store.set('tt.mode', mode);
 const ttHost = (url) => { try { return new URL(url).host; } catch (e) { return 'source'; } };
 
@@ -4574,9 +4601,17 @@ function ttFrame() {
 }
 
 function ttMount() {
-  if (!TT.html) return;
   const frame = ttFrame();
   if (!frame) return;
+  // A real URL, so the build's router can resolve paths; srcdoc has no URL and
+  // its `new URL(...)` throws the moment it leaves the home screen.
+  if (TT.local) {
+    frame.src = '/tt.html';
+    ttNote('hosted build');
+    ttWatchBoot(frame);
+    return;
+  }
+  if (!TT.html) return;
   frame.srcdoc = TT.html;
   ttNote((TT.size / 1048576).toFixed(1) + ' MB build');
   ttWatchBoot(frame);
@@ -4650,6 +4685,7 @@ function ttNeedServer() {
 }
 
 async function ttFetch() {
+  if (TT.local) { ttMount(); return; }
   if (TT.busy) return;
   TT.busy = true;
   TT.error = '';
@@ -4886,10 +4922,19 @@ function ttRenderEmbeds() {
 function renderYouTube(force) {
   // A live frame is left alone so a re-render does not restart the app.
   if (!force && $('#ttFrame')) return;
+  // No saved choice: ask the host whether /api answers. The probe is same-origin
+  // and cheap, and the tab re-renders into the build if it does, so an API-backed
+  // deploy lands on TypeType without anyone clicking Build first.
+  if (!store.get('tt.mode', '') && !ttSource() && TT.api === null) {
+    ttProbeHost().then((ok) => {
+      if (!ok || TT.video || TT.query || store.get('tt.mode', '') || !$('#ttShell')) return;
+      renderYouTube(true);
+    });
+  }
   const mode = ttMode();
   const src = ttSource();
   const sub = mode === 'embeds' ? 'embed player' : (src ? 'own host' : 'hosted build');
-  const note = mode === 'embeds' ? 'embeds' : (src ? esc(ttHost(src)) : (TT.html ? 'ready' : 'starting…'));
+  const note = mode === 'embeds' ? 'embeds' : (src ? esc(ttHost(src)) : (TT.local ? 'hosted build' : (TT.html ? 'ready' : 'starting…')));
   $('#view').innerHTML = `
     <div class="tt-page">
       <div class="tt-bar">
@@ -4929,6 +4974,7 @@ function renderYouTube(force) {
       return;
     }
     if (ttSource()) { ttMountSource(); toast('SOURCE RELOADED'); return; }
+    if (TT.local) { ttMount(); toast('BUILD RELOADED'); return; }
     if (!TT.html) { ttFetch(); return; }
     ttMount();
     toast('BUILD RELOADED');
@@ -4942,12 +4988,14 @@ function renderYouTube(force) {
     }
     const src = ttSource();
     if (src) { if (!window.open(src, '_blank')) toast('POPUP BLOCKED', 'err'); return; }
+    if (TT.local) { if (!window.open('/tt.html', '_blank')) toast('POPUP BLOCKED', 'err'); return; }
     if (!TT.html) { toast('STILL LOADING', 'err'); return; }
     const url = URL.createObjectURL(new Blob([TT.html], { type: 'text/html' }));
     if (!window.open(url, '_blank')) toast('POPUP BLOCKED', 'err');
   };
   if (mode === 'embeds') { ttRenderEmbeds(); return; }
   if (src) ttMountSource();
+  else if (TT.local) ttMount();
   else if (TT.html) ttMount();
   else ttFetch();
 }
