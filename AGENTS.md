@@ -58,3 +58,17 @@ JS and not imported at runtime.
 - Changes ship only if behaviour matches: compare the artifact against the previous
   single file with a DOM probe (dock count, home title, node count, route renders,
   payload length), not by eyeballing the page.
+
+## Deploying
+
+`Dockerfile` builds `src/` into the artifact and hands it to unprivileged nginx;
+nothing runs in the container but the web server. On Northflank: build type
+**Dockerfile**, port **8080**, health check path **`/`**. The container listens on
+`$PORT` (default 8080), so a different port only needs the env var.
+
+`docker build -t fluxus . && docker run -p 8080:8080 fluxus`
+
+Two things that bit us here, so keep them: the template's mode (`COPY --chmod`)
+because the context is not always world-readable while the server runs as uid 101,
+and the IPv4-only `listen` because a namespace without an IPv6 stack refuses to
+bind `[::]` and the container exits.

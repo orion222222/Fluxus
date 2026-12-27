@@ -1,0 +1,37 @@
+# __PORT__ is replaced with $PORT when the container starts (see the CMD in the
+# Dockerfile). IPv4 only: a namespace without an IPv6 stack refuses to bind [::],
+# and the platform's proxy connects over IPv4 anyway.
+server {
+    listen __PORT__;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # The artifact is ~1.3 MB of HTML with all the CSS, JS and the wiki payload
+    # inline; gzip takes it to ~746 KB and no further, because the weight is
+    # base64 images and an already-dense payload. text/html is compressed anyway;
+    # the rest of the list is here for the day a file is split out again.
+    gzip on;
+    gzip_comp_level 6;
+    gzip_min_length 1024;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_types text/html text/css application/javascript application/json image/svg+xml;
+
+    # One file, named the same on every deploy: revalidate rather than cache.
+    add_header Cache-Control "no-cache" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+
+    # Routing is in the hash, so every real path is index.html. The fallback
+    # keeps /index.html and any future path route working.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location ~ /\. {
+        deny all;
+    }
+}

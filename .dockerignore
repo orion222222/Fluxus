@@ -1,0 +1,8 @@
+# The build regenerates the artifact from src/, so the committed copy is not
+# needed in the context, and node_modules is installed inside the image.
+.git
+node_modules
+dist
+index.html
+*.md
+.gitignore
