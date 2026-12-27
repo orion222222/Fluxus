@@ -2257,7 +2257,7 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   const CONFIG = {
-    version: '0.11.0',
+    version: '0.11.1',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2270,6 +2270,14 @@ html[data-reduce="on"] .title{transform:none !important}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.11.1 \u2014 youtube opens on the thing that works',
+        date: '2026 \u00b7 fix',
+        items: [
+          ['fix', 'The YouTube tab opened on the hosted build, which on a host without the matching server can only park on its session screen \u2014 after downloading 15 MB to find that out. It now opens on embeds, which needs nothing behind it, and the build is still one click away for anyone who points the tab at their own instance.'],
+          ['fix', 'Setting a source now selects the build again on its own, so pasting an instance address no longer lands on the embed player with nothing to say for itself.']
+        ]
+      },
       {
         version: 'v0.11.0 \u2014 settings, sorted',
         date: '2026 \u00b7 housekeeping',
@@ -6621,7 +6629,15 @@ html[data-reduce="on"] .title{transform:none !important}
     const raw = store.get('tt.src', '');
     return /^https?:\/\//i.test(String(raw || '')) ? String(raw) : '';
   };
-  const ttMode = () => (store.get('tt.mode', 'build') === 'embeds' ? 'embeds' : 'build');
+  /* The build has no API of its own on a static host, so it can only park on its
+     session screen — and getting there costs a 15 MB download first. The tab
+     therefore opens on embeds unless a source has been set or the reader picked
+     the build themselves (the Build button, or the card's own link). */
+  const ttMode = () => {
+    const saved = store.get('tt.mode', '');
+    if (saved === 'embeds' || saved === 'build') return saved;
+    return ttSource() ? 'build' : 'embeds';
+  };
   const ttSetMode = (mode) => store.set('tt.mode', mode);
   const ttHost = (url) => { try { return new URL(url).host; } catch (e) { return 'source'; } };
 
@@ -6660,7 +6676,9 @@ html[data-reduce="on"] .title{transform:none !important}
     if (!src) return;
     const frame = ttFrame();
     if (!frame) return;
-    frame.onload = () => ttNote(ttHost(src) + ' · loaded');
+    // onload also fires for a frame the host refused (X-Frame-Options), and the
+    // error page is cross-origin, so all this can honestly say is that it framed.
+    frame.onload = () => ttNote(ttHost(src) + ' · framed');
     frame.src = src;
     ttNote(ttHost(src) + ' · connecting');
   }
@@ -6790,6 +6808,7 @@ html[data-reduce="on"] .title{transform:none !important}
         const input = $('#tt-src', wrap);
         const save = (value) => {
           if (value) store.set('tt.src', value); else store.del('tt.src');
+          ttSetMode('build');
           closeModal();
           renderYouTube(true);
           toast(value ? 'SOURCE SET: ' + ttHost(value).toUpperCase() : 'CDN BUILD RESTORED');
