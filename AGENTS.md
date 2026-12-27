@@ -81,17 +81,24 @@ Set `TT_API` to a TypeType server, base url including the `/api`:
 docker run -p 8080:8080 -e TT_API=https://watch.example.com/api fluxus
 ```
 
-`docker/entrypoint.sh` then renders three things into the config: `/api/` proxied
-to that upstream, `/tt.html` serving the TypeType build from jsDelivr (Content-Type
-rewritten, because jsDelivr serves `.html` as `text/plain` + nosniff), and the
-unknown-path fallback pointed at the build so its own routes (`/search`, `/watch`)
-resolve. The app asks `/api/health` once per load and opens the tab on TypeType when
+`docker/entrypoint.sh` then renders the config: `/api/` proxied to that upstream,
+`/tt.html` serving the vendored bundle, the unknown-path fallback pointed at the
+bundle so its own routes (`/search`, `/watch`) resolve, and its artwork
+(`/reactions/*.webp`) fetched from the same upstream. Paths carrying a file
+extension never reach the page fallback — they used to answer with the 15 MB bundle,
+which the browser then reported as a broken image. The app asks `/api/health` once per load and opens the tab on TypeType when
 it answers json; with `TT_API` unset both `/api/` and `/tt.html` return 404 and the
 tab stays on embeds, which needs nothing behind it.
 
-The build is served from this origin rather than injected as `srcdoc` because a
+The bundle is served from this origin rather than injected as `srcdoc` because a
 srcdoc frame has no URL, and TypeType's router throws `Invalid URL` on the first
 path route. Never go back to injecting it.
+
+`vendor/typetype.html` is that bundle, 15.8 MB, MIT licensed — `typetype.LICENSE`
+sits beside it and has to stay with it. It is vendored rather than fetched at run
+time so a deploy cannot change shape because a CDN moved; the copy came from
+`orion222222/typer1` at commit `8d30e1e` (2026-12-23, reports itself as instance
+version 1.25.x). To refresh it, replace the file and update that sentence.
 
 Playback is the part an upstream owns: the build streams through that server's
 `/api/sabr/playback`, so a shared or public instance will refuse a foreign origin

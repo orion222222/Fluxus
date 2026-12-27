@@ -35,6 +35,11 @@ ENV PORT=8080
 ENV TT_API=
 
 COPY --from=build /app/dist/index.html /usr/share/nginx/html/index.html
+# Typetype's frontend, vendored at vendor/typetype.html rather than fetched at run
+# time: it is the client half of the YouTube tab's build mode, and a deploy should
+# not change shape because a CDN moved. Served to the tab as /tt.html when TT_API
+# names a server, 404 otherwise.
+COPY --chmod=0644 vendor/typetype.html /usr/share/nginx/html/tt.html
 COPY --chmod=0755 docker/entrypoint.sh /docker-entrypoint.d/40-fluxus.sh
 # --chmod because the build context is not always world-readable and the server
 # runs as uid 101. conf.d is writable by that user, so the rendered copy lands

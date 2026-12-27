@@ -3,28 +3,25 @@
 # comes from the environment:
 #
 #   $PORT    port to listen on
-#   $TT_API  base url of a TypeType server. Set: /api is proxied to it, /tt.html
-#            serves the build itself, and unknown paths fall back to the build so
-#            its path routes (/search, /watch) work inside the frame. Unset: no
-#            /api at all and the app stays on embeds.
+#   $TT_API  base url of a TypeType server, including /api. Set: /api is proxied
+#            to it, /tt.html serves the vendored bundle, unknown paths fall back
+#            to the bundle so its own routes (/search, /watch) resolve, and its
+#            artwork is fetched from the same server. Unset: none of that exists
+#            and the app stays on embeds.
 set -eu
 
 PORT="${PORT:-8080}"
 TT_API="${TT_API:-}"
 TT_API="${TT_API%/}"
+ttOrigin="${TT_API%/api}"
+ttHost="$(printf '%s' "$ttOrigin" | sed 's|^https\?://||')"
 
-# Without an upstream /api must 404, not fall through to index.html: a 200 with
-# an html body would tell the app an API exists and send it down the build path.
-api_block="    location /api/ {
-        return 404;
-    }
-
-    # Same reasoning for the build: a catch-all would answer /tt.html with the app
-    # itself, and the tab would frame Fluxus inside Fluxus.
-    location = /tt.html {
-        return 404;
+# A path carrying a file extension is never one of the bundle's routes, so it must
+# not reach the page fallback: /reactions/*.webp would otherwise answer with 15 MB
+# of html and the browser would call it a broken image.
+assets="    location ~* \.(webp|png|jpe?g|gif|svg|ico|css|js|mjs|json|woff2?|ttf|map|txt|xml|webmanifest)\$ {
+        try_files \$uri =404;
     }"
-fallback="/index.html"
 
 if [ -n "$TT_API" ]; then
   api_block="    location /api/ {
@@ -38,20 +35,29 @@ if [ -n "$TT_API" ]; then
         proxy_buffering off;
     }
 
-    # The build is one html file and jsDelivr serves .html as text/plain with
-    # nosniff, so the type is replaced here. Served from this origin because the
-    # build needs a real URL: injected as srcdoc its router dies on the first
-    # path route with \"Invalid URL\".
-    location = /tt.html {
-        proxy_pass https://cdn.jsdelivr.net/gh/orion222222/typer1@main/typetype.html;
-        proxy_set_header Accept-Encoding \"\";
+    # The bundle keeps its own artwork beside itself (/reactions/*.webp), so serve
+    # it from the same server as the api rather than as a broken image. A variable
+    # proxy_pass needs a resolver; Docker's is 127.0.0.11.
+    location ~* \.(webp|png|jpe?g|gif|svg|ico)\$ {
+        resolver 127.0.0.11 ipv6=off valid=10s;
+        proxy_pass $ttOrigin\$request_uri;
+        proxy_set_header Host $ttHost;
         proxy_ssl_server_name on;
-        proxy_hide_header Content-Type;
-        proxy_hide_header X-Content-Type-Options;
-        add_header Content-Type text/html always;
-        add_header Cache-Control \"public, max-age=600\" always;
     }"
   fallback="/tt.html"
+else
+  # Unmapped, these must 404 rather than fall through to index.html: a 200 with the
+  # app's own html would tell the tab an api exists and send it down the build path.
+  api_block="    location /api/ {
+        return 404;
+    }
+
+    location = /tt.html {
+        return 404;
+    }
+
+$assets"
+  fallback="/index.html"
 fi
 
 awk -v block="$api_block" -v fallback="$fallback" -v port="$PORT" '
@@ -60,7 +66,7 @@ awk -v block="$api_block" -v fallback="$fallback" -v port="$PORT" '
 ' /etc/nginx/fluxus.conf > /etc/nginx/conf.d/default.conf
 
 if [ -n "$TT_API" ]; then
-  echo "fluxus: /api -> $TT_API, build served at /tt.html"
+  echo "fluxus: /api -> $TT_API, bundle and artwork served from $ttOrigin"
 else
   echo "fluxus: no TT_API, /api unmapped (youtube tab stays on embeds)"
 fi

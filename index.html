@@ -2257,7 +2257,7 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   const CONFIG = {
-    version: '0.12.0',
+    version: '0.12.1',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2270,6 +2270,14 @@ html[data-reduce="on"] .title{transform:none !important}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.12.1 \u2014 the watch build ships with the app',
+        date: '2026 \u00b7 fix',
+        items: [
+          ['fix', 'The TypeType build is now part of the deployment instead of being fetched from a CDN when the tab opens. Same interface, but it arrives in milliseconds from your own origin, it cannot change under you when upstream pushes a commit, and the tab no longer needs a third party to be reachable for its own build to load.'],
+          ['fix', 'Missing artwork no longer answers with 15 MB of page: anything with a file extension is served from the app or the server, never from the catch-all that exists for routes.']
+        ]
+      },
       {
         version: 'v0.12.0 \u2014 youtube can carry its own server',
         date: '2026 \u00b7 feature',
