@@ -30,7 +30,7 @@ function launchShell() {
 }
 
 const CONFIG = {
-  version: '0.13.1',
+  version: '0.13.2',
   links: {
     // TODO: swap in your permanent invite
     discord: 'https://discord.gg/',
@@ -43,6 +43,15 @@ const CONFIG = {
     help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
   },
   changelog: [
+    {
+      version: 'v0.13.2 \u2014 embedded again, and every new tab starts at about:blank',
+      date: '2026 \u00b7 rebuild',
+      items: [
+        ['fix', 'TypeType is back in the tab as a frame, filling it. The header still has New tab, and that window still starts at about:blank before it lands on the instance.'],
+        ['fix', 'Opening a game in a new tab used to build the address from the page address, which in an editor preview is the editor \u2014 so it reopened the editor. All three ways in (game card, the games-in-a-new-tab setting, the player rail) now open about:blank and write the game into it.'],
+        ['note', 'The old detached route still exists and still works; it is just no longer what the new-tab buttons do.']
+      ]
+    },
     {
       version: 'v0.13.1 \u2014 one way in, and it starts at about:blank',
       date: '2026 \u00b7 rebuild',
@@ -4418,7 +4427,7 @@ function renderDetailsArea() {
     }
     if (e.target.closest('[data-tab]')) {
       const g = selGame();
-      if (g) window.open(gameHref(lib.stash.id, g.id, 'detached=1'), '_blank', 'noopener');
+      if (g) openGameWindow(lib.stash, g).then((w) => { if (!w) toast('POPUP BLOCKED \u2014 OPENING HERE', 'err'); });
       return;
     }
     if (e.target.closest('[data-copy]')) copySel();
@@ -4574,15 +4583,14 @@ function renderBrowserPage() {
 }
 
 /* ================= youtube ================= */
-/* TypeType (github.com/TypeType-Video/TypeType) is a whole app: a client plus a
+/* TypeType (github.com/TypeType-Video/TypeType) is a whole app: a client plus the
    server that resolves streams, history and playlists. That server is live at the
-   address below, and this tab is only a way in.
+   address below and this tab frames it.
 
-   The way in is deliberate: no frame and no link. A window is opened at about:blank
-   and then sent to the instance, so the page it lands on got no referrer from here,
-   has an origin of its own to keep its session and storage in, and — once opener is
-   severed — cannot reach back into Fluxus. Links would give a second, worse way in,
-   so there are none: the address is shown, not anchored. */
+   The exit is deliberate: "New tab" creates a window at about:blank and sends it
+   there after it opens, so the page gets no referrer from Fluxus, keeps its session
+   in an origin of its own instead of a partitioned third-party one, and — with
+   opener severed — cannot reach back into this page. */
 
 const TT_DEFAULT = 'https://p01--typer1--869sxnw6rvbd.code.run';
 
@@ -4608,35 +4616,13 @@ fetch('/tt-config.json', { cache: 'no-store' })
   .then((cfg) => {
     if (!cfg || !cfg.instance) return;
     window.__TT_INSTANCE__ = String(cfg.instance);
-    if (!store.get('tt.url', '') && location.hash.indexOf('#/youtube') === 0) renderYouTube(true);
+    if (!store.get('tt.url', '') && !$('#ttFrame') && location.hash.indexOf('#/youtube') === 0) renderYouTube(true);
   })
   .catch(() => {});
 
-const ttOpen = (url) => {
-  const win = window.open('about:blank', 'typetype', 'popup=yes,width=1280,height=880');
-  if (!win) {
-    toast('POPUP BLOCKED · ALLOW POPUPS FOR THIS SITE', 'err');
-    return false;
-  }
-  // Severed before the jump, so the instance never gets a handle on this page.
-  try { win.opener = null; } catch (e) {}
-  try { win.location.replace(url); } catch (e) { try { win.location.href = url; } catch (e2) {} }
-  return true;
-};
-
-const ttRouter = () => `
-  <div class="tt-door">
-    <span class="tt-door-kicker">type type</span>
-    <h2>opens in its own window</h2>
-    <p>TypeType keeps its session, subscriptions and stream keys in an origin of its own, so it is not embedded here and not linked either. One way in: a window that starts at <code>about:blank</code>, sent there after it opens. No referrer from this page, and no way back into it.</p>
-    <div class="tt-door-acts">
-      <button class="btn" data-tt-launch>${icon('ext')} Open TypeType</button>
-      <button class="btn" data-tt-source>Change address</button>
-    </div>
-    <code class="tt-addr">${esc(ttHostOf(ttUrl()))}</code>
-  </div>`;
-
 function renderYouTube(force) {
+  // A live frame is left alone, so a re-render does not restart the video.
+  if (!force && $('#ttFrame')) return;
   const url = ttUrl();
   $('#view').innerHTML = `
     <div class="tt-page">
@@ -4644,23 +4630,30 @@ function renderYouTube(force) {
         <span class="tt-dot"></span>
         <b>YouTube</b>
         <span class="tt-sub">${esc(ttHostOf(url))}</span>
-        <span class="tt-note">about:blank only</span>
+        <span class="tt-note">framed &middot; new tab is about:blank</span>
         <div class="tt-acts">
-          <button class="tt-btn" data-tt-launch>${icon('ext')} Open</button>
+          <button class="tt-btn" data-tt-launch>${icon('ext')} New tab</button>
+          <button class="tt-btn" data-tt-source>${icon('globe')} Server</button>
+          <button class="tt-btn" data-tt-reload>${icon('reload')} Reload</button>
         </div>
       </div>
-      <div class="tt-shell" id="ttShell">${ttRouter()}</div>
+      <div class="tt-shell" id="ttShell">
+        <iframe class="tt-frame" id="ttFrame" src="${esc(url)}" title="TypeType" referrerpolicy="no-referrer"
+          allow="storage-access; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
       <div class="tt-pick" id="ttPick" hidden>
         <form class="tt-pick-form" id="ttPickForm">
           <input id="ttPickInput" type="text" spellcheck="false" autocomplete="off" placeholder="https://watch.example.com" value="${esc(url)}" aria-label="TypeType server address">
           <button class="btn" type="submit">Use it</button>
           <button class="btn" type="button" data-tt-clear>Reset</button>
         </form>
-        <small>an address of your own, if you run a TypeType server. It still opens the same way: about:blank first.</small>
+        <small>an address of your own, if you run a TypeType server. It frames here, and its new tab is about:blank too.</small>
       </div>
     </div>`;
 
-  $$('#view [data-tt-launch]').forEach((b) => { b.onclick = () => { if (!ttOpen(url)) return; toast('OPENED · ' + ttHostOf(url).toUpperCase()); }; });
+  $$('#view [data-tt-launch]').forEach((b) => {
+    b.onclick = () => { if (ttOpen(url)) toast('OPENED · ' + ttHostOf(url).toUpperCase()); };
+  });
   const pick = $('#ttPick');
   const openPick = () => {
     pick.hidden = false;
@@ -4676,6 +4669,10 @@ function renderYouTube(force) {
     renderYouTube(true);
   };
   $('#view [data-tt-clear]').onclick = () => { store.del('tt.url'); renderYouTube(true); };
+  $('#view [data-tt-reload]').onclick = () => {
+    const frame = $('#ttFrame');
+    if (frame) { frame.src = frame.src; toast('RELOADED'); }
+  };
 }
 
 /* ================= movies ================= */
@@ -6407,13 +6404,73 @@ function pickSaveFile(onFile) {
 }
 
 /* ================= game player ================= */
-function openGame(stash, gid) {
-  if (SETTINGS.newTabGames) {
-    const w = window.open(location.href.split('#')[0] + gameHref(stash.id, gid, 'detached=1'), '_blank');
-    if (!w) { toast('POPUP BLOCKED — OPENING HERE', 'err'); goHash(gameHref(stash.id, gid)); }
-    return;
+
+/* Opening something outside Fluxus does not go through the page address: this build
+   is often previewed inside an editor, and location.href there belongs to the
+   editor, which is how "open in new tab" used to land back on it. A window is
+   opened at about:blank instead and the game is written into it, the way
+   openAboutBlank and the launch chooser already do. */
+const gameWindowDoc = (title, body) => '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title || 'FLUXUS') +
+  '</title><style>html,body{margin:0;height:100%;background:#080808;color:#e8e8e8;' +
+  'font:13px system-ui;display:grid;place-items:center;text-align:center;padding:24px}' +
+  'iframe{border:0;width:100%;height:100%;display:block;position:fixed;inset:0}</style></head><body>' +
+  body + '</body></html>';
+
+const blankWindow = (name, w, h) => {
+  const win = window.open('about:blank', name, 'popup=yes,width=' + (w || 1100) + ',height=' + (h || 820));
+  if (!win) return null;
+  try {
+    win.document.open();
+    win.document.write(gameWindowDoc('FLUXUS', '<p>loading&hellip;</p>'));
+    win.document.close();
+  } catch (e) {}
+  return win;
+};
+
+const fillGameWindow = (win, title, body) => {
+  try {
+    win.document.open();
+    win.document.write(gameWindowDoc(title, body));
+    win.document.close();
+    win.opener = null;
+  } catch (e) {}
+};
+
+const gameFrame = (src) => '<iframe src="' + esc(src) + '" sandbox="' + frameSandbox() + '" referrerpolicy="no-referrer" ' +
+  'allow="fullscreen; autoplay; gamepad; clipboard-write; camera; microphone; xr-spatial-tracking"></iframe>';
+
+async function openGameWindow(stash, game) {
+  const win = blankWindow('fluxus-game');
+  if (!win) return null;
+  try {
+    const built = await buildFrame(game, stash);
+    if (built.fail) throw new Error(built.note || 'the mirror did not answer');
+    fillGameWindow(win, game.name, gameFrame(safeFrameUrl(built.src)));
+    return win;
+  } catch (err) {
+    fillGameWindow(win, 'FLUXUS', '<p>' + esc(err.message || 'that game did not load') +
+      '<br><small>try it again from the games page</small></p>');
+    return null;
   }
-  goHash(gameHref(stash.id, gid));
+}
+
+function openGame(stash, gid) {
+  if (!SETTINGS.newTabGames) { goHash(gameHref(stash.id, gid)); return; }
+  const here = () => { toast('POPUP BLOCKED — OPENING HERE', 'err'); goHash(gameHref(stash.id, gid)); };
+  // The window is opened inside the click, before any await, or blockers eat it.
+  const win = blankWindow('fluxus-game');
+  if (!win) { here(); return; }
+  getStashGames(stash)
+    .then((games) => {
+      const game = games.find((g) => String(g.id) === String(gid)) ||
+        games.find((g) => slug(g.name) === String(gid));
+      if (!game) throw new Error('game not found');
+      return buildFrame(game, stash).then((built) => {
+        if (built.fail) throw new Error(built.note || 'the mirror did not answer');
+        fillGameWindow(win, game.name, gameFrame(safeFrameUrl(built.src)));
+      });
+    })
+    .catch(() => here());
 }
 
 function renderLostLink() {
@@ -6580,9 +6637,9 @@ async function renderPlayer(stashId, gid, q, token) {
     reload: () => renderPlayer(stashId, gid, q, ++state.token),
     newtab: () => {
       saveGame(stash, game, true);
-      const url = location.href.split('#')[0] + gameHref(stash.id, game.id, 'detached=1');
-      const w = window.open(url, '_blank');
-      if (!w) { toast('POPUP BLOCKED — RELOADED HERE', 'err'); renderPlayer(stashId, gid, q, ++state.token); }
+      openGameWindow(stash, game).then((w) => {
+        if (!w) { toast('POPUP BLOCKED — RELOADED HERE', 'err'); renderPlayer(stashId, gid, q, ++state.token); }
+      });
     },
     close: () => { if (window.opener) window.close(); else goHash('#/games'); },
     fullscreen: () => toggleFullscreen(stage)
