@@ -13,6 +13,13 @@ set -eu
 PORT="${PORT:-8080}"
 TT_API="${TT_API:-}"
 TT_API="${TT_API%/}"
+# Every server this app talks to keeps its api under /api, and a bare origin is the
+# url people paste. Accept both rather than proxying /api/health to the server's /health.
+case "$TT_API" in
+  '') ;;
+  */api) ;;
+  *) TT_API="$TT_API/api" ;;
+esac
 ttOrigin="${TT_API%/api}"
 ttHost="$(printf '%s' "$ttOrigin" | sed 's|^https\?://||')"
 
@@ -64,6 +71,14 @@ awk -v block="$api_block" -v fallback="$fallback" -v port="$PORT" '
   /__TT_API_LOCATION__/ { if (block != "") print block; next }
   { gsub(/__TT_FALLBACK__/, fallback); gsub(/__PORT__/, port); print }
 ' /etc/nginx/fluxus.conf > /etc/nginx/conf.d/default.conf
+
+# The tab cannot read the environment, and a deploy that points at a server which
+# does not answer must say so on screen instead of quietly falling back to embeds.
+quote() { if [ -n "$1" ]; then printf '"%s"' "$1"; else printf 'null'; fi; }
+# /tmp because the served directory is root-owned in the image and the server runs
+# as uid 101; nginx aliases this path below.
+printf '{"api":%s,"origin":%s}\n' "$(quote "$TT_API")" "$(quote "$ttOrigin")" \
+  > /tmp/tt-config.json
 
 if [ -n "$TT_API" ]; then
   echo "fluxus: /api -> $TT_API, bundle and artwork served from $ttOrigin"

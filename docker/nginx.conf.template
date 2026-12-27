@@ -31,6 +31,16 @@ server {
     # falls back to embeds. Same origin, so no CORS and no patched build.
     # __TT_API_LOCATION__
 
+    # What this deploy was configured with, written at start. The tab reads it to
+    # tell "no server here" apart from "a server here that is not answering", and
+    # exact-match locations win over the regexes below, so it never falls back to
+    # the page.
+    location = /tt-config.json {
+        default_type application/json;
+        add_header Cache-Control "no-store" always;
+        alias /tmp/tt-config.json;
+    }
+
     # Routing is in the hash, so every real path is index.html. The fallback
     # keeps /index.html and any future path route working.
     location / {

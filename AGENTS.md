@@ -75,7 +75,8 @@ bind `[::]` and the container exits.
 
 ### Giving the YouTube tab a TypeType server
 
-Set `TT_API` to a TypeType server, base url including the `/api`:
+Set `TT_API` to a TypeType server. With or without the trailing `/api` — a bare
+origin gets `/api` appended, because that is the form people paste:
 
 ```
 docker run -p 8080:8080 -e TT_API=https://watch.example.com/api fluxus
@@ -96,6 +97,13 @@ which is both a hammering problem and a tab that never settles.
 The bundle is served from this origin rather than injected as `srcdoc` because a
 srcdoc frame has no URL, and TypeType's router throws `Invalid URL` on the first
 path route. Never go back to injecting it.
+
+Every deploy also publishes `/tt-config.json` (written by the entrypoint to `/tmp`
+and aliased, since the html directory is root-owned): `{"api": …}` or nulls. The tab
+reads it to tell "nothing configured here" from "configured, but the server did not
+answer". The second case used to be invisible — the tab simply sat on embeds — so it
+now carries a strip naming the target and what it replied. Keep that: silence is what
+made a misaimed deploy look identical to no deploy at all.
 
 `vendor/typetype.html` is that bundle, 15.8 MB, MIT licensed — `typetype.LICENSE`
 sits beside it and has to stay with it. It is vendored rather than fetched at run

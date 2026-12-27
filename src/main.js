@@ -30,7 +30,7 @@ function launchShell() {
 }
 
 const CONFIG = {
-  version: '0.12.3',
+  version: '0.12.4',
   links: {
     // TODO: swap in your permanent invite
     discord: 'https://discord.gg/',
@@ -43,6 +43,15 @@ const CONFIG = {
     help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
   },
   changelog: [
+    {
+      version: 'v0.12.4 \u2014 when TypeType does not appear, say why',
+      date: '2026 \u00b7 fix',
+      items: [
+        ['fix', 'A deploy that points at a server which does not answer used to fall back to embeds in silence, which looks exactly like nothing being set up at all. The YouTube tab now carries a strip saying it is aimed at a server that did not answer, with what the host replied and a button to re-ask.'],
+        ['fix', 'TT_API accepts a bare server address as well as one with /api. Pasting https://watch.example.com used to send /api/health to the server\u2019s /health and quietly fail.'],
+        ['new', 'The deploy publishes what it was configured with at /tt-config.json, so the tab can tell \u201cnothing set up here\u201d apart from \u201cset up, but the server is not answering\u201d.']
+      ]
+    },
     {
       version: 'v0.12.3 \u2014 the tab stops guessing',
       date: '2026 \u00b7 fix',
@@ -4576,7 +4585,7 @@ const ttSource = () => {
    build works and is the better tab. Where it does not, the build can only park
    on its session screen after a 15 MB download, so embeds is the honest default.
    Which one is true is a question for the host, asked once per page load. */
-const TT = { html: '', busy: false, error: '', size: 0, results: [], query: '', video: null, api: null, local: false, host: null, diag: '' };
+const TT = { html: '', busy: false, error: '', size: 0, results: [], query: '', video: null, api: null, local: false, host: null, diag: '', target: null };
 
 const ttMode = () => {
   const saved = store.get('tt.mode', '');
@@ -4632,10 +4641,16 @@ function ttProbeHost(forced) {
   TT.local = false;
   TT.diag = '';
   const t = AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined;
-  TT.host = Promise.all([ttProbeApi(t), ttProbeBuild(t)]).then(([api, local]) => {
+  // The deploy writes what it was configured with, since the tab cannot read env.
+  const config = fetch('/tt-config.json', { signal: t, cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null);
+  TT.host = Promise.all([ttProbeApi(t), ttProbeBuild(t), config]).then(([api, local, cfg]) => {
     TT.api = api.ok;
     TT.local = local.ok;
-    TT.diag = 'this host answered: ' + api.note + ' \u00b7 ' + local.note;
+    TT.target = cfg && cfg.api ? String(cfg.api) : null;
+    const aimed = TT.target ? 'proxying /api to ' + TT.target + ' \u2014 ' : '';
+    TT.diag = 'this host answered: ' + aimed + api.note + ' \u00b7 ' + local.note;
     return TT.api;
   });
   return TT.host;
@@ -4965,8 +4980,16 @@ function ttPlay(id, title) {
 function ttRenderEmbeds() {
   const shell = $('#ttShell');
   if (!shell) return;
+  // A deploy that points at a server which does not answer used to end here, on
+  // embeds, with nothing saying why. Say why, and offer the re-ask.
+  const misaimed = TT.target && TT.api === false;
   shell.innerHTML = `
     <div class="tt-embeds">
+      ${misaimed ? `<div class="tt-warn">
+        <b>this deploy points TypeType at a server that did not answer</b>
+        <small>${esc(TT.diag)}</small>
+        <button class="btn" data-tt-recheck>Check again</button>
+      </div>` : ''}
       <form class="search-form" id="ttForm">
         ${icon('search')}
         <input id="ttQuery" type="search" autocomplete="off" placeholder="Search youtube, or paste a link" value="${esc(TT.query)}" aria-label="Search">
@@ -4974,6 +4997,11 @@ function ttRenderEmbeds() {
       <div class="tt-results" id="ttResults"></div>
       <div class="tt-hintline">search runs on public piped mirrors · playback is youtube's own embed</div>
     </div>`;
+  const recheck = $('[data-tt-recheck]', shell);
+  if (recheck) recheck.onclick = () => {
+    ttNote('asking the host…');
+    ttProbeHost(true).then(() => renderYouTube(true));
+  };
   const form = $('#ttForm', shell);
   const input = $('#ttQuery', shell);
   form.onsubmit = (e) => {
@@ -4999,10 +5027,12 @@ function renderYouTube(force) {
   // and cheap, and the tab re-renders into the build if it does, so an API-backed
   // deploy lands on TypeType without anyone clicking Build first.
   if (!store.get('tt.mode', '') && !ttSource() && TT.api === null) {
-    ttProbeHost().then((ok) => {
-      if (!ok || TT.video || TT.query || store.get('tt.mode', '') || !$('#ttShell')) return;
+    // Repaint whatever the answer: a deploy whose server did not answer needs the
+    // banner, which is only knowable once the probe has come back.
+    ttProbeHost().then(() => {
+      if (TT.video || TT.query || store.get('tt.mode', '') || !$('#ttShell')) return;
       renderYouTube(true);
-    });
+    }, () => {});
   }
   const mode = ttMode();
   const src = ttSource();
