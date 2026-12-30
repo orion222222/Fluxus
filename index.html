@@ -1225,6 +1225,13 @@ body.immersive #musMini{display:none}
   transition:color .2s var(--ease);
 }
 .game-card:hover .g-name{color:var(--ink)}
+/* the porter's name sits under the title, one quiet line */
+.game-card .g-by{
+  padding:0 12px 12px; margin-top:-5px;
+  font-family:var(--sans); font-size:9.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.game-card:has(.g-by) .g-name{padding-bottom:2px; min-height:0}
 /* build size, and a marker for the release-only builds that cannot be framed */
 .game-card .g-tag{
   position:absolute;left:8px;bottom:8px;z-index:2;
@@ -1801,6 +1808,33 @@ textarea.code,.field-row input,.set-title,.sk-input{
    strip of neighbouring covers. Grid mode keeps the poster wall.
    ============================================================================ */
 .gd-modes{margin-left:auto; margin-bottom:0}
+/* Porter filter + sort, shown on shelves where every game credits someone. */
+.shelf-tools{
+  display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap;
+  margin:-10px 0 18px; padding-bottom:12px; border-bottom:1px solid var(--hair);
+}
+.shelf-tools[hidden]{display:none}
+.shelf-filter{
+  display:flex; gap:6px; flex-wrap:wrap; min-width:0; padding:2px 0;
+  max-height:84px; overflow:auto; scrollbar-width:thin; overscroll-behavior:contain;
+}
+.f-chip{
+  display:inline-flex; align-items:baseline; gap:6px; flex:none; cursor:pointer;
+  padding:5px 10px; border:1px solid var(--line-soft); border-radius:var(--r-pill);
+  background:var(--pill); color:var(--text-2);
+  font-family:var(--sans); font-size:10px; font-weight:600;
+  letter-spacing:.09em; text-transform:uppercase;
+  transition:background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+}
+.f-chip:hover{background:var(--pill-hover); color:var(--ink); border-color:var(--hair-2)}
+.f-chip span{font-size:9px; letter-spacing:.06em; color:var(--dim)}
+.f-chip[aria-pressed="true"]{background:var(--sel); color:var(--sel-ink); border-color:transparent}
+.f-chip[aria-pressed="true"] span{color:inherit; opacity:.62}
+.shelf-sort{margin-left:auto}
+@media (max-width:820px){
+  .shelf-filter{max-height:none}
+  .shelf-sort{margin-left:0}
+}
 .gd-shell{display:grid; grid-template-columns:minmax(250px,320px) minmax(0,1fr); gap:14px; align-items:start}
 
 .gd-list{
@@ -2373,7 +2407,7 @@ body{overflow-x:clip}
   }
 
   const CONFIG = {
-    version: '0.13.3',
+    version: '0.13.4',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2386,6 +2420,17 @@ body{overflow-x:clip}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.13.4 \u2014 gameports',
+        date: '2026 \u00b7 games',
+        items: [
+          ['new', 'A new shelf, Community ports: twenty-six single-file ports taken from the web-port catalog, each one credited to the person who ported it.'],
+          ['new', 'The porter\u2019s name sits under every title on the shelf, and the details view carries it in the eyebrow and in the rail.'],
+          ['new', 'Porter chips cut the shelf to one person, and the sort tabs re-order it: A\u2013Z, Z\u2013A, Porter, or Size. Search reads porters too, and the count chip says how many of the shelf are left.'],
+          ['new', 'Covers are real frames from each build, captured at the title screen or in play, so the shelf looks like the games it opens.'],
+          ['fix', 'St4tue\u2019s Collection and Legoshi\u2019s Collection are gone, with their credits lines and their counts.']
+        ]
+      },
       {
         version: 'v0.13.3 \u2014 the client also ships with the site',
         date: '2026 \u00b7 rebuild',
@@ -3087,101 +3132,252 @@ body{overflow-x:clip}
         base: 'https://cdn.jsdelivr.net/gh/a456pur/seraph@main/games/',
         covers: 'https://cdn.jsdelivr.net/gh/a456pur/seraph@main/images/thumbnails/'
       },    {
-        id: 'legoshi',
-        name: 'Legoshi\u2019s Collection',
-        tag: 'github \u00b7 singlefile',
-        desc: 'Legoshi\u2019s own shelf \u2014 five single-file builds from orion222222/games. Two stream from the repo; three are 200 MB+ release builds pulled through a mirror and framed locally.',
+        id: 'gameports',
+        name: 'Community ports',
+        art: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/content-warning.jpg',
+        tag: 'github \u00b7 single file',
+        desc: 'Twenty-six ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the shelf by porter or re-sort it.',
         loader: 'list',
         games: [
           {
-            id: 'suzy-says',
-            name: 'Suzy Says',
-            desc: '25 MB single-file build, stored in the repo.',
-            size: '25 MB',
-            // Construct export: its renderer detection needs a real document URL,
-            // so it is framed from the mirror that serves it as text/html rather
-            // than through the blob save bridge. #webgl skips a dead WebGPU start.
-            url: 'https://raw.githack.com/orion222222/games/main/games/suzy-says/suzy-says.html',
-            alt: 'https://raw.githubusercontent.com/orion222222/games/main/games/suzy-says/suzy-says.html',
+            id: 'a-short-hike',
+            name: 'A Short Hike',
+            author: 'Eric Larpman',
+            desc: 'Claire’s hike up the mountain, and the phone that keeps ringing.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/a-short-hike-port@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/a-short-hike.jpg',
+            size: '15 KB'
+          },
+          {
+            id: 'apes-vs-helium',
+            name: 'Apes vs Helium',
+            author: 'slqnt',
+            desc: 'Tower defence — apes against a sky full of helium.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/apesvshelium-port@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/apes-vs-helium.jpg',
+            size: '18 KB'
+          },
+          {
+            id: 'black-hole-fishing',
+            name: 'Black Hole Fishing',
+            author: 'crax',
+            desc: 'Idle fishing with a black hole doing the work.',
+            url: 'https://raw.githack.com/mynamescrax/gamesforaetheris/main/trashclashroyale/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/black-hole-fishing.jpg',
             raw: true,
-            hash: 'webgl',
+            size: '7.6 MB'
           },
           {
-            id: 'lucky-strike-casino',
-            name: 'Lucky Strike Casino',
-            desc: '8 MB single-file port. Plays in-frame once its itch.io guard is dropped.',
-            size: '8 MB',
-            url: 'https://cdn.jsdelivr.net/gh/orion222222/games@main/games/lucky-strike-casino/lucky-strike-casino.html',
-            // the port's only itch hook is one tag that bounces any frame not on
-            // *.itch.io to embed-hotlink; cutting it leaves the game itself intact
-            strip: ['<script[^>]*static\\.itch\\.io\\/htmlgame\\.js[^>]*>\\s*<\\/script>'],
+            id: 'content-warning',
+            name: 'Content Warning',
+            author: 'thugalicious',
+            desc: 'Co-op horror: film the monster, sell the footage.',
+            url: 'https://cdn.jsdelivr.net/gh/thirstygithub/content-warning-web@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/content-warning.jpg',
+            size: '96 KB'
           },
           {
-            id: 'casualties-unknown',
-            name: 'Casualties Unknown',
-            desc: '306 MB standalone build, served from the v1 release.',
-            note: 'Lighting is broken in this build.',
-            size: '306 MB',
-            asset: 'https://github.com/orion222222/games/releases/download/v1/CasualtiesUnknown-Standalone.html',
-            file: 'CasualtiesUnknown-Standalone.html',
-            download: 'https://github.com/orion222222/games/releases/tag/v1',
+            id: 'counter-strike-16',
+            name: 'Counter Strike 1.6',
+            author: 'crackers',
+            desc: 'Global Strike — the 1.6 build running in wasm.',
+            url: 'https://raw.githack.com/woahhcrackers/Global-Strike/main/sf-gs.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/counter-strike-16.jpg',
+            raw: true,
+            size: '11 MB'
           },
           {
-            id: 'scritchy-scratchy',
-            name: 'ScritchyScratchy',
-            desc: '211 MB single-file build from the scritchy-v1 release.',
-            size: '211 MB',
-            asset: 'https://github.com/orion222222/games/releases/download/scritchy-v1/scritchy-scratchy.html',
-            file: 'scritchy-scratchy.html',
-            download: 'https://github.com/orion222222/games/releases/tag/scritchy-v1',
+            id: 'ddlc-plus',
+            name: 'Doki Doki Literature Club Plus!',
+            author: 'Eric Larpman',
+            desc: 'The visual novel and its side stories in one file.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/ddlc-plus-port@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/ddlc-plus.jpg',
+            size: '22 KB'
           },
           {
-            id: 'tcg-card-shop-simulator',
-            name: 'TCG Card Shop Simulator',
-            desc: 'MILKDUD\u2019s 1.6 GB port, from the tcg-v1 release.',
-            note: 'Largest build here \u2014 give the mirror a minute.',
-            size: '1.6 GB',
-            asset: 'https://github.com/orion222222/games/releases/download/tcg-v1/tcg-card-shop-simulator.html',
-            file: 'tcg-card-shop-simulator.html',
-            download: 'https://github.com/orion222222/games/releases/tag/tcg-v1',
-          }
-        ]
-      },    {
-        id: '3kh0',
-        name: '3kh0',
-        art: 'https://cdn.jsdelivr.net/gh/3kh0/3kh0-lite@main/projects/slope/slope4.jpeg',
-        tag: 'jsdelivr \u00b7 games.json',
-        desc: 'The 3kh0 shelf \u2014 143 games with their own artwork, read from the site\u2019s config/games.json. Folder-per-game builds, played straight off the CDN.',
-        loader: 'threekh0',
-        manifest: 'https://cdn.jsdelivr.net/gh/3kh0/3kh0-lite@main/config/games.json',
-        base: 'https://cdn.jsdelivr.net/gh/3kh0/3kh0-lite@main/'
-      },    {
-        id: 'st4tue',
-        name: 'St4tue\u2019s Collection',
-        tag: 'github \u00b7 singlefile',
-        desc: 'St4tue\u2019s own shelf \u2014 three single-file ports from orion222222/ports. Each build carries its own CDN base, so the games stream from the repos holding their assets.',
-        loader: 'list',
-        games: [
+            id: 'dont-sleep-fishes',
+            name: 'Don’t Sleep With The Fishes',
+            author: 'Eric Larpman',
+            desc: 'A night shift at the aquarium that does not stay quiet.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/DSWTF-Port@main/DSWTF-Single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/dont-sleep-fishes.jpg',
+            size: '12 KB'
+          },
           {
-            id: 'boil-noodles',
-            name: 'Boil Noodles at Night',
-            desc: 'Unity WebGL build, five Build parts totalling 31 MB, based at SomeRandomFella/portsandrips.',
-            url: 'https://cdn.jsdelivr.net/gh/orion222222/ports@add-game-2/games/1'
+            id: 'downhill-bowling-2',
+            name: 'Downhill Bowling 2',
+            author: '0opsb0y',
+            desc: 'Bowling, but downhill, with physics doing the rest.',
+            url: 'https://raw.githack.com/ashtonmkatz-ops/downhill-bowling-2-web/main/downhill-bowling-single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/downhill-bowling-2.jpg',
+            raw: true,
+            size: '51 MB'
+          },
+          {
+            id: 'fallout-2',
+            name: 'Fallout 2',
+            author: 'Eric Larpman',
+            desc: 'Fallout 2, booted through the V.A.S.T. wasm loader.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Fallout-2-Web@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/fallout-2.jpg',
+            size: '20 KB'
+          },
+          {
+            id: 'fnash2',
+            name: 'Five Nights at Shrek’s Hotel 2',
+            author: 'Eric Larpman',
+            desc: 'The Shrek’s Hotel fan sequel, in a browser tab.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/FNASH2@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/fnash2.jpg',
+            size: '9 KB'
+          },
+          {
+            id: 'fnati',
+            name: 'Five Nights at Treasure Island',
+            author: 'thatmilkdude',
+            desc: 'Five Nights at Treasure Island — the FNAF fan game.',
+            url: 'https://raw.githack.com/IordBeerus/Five-Nights-at-Treasure-Island/main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/fnati.jpg',
+            raw: true,
+            size: '43 MB'
+          },
+          {
+            id: 'gamble-friends',
+            name: 'Gamble with Your Friends',
+            author: 'Camzzz',
+            desc: 'Party gambling minigames for a room full of friends.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/GWYF-port@main/GWYF-Single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/gamble-friends.jpg',
+            size: '11 KB'
+          },
+          {
+            id: 'gambonanza',
+            name: 'Gambonanza',
+            author: 'Eric Larpman',
+            desc: 'A slot machine in ASCII, and it takes everything.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Gambonanza-Port@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/gambonanza.jpg',
+            size: '9 KB'
+          },
+          {
+            id: 'hexic-hd',
+            name: 'Hexic HD',
+            author: 'mym',
+            desc: 'Hexic HD — rotate the gems, clear the board.',
+            url: 'https://raw.githack.com/interloper-mym/Hexic-hd-web/main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/hexic-hd.jpg',
+            raw: true,
+            size: '42 MB'
+          },
+          {
+            id: 'hurricane-outbreak',
+            name: 'Hurricane Outbreak',
+            author: 'Eric Larpman',
+            desc: 'Single-file build, streamed from the porter’s own repo.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/hurricane-outbreak-port@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/hurricane-outbreak.jpg',
+            size: '5 KB'
+          },
+          {
+            id: 'jewelrift',
+            name: 'Jewelrift Demo',
+            author: 'mym',
+            desc: 'Match-three on a full 3D board — the demo build.',
+            url: 'https://raw.githack.com/interloper-mym/Jewelrift-Demo-Web/main/fullquality.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/jewelrift.jpg',
+            raw: true,
+            size: '100 MB'
+          },
+          {
+            id: 'ktane',
+            name: 'Keep Talking and Nobody Explodes',
+            author: 'zay',
+            desc: 'One defuses, the rest read the manual.',
+            url: 'https://cdn.jsdelivr.net/gh/squidward5/ktane-webport@main/singlefile.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/ktane.jpg',
+            size: '30 KB'
+          },
+          {
+            id: 'mini-motorways',
+            name: 'Mini Motorways',
+            author: 'Eric Larpman',
+            desc: 'Draw the roads, keep the traffic moving.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Mini-Motorways-Port@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/mini-motorways.jpg',
+            size: '23 KB'
+          },
+          {
+            id: 'mouthwashing',
+            name: 'Mouthwashing',
+            author: 'apollo',
+            desc: 'The freighter, the crew, and what came back with them.',
+            url: 'https://cdn.jsdelivr.net/gh/3cfl/mouthwashing-webport@main/singlefile.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/mouthwashing.jpg',
+            size: '549 KB'
+          },
+          {
+            id: 'pixel-gun-3d',
+            name: 'Pixel Gun 3D',
+            author: 'Eric Larpman',
+            desc: 'The mobile shooter, running in a browser tab.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Pixel-Gun-3D-Port@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/pixel-gun-3d.jpg',
+            size: '27 KB'
+          },
+          {
+            id: 'pvz-fusion',
+            name: 'Plants vs Zombies: Fusion',
+            author: 'aj',
+            desc: 'Plants vs. Zombies Fusion — the fan-made hybrid.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/PVZF-Port@main/single-pvzf.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/pvz-fusion.jpg',
+            size: '30 KB'
+          },
+          {
+            id: 'pvz-heroes',
+            name: 'Plants vs Zombies: Heroes',
+            author: 'Eric Larpman',
+            desc: 'Plants vs. Zombies Heroes — the card battler.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/pvz-heros-port@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/pvz-heroes.jpg',
+            size: '11 KB'
           },
           {
             id: 'rocket-league',
             name: 'Rocket League',
-            desc: 'Unofficial web port \u2014 60 MB of gzipped wasm chunks from Ale7208/Rocket-Leage-Webport.',
-            url: 'https://cdn.jsdelivr.net/gh/orion222222/ports@add-game-2/games/2'
+            author: 'zay',
+            desc: 'Car football, unofficial web port.',
+            url: 'https://cdn.jsdelivr.net/gh/squidward5/rl-webport@main/single-file.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/rocket-league.jpg',
+            size: '1.1 MB'
           },
           {
-            id: 'beach-buggy-racing',
-            name: 'Beach Buggy Racing',
-            desc: 'Unity web port \u2014 twelve 16 MB wasm chunks from Ale7208/Beach-Buggy-Racing-Webport.',
-            url: 'https://cdn.jsdelivr.net/gh/orion222222/ports@add-game-2/games/3',
-            // the build loads assets/game.js relatively, and the file lives two
-            // folders away from the repo that holds it
-            base: 'https://cdn.jsdelivr.net/gh/Ale7208/Beach-Buggy-Racing-Webport/'
+            id: 'schedule-1',
+            name: 'Schedule 1',
+            author: 'thugalicious',
+            desc: 'Small-time dealing, one shift at a time.',
+            url: 'https://cdn.jsdelivr.net/gh/thirstygithub/schedule-1-web@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/schedule-1.jpg',
+            size: '317 KB'
+          },
+          {
+            id: 'startup-company',
+            name: 'Startup Company',
+            author: 'Eric Larpman',
+            desc: 'Build the office, ship the product.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Startup-Company-Port@main/single.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/startup-company.jpg',
+            size: '22 KB'
+          },
+          {
+            id: 'super-meat-boy',
+            name: 'Super Meat Boy',
+            author: 'spawn',
+            desc: 'The platformer, single file.',
+            url: 'https://cdn.jsdelivr.net/gh/spawndotenter/super-meat-boy-webport@main/meatboysinglefile.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/super-meat-boy.jpg',
+            size: '358 KB'
           }
         ]
       }
@@ -4037,8 +4233,7 @@ body{overflow-x:clip}
       ['4games', 'learningapi'],
       ['Seraph', 'a456pur'],
       ['3kh0', '3kh0'],
-      ['Legoshi\u2019s Collection', 'orion222222'],
-      ['St4tue\u2019s Collection', 'orion222222 \u00b7 ports']
+      ['Community ports', 'webportlist/catalog \u00b7 porters']
     ],
     proxies: [
       ['Refract', 'two cloudfront mirrors'],
@@ -4291,7 +4486,7 @@ body{overflow-x:clip}
 
   const STASH_COUNTS = { gnmath: '850+', darknux: '630', ugs: '2,800+', scratch: '1', noah: '440+',
     seraph: '501', truffled: '6,000+', chickenkings: '820', strongdog: '250+', fourgames: '260',
-    legoshi: '5', '3kh0': '143', st4tue: '3' };
+    '3kh0': '143', gameports: '26' };
   const stashCount = (st) => {
     if (st.id === 'scratch') return String((st.ids || []).length);
     return STASH_COUNTS[st.id] || '?';
@@ -6296,9 +6491,35 @@ body{overflow-x:clip}
   const PAGE = 60;
   const lib = {
     stash: null, games: [], filtered: [], shown: 0, observer: null,
-    mode: 'details', sel: null, listShown: 0, search: ''
+    mode: 'details', sel: null, listShown: 0, search: '', author: '', sort: 'az'
   };
-  const stashMemo = { id: null, search: '', scroll: 0, restore: false, sel: null, mode: null };
+  const stashMemo = { id: null, search: '', scroll: 0, restore: false, sel: null, mode: null, author: '', sort: 'az' };
+
+  /* Shelves that credit their games can be cut by porter and re-ordered. */
+  const SHELF_SORTS = [['az', 'A\u2013Z'], ['za', 'Z\u2013A'], ['by', 'Porter'], ['size', 'Size']];
+
+  const sizeBytes = (label) => {
+    const n = parseFloat(String(label || '').replace(/[^\d.]/g, ''));
+    if (!isFinite(n)) return -1;
+    const unit = String(label || '').toUpperCase();
+    return n * (unit.includes('GB') ? 1073741824 : unit.includes('MB') ? 1048576 : unit.includes('KB') ? 1024 : 1);
+  };
+
+  function shelfAuthors() {
+    const tally = new Map();
+    lib.games.forEach((g) => { if (g.author) tally.set(g.author, (tally.get(g.author) || 0) + 1); });
+    return [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }
+
+  function sortShelf(list) {
+    const out = list.slice();
+    const az = (a, b) => a.name.localeCompare(b.name);
+    if (lib.sort === 'za') out.sort((a, b) => b.name.localeCompare(a.name));
+    else if (lib.sort === 'by') out.sort((a, b) => String(a.author || '~').localeCompare(String(b.author || '~')) || az(a, b));
+    else if (lib.sort === 'size') out.sort((a, b) => sizeBytes(b.size) - sizeBytes(a.size) || az(a, b));
+    else out.sort(az);
+    return out;
+  }
 
   function identicon(name) {
     let h = 2166136261;
@@ -6410,6 +6631,7 @@ body{overflow-x:clip}
         <div class="g-play"><span>${g.download ? 'Get' : 'Play'}</span></div>
       </div>
       <div class="g-name">${esc(g.name)}</div>
+      ${g.author ? `<div class="g-by">${esc(g.author)}</div>` : ''}
     </a>`;
   }
   function skeletonGrid(n) {
@@ -6421,8 +6643,7 @@ body{overflow-x:clip}
     const chunk = lib.filtered.slice(lib.shown, lib.shown + PAGE);
     grid.insertAdjacentHTML('beforeend', chunk.map(gameCardHTML).join(''));
     lib.shown += chunk.length;
-    const counter = $('#gameCount');
-    if (counter) counter.textContent = fmt(lib.filtered.length) + ' ' + gamesWord(lib.filtered.length);
+    countGames();
     const more = $('#loadMore');
     if (more) more.classList.toggle('hide', lib.shown >= lib.filtered.length);
   }
@@ -6444,7 +6665,12 @@ body{overflow-x:clip}
   }
   function countGames() {
     const counter = $('#gameCount');
-    if (counter) counter.textContent = fmt(lib.filtered.length) + ' ' + gamesWord(lib.filtered.length);
+    if (!counter) return;
+    const shown = lib.filtered.length;
+    const cut = shown !== lib.games.length;
+    counter.textContent = cut
+      ? fmt(shown) + ' of ' + fmt(lib.games.length)
+      : fmt(shown) + ' ' + gamesWord(shown);
   }
   function renderGridArea() {
     const area = $('#gameArea');
@@ -6673,7 +6899,8 @@ body{overflow-x:clip}
     const area = $('#gameArea');
     if (!area) return;
     if (!lib.filtered.length) {
-      area.innerHTML = `<div class="empty">NO GAMES MATCH &ldquo;${esc(lib.search || '')}&rdquo;<br><br>Try a shorter search.</div>`;
+      const cut = lib.author ? ` in ${esc(lib.author)}` : '';
+      area.innerHTML = `<div class="empty">NO GAMES MATCH &ldquo;${esc(lib.search || '')}&rdquo;${cut}<br><br>Try a shorter search, or All porters.</div>`;
       countGames();
       return;
     }
@@ -6681,11 +6908,59 @@ body{overflow-x:clip}
     countGames();
   }
   function applyFilter(q) {
-    lib.search = q.trim();
+    lib.search = String(q || '').trim();
     const needle = lib.search.toLowerCase();
-    lib.filtered = needle ? lib.games.filter((g) => g.name.toLowerCase().includes(needle)) : lib.games.slice();
+    const pool = needle
+      ? lib.games.filter((g) => (g.name + ' ' + (g.author || '')).toLowerCase().includes(needle))
+      : lib.games.slice();
+    lib.filtered = sortShelf(lib.author ? pool.filter((g) => g.author === lib.author) : pool);
     lib.shown = 0;
+    syncShelfTools();
     renderGameArea();
+  }
+
+  /* The porter rail and the sort tabs exist only where the shelf credits people. */
+  function buildShelfTools() {
+    const host = $('#shelfTools');
+    if (!host) return;
+    const authors = shelfAuthors();
+    if (authors.length < 2) { host.hidden = true; return; }
+    host.hidden = false;
+    host.innerHTML = `
+    <div class="shelf-filter" role="group" aria-label="Filter by porter">
+      <button class="f-chip" data-author="" aria-pressed="${!lib.author}">All porters<span>${lib.games.length}</span></button>
+      ${authors.map(([name, n]) => `<button class="f-chip" data-author="${esc(name)}" aria-pressed="${lib.author === name}">${esc(name)}<span>${n}</span></button>`).join('')}
+    </div>
+    <div class="tabs shelf-sort" role="tablist" aria-label="Sort games">
+      ${SHELF_SORTS.map(([key, label]) => `<button class="tab" role="tab" data-sort="${key}" aria-selected="${lib.sort === key}">${label}</button>`).join('')}
+    </div>`;
+    $$('[data-author]', host).forEach((el) => {
+      el.onclick = () => {
+        lib.author = el.dataset.author;
+        stashMemo.id = lib.stash.id;
+        stashMemo.author = lib.author;
+        applyFilter($('#gameSearch') ? $('#gameSearch').value : lib.search);
+      };
+    });
+    $$('[data-sort]', host).forEach((el) => {
+      el.onclick = () => {
+        lib.sort = el.dataset.sort;
+        stashMemo.id = lib.stash.id;
+        stashMemo.sort = lib.sort;
+        applyFilter($('#gameSearch') ? $('#gameSearch').value : lib.search);
+      };
+    });
+  }
+
+  function syncShelfTools() {
+    const host = $('#shelfTools');
+    if (!host || host.hidden) return;
+    $$('[data-author]', host).forEach((el) => {
+      el.setAttribute('aria-pressed', String((el.dataset.author || '') === (lib.author || '')));
+    });
+    $$('[data-sort]', host).forEach((el) => {
+      el.setAttribute('aria-selected', String(el.dataset.sort === lib.sort));
+    });
   }
   async function renderStash(id) {
     const stash = findStash(id);
@@ -6697,6 +6972,8 @@ body{overflow-x:clip}
     lib.stash = stash; lib.games = []; lib.filtered = []; lib.shown = 0; lib.search = '';
     lib.mode = store.get('games.view', 'details') === 'grid' ? 'grid' : 'details';
     lib.sel = stashMemo.id === stash.id ? stashMemo.sel : null;
+    lib.author = stashMemo.id === stash.id ? stashMemo.author || '' : '';
+    lib.sort = (stashMemo.id === stash.id && stashMemo.sort) || 'az';
     if (lib.observer) { lib.observer.disconnect(); lib.observer = null; }
     view.innerHTML = `
     <div class="stash-head">
@@ -6712,6 +6989,7 @@ body{overflow-x:clip}
         <button class="tab" role="tab" data-mode="grid">Grid</button>
       </div>
     </div>
+    <div class="shelf-tools" id="shelfTools" hidden></div>
     <div id="gameArea">${skeletonGrid(12)}</div>
     ${stash.id === 'scratch' ? `<div class="panel" style="margin-top:18px"><h3>ProjectScratch ids</h3><p class="hint">Drop more project ids into <b>CONFIG.stashes &rarr; scratch.ids</b> — each entry takes <b>{ id, name }</b>.</p></div>` : ''}
     <footer class="legal"><span>${esc(stash.name)}</span><span>served from cdn</span></footer>`;
@@ -6734,6 +7012,7 @@ body{overflow-x:clip}
       lib.games = await getStashGames(stash);
       if (!lib.stash || lib.stash.id !== stash.id) return;
       lib.filtered = lib.games.slice();
+      buildShelfTools();
       applyFilter(memo ? memo.search || '' : '');
       if (memo && memo.restore) {
         memo.restore = false;
