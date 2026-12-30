@@ -2209,7 +2209,7 @@ html[data-reduce="on"] .title{transform:none !important}
   }
 
   const CONFIG = {
-    version: '0.13.2',
+    version: '0.13.3',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2226,10 +2226,10 @@ html[data-reduce="on"] .title{transform:none !important}
         version: 'v0.13.3 \u2014 the client also ships with the site',
         date: '2026 \u00b7 rebuild',
         items: [
-          ['new', 'The YouTube tab has an SVG button: the TypeType client as one self-hosted file at /typetype.svg, framed in place of an instance. Instance takes you back.'],
-          ['fix', 'An SVG that carries an app has to build its frame from a blob URL. A data: frame is an opaque origin, so the app\u2019s own storage calls throw and it never paints \u2014 the file opened as a blank page.'],
-          ['new', 'The deploy now proxies /api to the instance named by TT_URL, so the hosted client can search and play instead of just rendering. Its header says which API it reached.'],
-          ['fix', 'The client ships as /typetype.html instead of running inside the svg\'s blob frame: a blob cannot navigate, so every link left the app. Served as a page with its router in hash mode, links stay inside it.']
+          ['new', 'The YouTube tab has a Client button: the TypeType client served from this site, framed in place of an instance. Instance takes you back.'],
+          ['new', 'The deploy proxies /api to the instance named by TT_URL, so the hosted client can search and play instead of just rendering. Its header says which API it reached.'],
+          ['fix', 'The client is a page of its own, not an app inside the svg\'s blob frame. A blob cannot navigate: the client builds its links from the page path, and in a blob that is a random id, so every click left the app for an address nothing serves. On a real path the links stay inside it.'],
+          ['fix', 'It only exists on the site, so the file you open from disk offers Instance instead of a frame that could not load.']
         ]
       },
       {
@@ -6674,7 +6674,10 @@ html[data-reduce="on"] .title{transform:none !important}
   /* The deploy also carries the client itself, as /typetype.html, unpacked at build
      time. It is the same app served from this origin, so it is useful when no instance
      is reachable, but it still needs /api to search or play, so it stays a switch. */
-  const ttLocal = () => store.get('tt.local', '') === '1';
+  // The client is a page on this site, so it only exists when there is a site. Opened
+  // from disk there is nothing at /typetype.html to frame, and the tab says Instance.
+  const ttServed = () => /^https?:$/.test(location.protocol);
+  const ttLocal = () => ttServed() && store.get('tt.local', '') === '1';
 
   function renderYouTube(force) {
     // A live frame is left alone, so a re-render does not restart the video.
@@ -6723,6 +6726,16 @@ html[data-reduce="on"] .title{transform:none !important}
     // instead of leaving the reader to guess from a spinner.
     if (local) {
       const note = $('#ttApiNote');
+      // Only the deploy serves the client. A host that has just the html would frame a
+      // 404, so ask first and step back to the instance instead of showing the error.
+      fetch('typetype.html', { method: 'HEAD', cache: 'no-store' })
+        .then((res) => {
+          if (res.ok) return;
+          store.del('tt.local');
+          renderYouTube(true);
+          toast('NO CLIENT ON THIS HOST', 'err');
+        })
+        .catch(() => {});
       fetch('/api/instance', { cache: 'no-store' })
         .then((res) => (res.ok ? res.json() : null))
         .then((cfg) => { if (note) note.textContent = cfg && cfg.name ? 'client · api · ' + cfg.name + ' ' + (cfg.version || '') : 'client · api answers, nothing useful'; })
@@ -6730,6 +6743,7 @@ html[data-reduce="on"] .title{transform:none !important}
     }
     $$('#view [data-tt-local]').forEach((b) => {
       b.onclick = () => {
+        if (!local && !ttServed()) { toast('THE CLIENT NEEDS THE SITE', 'err'); return; }
         if (local) store.del('tt.local'); else store.set('tt.local', '1');
         renderYouTube(true);
         toast(local ? 'INSTANCE' : 'SELF-HOSTED CLIENT');
