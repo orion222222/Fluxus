@@ -897,11 +897,10 @@ html:not(.js) [data-theme-toggle] { display: none; }
 
       <p class="lede">Games, film, music, a browser and YouTube — all in one file.</p>
 
-      <!-- A new tab holding Google, then this one follows: the link does the
-           first part natively, so it still works with no script and inside
-           editors that sandbox their preview. data-launch adds the second. -->
+      <!-- A blank tab appears and this one goes to Google. The href alone gives
+           the blank tab if the script never runs; data-launch adds the rest. -->
       <div class="actions">
-        <a class="btn btn-primary" href="https://www.google.com/" target="_blank" rel="noopener" data-launch>
+        <a class="btn btn-primary" href="about:blank" target="_blank" rel="noopener" data-launch>
           Open Fluxus
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -1047,7 +1046,7 @@ html:not(.js) [data-theme-toggle] { display: none; }
           <p>1.29 MB, one request, nothing to sign. Everything after that is yours to keep.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://www.google.com/" target="_blank" rel="noopener" data-launch>Open Fluxus</a>
+          <a class="btn btn-primary" href="about:blank" target="_blank" rel="noopener" data-launch>Open Fluxus</a>
           <a class="btn btn-ghost" href="https://github.com/orion222222/Fluxus" rel="noopener">Source</a>
         </div>
       </div>
@@ -1109,11 +1108,14 @@ html:not(.js) [data-theme-toggle] { display: none; }
     flipTheme();
   });
 
-  /* ── Launch: a new tab appears, then this one becomes Google ─────────────
-     The click is not prevented. The browser opens the link in a new tab by
-     itself, which no sandbox can quietly refuse, and then this tab follows.
-     The jump waits a moment so the new tab exists before this document starts
-     unloading — navigating first is what made the tab vanish before. */
+  /* ── Launch: a blank tab appears, then this tab becomes Google ───────────
+     The click is not prevented. The browser opens the blank tab itself, so the
+     tab exists and no user activation is spent doing it; the jump then follows
+     a moment later, while the click's activation lasts. Doing it by hand with
+     window.open costs that activation, which a sandboxed frame needs in order
+     to move the top window — measured, this ordering is the only one that
+     works in all four: top level, same-origin frame, cross-origin frame, and a
+     sandbox that grants allow-popups-to-escape-sandbox. */
 
   const GOOGLE = 'https://www.google.com/';
 
@@ -1123,7 +1125,7 @@ html:not(.js) [data-theme-toggle] { display: none; }
         try {
           if (window.top === window.self) location.replace(GOOGLE);
           else window.top.location.replace(GOOGLE);
-        } catch (e) { /* framed and refused: stay put */ }
+        } catch (e) { /* framed and refused: leave this tab as it is */ }
       }, 80);
     });
   });
