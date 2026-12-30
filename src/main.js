@@ -47,8 +47,9 @@ const CONFIG = {
       version: 'v0.13.4 \u2014 gameports',
       date: '2026 \u00b7 games',
       items: [
-        ['new', 'A new shelf, Gameports: twenty-six single-file ports taken from the web-port catalog, each one credited to the person who ported it.'],
+        ['new', 'A new shelf, Community ports: twenty-six single-file ports taken from the web-port catalog, each one credited to the person who ported it.'],
         ['new', 'The porter\u2019s name sits under every title on the shelf, and the details view carries it in the eyebrow and in the rail.'],
+        ['new', 'Porter chips cut the shelf to one person, and the sort tabs re-order it: A\u2013Z, Z\u2013A, Porter, or Size. Search reads porters too, and the count chip says how many of the shelf are left.'],
         ['new', 'Covers are real frames from each build, captured at the title screen or in play, so the shelf looks like the games it opens.'],
         ['fix', 'St4tue\u2019s Collection and Legoshi\u2019s Collection are gone, with their credits lines and their counts.']
       ]
@@ -755,10 +756,10 @@ const CONFIG = {
       covers: 'https://cdn.jsdelivr.net/gh/a456pur/seraph@main/images/thumbnails/'
     },    {
       id: 'gameports',
-      name: 'Gameports',
-      art: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/content-warning.jpg',
+      name: 'Community ports',
+      art: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/content-warning.jpg',
       tag: 'github \u00b7 single file',
-      desc: 'Twenty-six ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it.',
+      desc: 'Twenty-six ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the shelf by porter or re-sort it.',
       loader: 'list',
       games: [
         {
@@ -767,7 +768,7 @@ const CONFIG = {
           author: 'Eric Larpman',
           desc: 'Claire’s hike up the mountain, and the phone that keeps ringing.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/a-short-hike-port@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/a-short-hike.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/a-short-hike.jpg',
           size: '15 KB'
         },
         {
@@ -776,7 +777,7 @@ const CONFIG = {
           author: 'slqnt',
           desc: 'Tower defence — apes against a sky full of helium.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/apesvshelium-port@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/apes-vs-helium.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/apes-vs-helium.jpg',
           size: '18 KB'
         },
         {
@@ -785,7 +786,7 @@ const CONFIG = {
           author: 'crax',
           desc: 'Idle fishing with a black hole doing the work.',
           url: 'https://raw.githack.com/mynamescrax/gamesforaetheris/main/trashclashroyale/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/black-hole-fishing.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/black-hole-fishing.jpg',
           raw: true,
           size: '7.6 MB'
         },
@@ -795,7 +796,7 @@ const CONFIG = {
           author: 'thugalicious',
           desc: 'Co-op horror: film the monster, sell the footage.',
           url: 'https://cdn.jsdelivr.net/gh/thirstygithub/content-warning-web@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/content-warning.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/content-warning.jpg',
           size: '96 KB'
         },
         {
@@ -804,7 +805,7 @@ const CONFIG = {
           author: 'crackers',
           desc: 'Global Strike — the 1.6 build running in wasm.',
           url: 'https://raw.githack.com/woahhcrackers/Global-Strike/main/sf-gs.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/counter-strike-16.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/counter-strike-16.jpg',
           raw: true,
           size: '11 MB'
         },
@@ -814,7 +815,7 @@ const CONFIG = {
           author: 'Eric Larpman',
           desc: 'The visual novel and its side stories in one file.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/ddlc-plus-port@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/ddlc-plus.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/ddlc-plus.jpg',
           size: '22 KB'
         },
         {
@@ -823,7 +824,7 @@ const CONFIG = {
           author: 'Eric Larpman',
           desc: 'A night shift at the aquarium that does not stay quiet.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/DSWTF-Port@main/DSWTF-Single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/dont-sleep-fishes.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/dont-sleep-fishes.jpg',
           size: '12 KB'
         },
         {
@@ -832,7 +833,7 @@ const CONFIG = {
           author: '0opsb0y',
           desc: 'Bowling, but downhill, with physics doing the rest.',
           url: 'https://raw.githack.com/ashtonmkatz-ops/downhill-bowling-2-web/main/downhill-bowling-single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/downhill-bowling-2.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/downhill-bowling-2.jpg',
           raw: true,
           size: '51 MB'
         },
@@ -842,7 +843,7 @@ const CONFIG = {
           author: 'Eric Larpman',
           desc: 'Fallout 2, booted through the V.A.S.T. wasm loader.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Fallout-2-Web@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/fallout-2.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/fallout-2.jpg',
           size: '20 KB'
         },
         {
@@ -851,7 +852,7 @@ const CONFIG = {
           author: 'Eric Larpman',
           desc: 'The Shrek’s Hotel fan sequel, in a browser tab.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/FNASH2@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/fnash2.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/fnash2.jpg',
           size: '9 KB'
         },
         {
@@ -860,7 +861,7 @@ const CONFIG = {
           author: 'thatmilkdude',
           desc: 'Five Nights at Treasure Island — the FNAF fan game.',
           url: 'https://raw.githack.com/IordBeerus/Five-Nights-at-Treasure-Island/main/index.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/fnati.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/fnati.jpg',
           raw: true,
           size: '43 MB'
         },
@@ -870,7 +871,7 @@ const CONFIG = {
           author: 'Camzzz',
           desc: 'Party gambling minigames for a room full of friends.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/GWYF-port@main/GWYF-Single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/gamble-friends.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/gamble-friends.jpg',
           size: '11 KB'
         },
         {
@@ -879,7 +880,7 @@ const CONFIG = {
           author: 'Eric Larpman',
           desc: 'A slot machine in ASCII, and it takes everything.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Gambonanza-Port@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/gambonanza.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/gambonanza.jpg',
           size: '9 KB'
         },
         {
@@ -888,7 +889,7 @@ const CONFIG = {
           author: 'mym',
           desc: 'Hexic HD — rotate the gems, clear the board.',
           url: 'https://raw.githack.com/interloper-mym/Hexic-hd-web/main/index.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/hexic-hd.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/hexic-hd.jpg',
           raw: true,
           size: '42 MB'
         },
@@ -898,7 +899,7 @@ const CONFIG = {
           author: 'Eric Larpman',
           desc: 'Single-file build, streamed from the porter’s own repo.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/hurricane-outbreak-port@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/hurricane-outbreak.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/hurricane-outbreak.jpg',
           size: '5 KB'
         },
         {
@@ -907,7 +908,7 @@ const CONFIG = {
           author: 'mym',
           desc: 'Match-three on a full 3D board — the demo build.',
           url: 'https://raw.githack.com/interloper-mym/Jewelrift-Demo-Web/main/fullquality.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/jewelrift.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/jewelrift.jpg',
           raw: true,
           size: '100 MB'
         },
@@ -917,7 +918,7 @@ const CONFIG = {
           author: 'zay',
           desc: 'One defuses, the rest read the manual.',
           url: 'https://cdn.jsdelivr.net/gh/squidward5/ktane-webport@main/singlefile.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/ktane.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/ktane.jpg',
           size: '30 KB'
         },
         {
@@ -926,7 +927,7 @@ const CONFIG = {
           author: 'Eric Larpman',
           desc: 'Draw the roads, keep the traffic moving.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Mini-Motorways-Port@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/mini-motorways.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/mini-motorways.jpg',
           size: '23 KB'
         },
         {
@@ -935,7 +936,7 @@ const CONFIG = {
           author: 'apollo',
           desc: 'The freighter, the crew, and what came back with them.',
           url: 'https://cdn.jsdelivr.net/gh/3cfl/mouthwashing-webport@main/singlefile.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/mouthwashing.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/mouthwashing.jpg',
           size: '549 KB'
         },
         {
@@ -944,7 +945,7 @@ const CONFIG = {
           author: 'Eric Larpman',
           desc: 'The mobile shooter, running in a browser tab.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Pixel-Gun-3D-Port@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/pixel-gun-3d.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/pixel-gun-3d.jpg',
           size: '27 KB'
         },
         {
@@ -953,7 +954,7 @@ const CONFIG = {
           author: 'aj',
           desc: 'Plants vs. Zombies Fusion — the fan-made hybrid.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/PVZF-Port@main/single-pvzf.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/pvz-fusion.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/pvz-fusion.jpg',
           size: '30 KB'
         },
         {
@@ -962,7 +963,7 @@ const CONFIG = {
           author: 'Eric Larpman',
           desc: 'Plants vs. Zombies Heroes — the card battler.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/pvz-heros-port@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/pvz-heroes.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/pvz-heroes.jpg',
           size: '11 KB'
         },
         {
@@ -971,7 +972,7 @@ const CONFIG = {
           author: 'zay',
           desc: 'Car football, unofficial web port.',
           url: 'https://cdn.jsdelivr.net/gh/squidward5/rl-webport@main/single-file.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/rocket-league.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/rocket-league.jpg',
           size: '1.1 MB'
         },
         {
@@ -980,7 +981,7 @@ const CONFIG = {
           author: 'thugalicious',
           desc: 'Small-time dealing, one shift at a time.',
           url: 'https://cdn.jsdelivr.net/gh/thirstygithub/schedule-1-web@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/schedule-1.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/schedule-1.jpg',
           size: '317 KB'
         },
         {
@@ -989,7 +990,7 @@ const CONFIG = {
           author: 'Eric Larpman',
           desc: 'Build the office, ship the product.',
           url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Startup-Company-Port@main/single.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/startup-company.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/startup-company.jpg',
           size: '22 KB'
         },
         {
@@ -998,7 +999,7 @@ const CONFIG = {
           author: 'spawn',
           desc: 'The platformer, single file.',
           url: 'https://cdn.jsdelivr.net/gh/spawndotenter/super-meat-boy-webport@main/meatboysinglefile.html',
-          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@gameports/covers/gameports/super-meat-boy.jpg',
+          cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/super-meat-boy.jpg',
           size: '358 KB'
         }
       ]
@@ -1855,7 +1856,7 @@ const CREDITS = {
     ['4games', 'learningapi'],
     ['Seraph', 'a456pur'],
     ['3kh0', '3kh0'],
-    ['Gameports', 'webportlist/catalog \u00b7 porters']
+    ['Community ports', 'webportlist/catalog \u00b7 porters']
   ],
   proxies: [
     ['Refract', 'two cloudfront mirrors'],
@@ -4262,9 +4263,35 @@ const altAttr = (list) => (list && list.length ? ` data-alt="${esc(JSON.stringif
 const PAGE = 60;
 const lib = {
   stash: null, games: [], filtered: [], shown: 0, observer: null,
-  mode: 'details', sel: null, listShown: 0, search: ''
+  mode: 'details', sel: null, listShown: 0, search: '', author: '', sort: 'az'
 };
-const stashMemo = { id: null, search: '', scroll: 0, restore: false, sel: null, mode: null };
+const stashMemo = { id: null, search: '', scroll: 0, restore: false, sel: null, mode: null, author: '', sort: 'az' };
+
+/* Shelves that credit their games can be cut by porter and re-ordered. */
+const SHELF_SORTS = [['az', 'A\u2013Z'], ['za', 'Z\u2013A'], ['by', 'Porter'], ['size', 'Size']];
+
+const sizeBytes = (label) => {
+  const n = parseFloat(String(label || '').replace(/[^\d.]/g, ''));
+  if (!isFinite(n)) return -1;
+  const unit = String(label || '').toUpperCase();
+  return n * (unit.includes('GB') ? 1073741824 : unit.includes('MB') ? 1048576 : unit.includes('KB') ? 1024 : 1);
+};
+
+function shelfAuthors() {
+  const tally = new Map();
+  lib.games.forEach((g) => { if (g.author) tally.set(g.author, (tally.get(g.author) || 0) + 1); });
+  return [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+function sortShelf(list) {
+  const out = list.slice();
+  const az = (a, b) => a.name.localeCompare(b.name);
+  if (lib.sort === 'za') out.sort((a, b) => b.name.localeCompare(a.name));
+  else if (lib.sort === 'by') out.sort((a, b) => String(a.author || '~').localeCompare(String(b.author || '~')) || az(a, b));
+  else if (lib.sort === 'size') out.sort((a, b) => sizeBytes(b.size) - sizeBytes(a.size) || az(a, b));
+  else out.sort(az);
+  return out;
+}
 
 function identicon(name) {
   let h = 2166136261;
@@ -4388,8 +4415,7 @@ function appendPage() {
   const chunk = lib.filtered.slice(lib.shown, lib.shown + PAGE);
   grid.insertAdjacentHTML('beforeend', chunk.map(gameCardHTML).join(''));
   lib.shown += chunk.length;
-  const counter = $('#gameCount');
-  if (counter) counter.textContent = fmt(lib.filtered.length) + ' ' + gamesWord(lib.filtered.length);
+  countGames();
   const more = $('#loadMore');
   if (more) more.classList.toggle('hide', lib.shown >= lib.filtered.length);
 }
@@ -4411,7 +4437,12 @@ function setMode(mode) {
 }
 function countGames() {
   const counter = $('#gameCount');
-  if (counter) counter.textContent = fmt(lib.filtered.length) + ' ' + gamesWord(lib.filtered.length);
+  if (!counter) return;
+  const shown = lib.filtered.length;
+  const cut = shown !== lib.games.length;
+  counter.textContent = cut
+    ? fmt(shown) + ' of ' + fmt(lib.games.length)
+    : fmt(shown) + ' ' + gamesWord(shown);
 }
 function renderGridArea() {
   const area = $('#gameArea');
@@ -4640,7 +4671,8 @@ function renderGameArea() {
   const area = $('#gameArea');
   if (!area) return;
   if (!lib.filtered.length) {
-    area.innerHTML = `<div class="empty">NO GAMES MATCH &ldquo;${esc(lib.search || '')}&rdquo;<br><br>Try a shorter search.</div>`;
+    const cut = lib.author ? ` in ${esc(lib.author)}` : '';
+    area.innerHTML = `<div class="empty">NO GAMES MATCH &ldquo;${esc(lib.search || '')}&rdquo;${cut}<br><br>Try a shorter search, or All porters.</div>`;
     countGames();
     return;
   }
@@ -4648,11 +4680,59 @@ function renderGameArea() {
   countGames();
 }
 function applyFilter(q) {
-  lib.search = q.trim();
+  lib.search = String(q || '').trim();
   const needle = lib.search.toLowerCase();
-  lib.filtered = needle ? lib.games.filter((g) => g.name.toLowerCase().includes(needle)) : lib.games.slice();
+  const pool = needle
+    ? lib.games.filter((g) => (g.name + ' ' + (g.author || '')).toLowerCase().includes(needle))
+    : lib.games.slice();
+  lib.filtered = sortShelf(lib.author ? pool.filter((g) => g.author === lib.author) : pool);
   lib.shown = 0;
+  syncShelfTools();
   renderGameArea();
+}
+
+/* The porter rail and the sort tabs exist only where the shelf credits people. */
+function buildShelfTools() {
+  const host = $('#shelfTools');
+  if (!host) return;
+  const authors = shelfAuthors();
+  if (authors.length < 2) { host.hidden = true; return; }
+  host.hidden = false;
+  host.innerHTML = `
+    <div class="shelf-filter" role="group" aria-label="Filter by porter">
+      <button class="f-chip" data-author="" aria-pressed="${!lib.author}">All porters<span>${lib.games.length}</span></button>
+      ${authors.map(([name, n]) => `<button class="f-chip" data-author="${esc(name)}" aria-pressed="${lib.author === name}">${esc(name)}<span>${n}</span></button>`).join('')}
+    </div>
+    <div class="tabs shelf-sort" role="tablist" aria-label="Sort games">
+      ${SHELF_SORTS.map(([key, label]) => `<button class="tab" role="tab" data-sort="${key}" aria-selected="${lib.sort === key}">${label}</button>`).join('')}
+    </div>`;
+  $$('[data-author]', host).forEach((el) => {
+    el.onclick = () => {
+      lib.author = el.dataset.author;
+      stashMemo.id = lib.stash.id;
+      stashMemo.author = lib.author;
+      applyFilter($('#gameSearch') ? $('#gameSearch').value : lib.search);
+    };
+  });
+  $$('[data-sort]', host).forEach((el) => {
+    el.onclick = () => {
+      lib.sort = el.dataset.sort;
+      stashMemo.id = lib.stash.id;
+      stashMemo.sort = lib.sort;
+      applyFilter($('#gameSearch') ? $('#gameSearch').value : lib.search);
+    };
+  });
+}
+
+function syncShelfTools() {
+  const host = $('#shelfTools');
+  if (!host || host.hidden) return;
+  $$('[data-author]', host).forEach((el) => {
+    el.setAttribute('aria-pressed', String((el.dataset.author || '') === (lib.author || '')));
+  });
+  $$('[data-sort]', host).forEach((el) => {
+    el.setAttribute('aria-selected', String(el.dataset.sort === lib.sort));
+  });
 }
 async function renderStash(id) {
   const stash = findStash(id);
@@ -4664,6 +4744,8 @@ async function renderStash(id) {
   lib.stash = stash; lib.games = []; lib.filtered = []; lib.shown = 0; lib.search = '';
   lib.mode = store.get('games.view', 'details') === 'grid' ? 'grid' : 'details';
   lib.sel = stashMemo.id === stash.id ? stashMemo.sel : null;
+  lib.author = stashMemo.id === stash.id ? stashMemo.author || '' : '';
+  lib.sort = (stashMemo.id === stash.id && stashMemo.sort) || 'az';
   if (lib.observer) { lib.observer.disconnect(); lib.observer = null; }
   view.innerHTML = `
     <div class="stash-head">
@@ -4679,6 +4761,7 @@ async function renderStash(id) {
         <button class="tab" role="tab" data-mode="grid">Grid</button>
       </div>
     </div>
+    <div class="shelf-tools" id="shelfTools" hidden></div>
     <div id="gameArea">${skeletonGrid(12)}</div>
     ${stash.id === 'scratch' ? `<div class="panel" style="margin-top:18px"><h3>ProjectScratch ids</h3><p class="hint">Drop more project ids into <b>CONFIG.stashes &rarr; scratch.ids</b> — each entry takes <b>{ id, name }</b>.</p></div>` : ''}
     <footer class="legal"><span>${esc(stash.name)}</span><span>served from cdn</span></footer>`;
@@ -4701,6 +4784,7 @@ async function renderStash(id) {
     lib.games = await getStashGames(stash);
     if (!lib.stash || lib.stash.id !== stash.id) return;
     lib.filtered = lib.games.slice();
+    buildShelfTools();
     applyFilter(memo ? memo.search || '' : '');
     if (memo && memo.restore) {
       memo.restore = false;
