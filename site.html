@@ -1109,13 +1109,14 @@ html:not(.js) [data-theme-toggle] { display: none; }
   });
 
   /* ── Launch: the page moves into a new tab, this tab becomes Google ──────
-     window.open gives a blank tab we own, and the document is written into it,
-     because in an editor there is no app beside this file to link to and no URL
-     that would reload anything but the editor. The copy carries its own CSS and
-     script, so it lands styled and working. Then this tab leaves for Google.
+     The same method Fluxus itself uses when it opens a game in a new tab: a
+     window at about:blank, the document written into it, opener left null so
+     the copy keeps no handle back here. Building an address instead is what
+     lands on the editor, since a relative path resolves against whatever page
+     is hosting this one.
 
-     Order still matters: the tab is made before this document starts unloading,
-     and the jump is last so nothing here races the copy. */
+     If the popup is blocked there is nothing to put the page into, so this tab
+     stays put rather than leaving the reader with neither. */
 
   const GOOGLE = 'https://www.google.com/';
 
@@ -1124,13 +1125,14 @@ html:not(.js) [data-theme-toggle] { display: none; }
       event.preventDefault();
 
       const tab = window.open('about:blank', '_blank');
-      if (tab) {
-        try {
-          tab.document.open();
-          tab.document.write('<!doctype html>' + document.documentElement.outerHTML);
-          tab.document.close();
-        } catch (e) { /* the tab stays blank rather than half-written */ }
-      }
+      if (!tab) return;
+
+      try {
+        tab.document.open();
+        tab.document.write('<!doctype html>' + document.documentElement.outerHTML);
+        tab.document.close();
+        tab.opener = null;
+      } catch (e) { /* the tab stays blank rather than half-written */ }
 
       try {
         if (window.top === window.self) location.replace(GOOGLE);
