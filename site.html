@@ -1108,25 +1108,34 @@ html:not(.js) [data-theme-toggle] { display: none; }
     flipTheme();
   });
 
-  /* ── Launch: a blank tab appears, then this tab becomes Google ───────────
-     The click is not prevented. The browser opens the blank tab itself, so the
-     tab exists and no user activation is spent doing it; the jump then follows
-     a moment later, while the click's activation lasts. Doing it by hand with
-     window.open costs that activation, which a sandboxed frame needs in order
-     to move the top window — measured, this ordering is the only one that
-     works in all four: top level, same-origin frame, cross-origin frame, and a
-     sandbox that grants allow-popups-to-escape-sandbox. */
+  /* ── Launch: the page moves into a new tab, this tab becomes Google ──────
+     window.open gives a blank tab we own, and the document is written into it,
+     because in an editor there is no app beside this file to link to and no URL
+     that would reload anything but the editor. The copy carries its own CSS and
+     script, so it lands styled and working. Then this tab leaves for Google.
+
+     Order still matters: the tab is made before this document starts unloading,
+     and the jump is last so nothing here races the copy. */
 
   const GOOGLE = 'https://www.google.com/';
 
   document.querySelectorAll('[data-launch]').forEach((link) => {
-    link.addEventListener('click', () => {
-      setTimeout(() => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+
+      const tab = window.open('about:blank', '_blank');
+      if (tab) {
         try {
-          if (window.top === window.self) location.replace(GOOGLE);
-          else window.top.location.replace(GOOGLE);
-        } catch (e) { /* framed and refused: leave this tab as it is */ }
-      }, 80);
+          tab.document.open();
+          tab.document.write('<!doctype html>' + document.documentElement.outerHTML);
+          tab.document.close();
+        } catch (e) { /* the tab stays blank rather than half-written */ }
+      }
+
+      try {
+        if (window.top === window.self) location.replace(GOOGLE);
+        else window.top.location.replace(GOOGLE);
+      } catch (e) { /* framed and refused: leave this tab as it is */ }
     });
   });
 
