@@ -49,7 +49,8 @@ const CONFIG = {
       items: [
         ['new', 'The YouTube tab has an SVG button: the TypeType client as one self-hosted file at /typetype.svg, framed in place of an instance. Instance takes you back.'],
         ['fix', 'An SVG that carries an app has to build its frame from a blob URL. A data: frame is an opaque origin, so the app\u2019s own storage calls throw and it never paints \u2014 the file opened as a blank page.'],
-        ['note', 'The hosted build is the client only. It renders, but searching and playing need a server, so it says so in the header instead of looking broken.']
+        ['new', 'The deploy now proxies /api to the instance named by TT_URL, so the hosted client can search and play instead of just rendering. Its header says which API it reached.'],
+        ['fix', 'Inside a blob frame, fetch("/api") fails with "Failed to parse URL": a blob has no path to resolve against. The wrapper now gives the app an absolute base and tells it the API address.']
       ]
     },
     {
@@ -4645,7 +4646,7 @@ function renderYouTube(force) {
         <span class="tt-dot"></span>
         <b>YouTube</b>
         <span class="tt-sub">${esc(local ? 'self-hosted svg' : ttHostOf(url))}</span>
-        <span class="tt-note">${local ? 'svg build &middot; a server still does the searching' : 'framed &middot; new tab is about:blank'}</span>
+        <span class="tt-note" id="ttApiNote">${local ? 'svg build &middot; api&hellip;' : 'framed &middot; new tab is about:blank'}</span>
         <div class="tt-acts">
           <button class="tt-btn" data-tt-launch>${icon('ext')} New tab</button>
           <button class="tt-btn" data-tt-local>${icon('globe')} ${local ? 'Instance' : 'SVG'}</button>
@@ -4677,6 +4678,15 @@ function renderYouTube(force) {
     if (input) { input.focus(); input.select(); }
   };
   $$('#view [data-tt-source]').forEach((b) => { b.onclick = openPick; });
+  // The self-hosted build is only as good as the /api behind it, so say which it got
+  // instead of leaving the reader to guess from a spinner.
+  if (local) {
+    const note = $('#ttApiNote');
+    fetch('/api/instance', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cfg) => { if (note) note.textContent = cfg && cfg.name ? 'svg build · api · ' + cfg.name + ' ' + (cfg.version || '') : 'svg build · api answers, nothing useful'; })
+      .catch(() => { if (note) note.textContent = 'svg build · no api, set TT_URL on the deploy'; });
+  }
   $$('#view [data-tt-local]').forEach((b) => {
     b.onclick = () => {
       if (local) store.del('tt.local'); else store.set('tt.local', '1');

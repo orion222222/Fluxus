@@ -17,7 +17,9 @@ server {
     gzip_min_length 1024;
     gzip_vary on;
     gzip_proxied any;
-    gzip_types text/html text/css application/javascript application/json image/svg+xml;
+    # text/html is compressed by default; naming it again makes nginx warn about a
+    # duplicate MIME type at every start.
+    gzip_types text/css application/javascript application/json image/svg+xml;
 
     # One file, named the same on every deploy: revalidate rather than cache.
     add_header Cache-Control "no-cache" always;
@@ -44,10 +46,16 @@ server {
         add_header X-Content-Type-Options "nosniff" always;
     }
 
+    # The self-hosted client at /typetype.svg is served from this origin, so it asks
+    # for /api here. The entrypoint writes this include: a proxy to the instance named
+    # by TT_URL, or a 503 that says no server is set. Without it the tab renders the
+    # client and nothing else, because every search and every stream goes through it.
+    include /etc/nginx/conf.d/fluxus-api.inc;
+
     # Routing is in the hash, so every real path is index.html. The fallback
     # keeps /index.html and any future path route working.
     location / {
-        try_files $uri $uri/ __TT_FALLBACK__;
+        try_files $uri $uri/ /index.html;
     }
 
     location ~ /\. {
