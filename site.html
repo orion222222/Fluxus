@@ -753,8 +753,15 @@ kbd {
   box-shadow: var(--edge);
   translate: 100% 0;
   visibility: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   transition: translate 320ms var(--ease), visibility 0s linear 320ms;
 }
+
+/* with five links the drawer can outgrow a short phone: scroll it rather than
+   let flex shrink the links to nothing */
+.drawer-links,
+.drawer-foot { flex: none; }
 .drawer.is-open { translate: 0 0; visibility: visible; transition: translate 320ms var(--ease), visibility 0s; }
 
 .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
@@ -813,6 +820,84 @@ html:not(.js) [data-theme-toggle] { display: none; }
   :root { --border: rgba(255, 255, 255, 0.22); --border-strong: rgba(255, 255, 255, 0.34); --text-muted: #B9B9C2; }
   html[data-theme="light"] { --border: rgba(24, 24, 27, 0.24); --border-strong: rgba(24, 24, 27, 0.4); --text-muted: #43434A; }
 }
+/* ── Shelves: the real inventory ──────────────────────────────────────────*/
+
+.block-lede {
+  max-width: 62ch;
+  margin: 0 0 var(--s6);
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.shelf-card { container-type: inline-size; }
+
+.shelf-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2) var(--s3);
+  font-size: 1rem;
+  letter-spacing: -0.008em;
+}
+
+.shelf-n {
+  font-size: var(--label);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.shelf-list { list-style: none; margin: 0; padding: 0; }
+.shelf-list li { padding-block: var(--s4); border-block-start: 1px solid var(--border); }
+.shelf-list li:first-child { border-block-start: 0; padding-block-start: var(--s1); }
+.shelf-list.tight li { padding-block: var(--s3); }
+
+.shelf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); }
+.shelf-name { font-weight: 600; font-size: 0.9375rem; color: var(--text); }
+.shelf-tag {
+  font-size: var(--label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.shelf-list p { margin: var(--s1) 0 0; color: var(--text-muted); font-size: 0.9rem; max-width: 62ch; }
+
+.shelf-row3 {
+  display: grid;
+  gap: var(--s4);
+  margin-block-start: var(--s4);
+}
+.shelf-lede { margin: 0; color: var(--text-muted); font-size: 0.9rem; max-width: 46ch; }
+
+.shelf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+}
+.shelf-chips li {
+  font-size: 0.8125rem;
+  padding: 0.1rem var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-chip);
+  color: var(--text-muted);
+}
+
+.shelf-sub {
+  margin: var(--s5) 0 0;
+  font-size: var(--label);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+@media (min-width: 62rem) {
+  .shelf-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body>
@@ -833,6 +918,7 @@ html:not(.js) [data-theme-toggle] { display: none; }
     <nav class="nav-links" id="navLinks" aria-label="Sections">
       <span class="nav-rail" id="navRail" aria-hidden="true"></span>
       <a href="#features" data-nav="features">Features</a>
+      <a href="#shelves" data-nav="shelves">Shelves</a>
       <a href="#craft" data-nav="craft">Craft</a>
       <a href="#changelog" data-nav="changelog">Changelog</a>
     </nav>
@@ -873,6 +959,7 @@ html:not(.js) [data-theme-toggle] { display: none; }
   </div>
   <nav class="drawer-links" aria-label="Sections">
     <a href="#features">Features</a>
+    <a href="#shelves">Shelves</a>
     <a href="#craft">Craft</a>
     <a href="#changelog">Changelog</a>
     <a href="#start">Start</a>
@@ -911,6 +998,7 @@ html:not(.js) [data-theme-toggle] { display: none; }
         <div><dt>Size</dt><dd>1.29 MB</dd></div>
         <div><dt>Files</dt><dd>1</dd></div>
         <div><dt>Tabs</dt><dd>9</dd></div>
+        <div><dt>Stashes</dt><dd>13</dd></div>
         <div><dt>Trackers</dt><dd>0</dd></div>
       </dl>
     </div>
@@ -963,10 +1051,147 @@ html:not(.js) [data-theme-toggle] { display: none; }
     </div>
   </section>
 
+  <section class="block" id="shelves" aria-labelledby="shelvesTitle">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="num">02 — On the shelves</span>
+        <h2 id="shelvesTitle">13 game stashes, 4 proxies, one wiki</h2>
+      </div>
+
+    <p class="block-lede">Games are not packed into the file. The app reads these stashes when you open Games, so the library is as current as the CDN it reads from. Every name and line below is the app's own description of its own shelf, taken from its config.</p>
+
+    <article class="card shelf-card" data-reveal>
+      <h3 class="shelf-title">Games <span class="shelf-n">13 stashes</span></h3>
+      <ul class="shelf-list">
+          <li>
+            <div class="shelf-head"><span class="shelf-name">GN-Math</span><span class="shelf-tag">jsdelivr · zones</span></div>
+            <p>The classic GN-Math stash. Hundreds of browser games, cover art included, all served straight from the CDN.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Darknux</span><span class="shelf-tag">jsdelivr · zones</span></div>
+            <p>Sonic hacks, ports and emulator zones. Big library, crisp covers, one click to play.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">UGS</span><span class="shelf-tag">jsdelivr · singlefile</span></div>
+            <p>The UGS single-file collection. Thousands of HTML games with no cover art — just raw playable files.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">ProjectScratch</span><span class="shelf-tag">scratch · ids</span></div>
+            <p>Scratch projects played through the official embed player. Project IDs land in the next drop.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Noah’s Hub</span><span class="shelf-tag">jsdelivr · manifest</span></div>
+            <p>Noah’s tutoring hub stash — 400+ games with covers, authors and descriptions baked in.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Maybe Truffled</span><span class="shelf-tag">jsdelivr · catalog</span></div>
+            <p>The Truffled library, 6,000 entries deep. Icons included, some titles hosted off-site.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Chicken Kings Vault</span><span class="shelf-tag">jsdelivr · manifest</span></div>
+            <p>The Chicken Kings Vault. 820 single-file games with cover art, all mapped from one manifest.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">StrongD0g</span><span class="shelf-tag">jsdelivr · catalog</span></div>
+            <p>StrongD0g’s page, 250+ games with covers, scraped from its own index.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">4games</span><span class="shelf-tag">jsdelivr · math.json</span></div>
+            <p>4games — 260 single-file browser games with covers, mapped from one math.json manifest. Two repo mirrors behind it.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Seraph</span><span class="shelf-tag">jsdelivr · games folder</span></div>
+            <p>The Seraph shelf — 501 games, each one a folder in the repo, every cover pulled from images/thumbnails. Read straight from its own catalog page.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Legoshi’s Collection</span><span class="shelf-tag">github · singlefile</span></div>
+            <p>Legoshi’s own shelf — five single-file builds from orion222222/games. Two stream from the repo; three are 200 MB+ release builds pulled through a mirror and framed locally.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">3kh0</span><span class="shelf-tag">jsdelivr · games.json</span></div>
+            <p>The 3kh0 shelf — 143 games with their own artwork, read from the site’s config/games.json. Folder-per-game builds, played straight off the CDN.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">St4tue’s Collection</span><span class="shelf-tag">github · singlefile</span></div>
+            <p>St4tue’s own shelf — three single-file ports from orion222222/ports. Each build carries its own CDN base, so the games stream from the repos holding their assets.</p>
+          </li>
+      </ul>
+    </article>
+
+    <div class="shelf-row3">
+      <article class="card shelf-card" data-reveal>
+        <h3 class="shelf-title">Proxy browsers <span class="shelf-n">4</span></h3>
+        <ul class="shelf-list tight">
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Refract</span><span class="shelf-tag">2 mirrors</span></div>
+            <p>Fast tabbed proxy. Two mirrors on hand.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Solara</span><span class="shelf-tag">1 mirror</span></div>
+            <p>Lightweight proxy served as a single document.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">InvsiBrowser</span><span class="shelf-tag">1 mirror</span></div>
+            <p>Cloaked proxy that dresses itself up as a shoe store.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Aether</span><span class="shelf-tag">3 mirrors</span></div>
+            <p>Three study-portal mirrors on Google Storage. Cycle mirrors from the rail.</p>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card shelf-card" data-reveal>
+        <h3 class="shelf-title">FMHY <span class="shelf-n">18 pages</span></h3>
+        <p class="shelf-lede">Free Media Heck Yeah — the entire wiki, mirrored inside the arcade and searchable.</p>
+        <ul class="shelf-chips">
+            <li><span class="shelf-name">Wiki Index</span></li>
+            <li><span class="shelf-name">Adblocking / Privacy</span></li>
+            <li><span class="shelf-name">Artificial Intelligence</span></li>
+            <li><span class="shelf-name">Movies / TV / Anime</span></li>
+            <li><span class="shelf-name">Music / Podcasts / Radio</span></li>
+            <li><span class="shelf-name">Gaming / Emulation</span></li>
+            <li><span class="shelf-name">Books / Comics / Manga</span></li>
+            <li><span class="shelf-name">Downloading</span></li>
+        </ul>
+      </article>
+
+      <article class="card shelf-card" data-reveal>
+        <h3 class="shelf-title">Tools <span class="shelf-n">2 shelves</span></h3>
+        <ul class="shelf-list tight">
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Jikan</span><span class="shelf-tag">in the page</span></div>
+            <p>Unofficial MyAnimeList data — top anime, top manga and character rankings.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Seraph app shelf</span><span class="shelf-tag">jsdelivr · apps</span></div>
+            <p>Emulators, a Flash player, a Windows 11 sandbox and other utilities from the Seraph app shelf.</p>
+          </li>
+        </ul>
+        <h4 class="shelf-sub">Waiting on a CDN</h4>
+        <ul class="shelf-list tight">
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Now.gg</span><span class="shelf-tag">not yet</span></div>
+            <p>Cloud Android games. Needs a launcher bridge before it ships.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Dahub</span><span class="shelf-tag">not yet</span></div>
+            <p>Stash requested by the community. Waiting on a CDN map.</p>
+          </li>
+          <li>
+            <div class="shelf-head"><span class="shelf-name">Emulated</span><span class="shelf-tag">not yet</span></div>
+            <p>Emulator-first stash with ROM hand-off.</p>
+          </li>
+        </ul>
+      </article>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="craft" aria-labelledby="craftTitle">
     <div class="wrap">
       <div class="block-head">
-        <span class="num">02 — Craft</span>
+        <span class="num">03 — Craft</span>
         <h2 id="craftTitle">Why it stays readable at hour three</h2>
       </div>
 
@@ -998,7 +1223,7 @@ html:not(.js) [data-theme-toggle] { display: none; }
   <section class="block" id="changelog" aria-labelledby="logTitle">
     <div class="wrap">
       <div class="block-head">
-        <span class="num">03 — Changelog</span>
+        <span class="num">04 — Changelog</span>
         <h2 id="logTitle">Recent releases</h2>
       </div>
 
@@ -1141,7 +1366,8 @@ html:not(.js) [data-theme-toggle] { display: none; }
     });
   });
 
-  /* ── Bar: hairline after 24px ────────────────────────────────────────────*/
+  
+/* ── Bar: hairline after 24px ────────────────────────────────────────────*/
 
   const nav = document.getElementById('nav');
   let ticking = false;
