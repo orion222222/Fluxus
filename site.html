@@ -49,7 +49,8 @@
   --ok: #8BB89A;
   --warn: #D4B47A;
 
-  --spot: rgba(180, 200, 220, 0.10);
+  --spot: rgba(180, 200, 220, 0.08);
+  --hair: rgba(180, 200, 220, 0.34);
   --tint: rgba(180, 200, 220, 0.04);
   --nav-bg: rgba(17, 17, 19, 0.72);
   --edge: inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -97,7 +98,8 @@
   --ok: #4E7A5E;
   --warn: #8A6B2F;
 
-  --spot: rgba(53, 80, 107, 0.07);
+  --spot: rgba(53, 80, 107, 0.06);
+  --hair: rgba(53, 80, 107, 0.30);
   --tint: rgba(53, 80, 107, 0.04);
   --nav-bg: rgba(246, 244, 239, 0.78);
   --edge: inset 0 1px 0 rgba(255, 255, 255, 0.7);
@@ -389,12 +391,12 @@ kbd {
 .nav-end { display: flex; align-items: center; justify-self: end; gap: var(--s1); }
 .nav-end .pill { display: none; }
 
-@media (min-width: 60rem) {
+@media (min-width: 48rem) {
   .nav-links { display: flex; }
-  .nav-end .pill { display: inline-flex; }
-  .kbd { display: inline-flex; }
   .menu-btn { display: none; }
 }
+@media (min-width: 52rem) { .kbd { display: inline-flex; } }
+@media (min-width: 56rem) { .nav-end .pill { display: inline-flex; } }
 
 /* ── 06 · Drawer ────────────────────────────────────────────────────────────*/
 
@@ -485,7 +487,7 @@ main { padding-block-start: var(--nav-h); }
 }
 
 .hero h1 { margin-block: var(--s5) var(--s4); }
-.hero .lede { font-size: clamp(1rem, 1.6vw, 1.125rem); }
+.hero .lede { font-size: clamp(1rem, 1.6vw, 1.125rem); max-width: 66ch; }
 
 .hero-actions {
   display: flex;
@@ -538,6 +540,28 @@ main { padding-block-start: var(--nav-h); }
 }
 .block-lede { margin-block: var(--s3) var(--s6); }
 
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: var(--s4) var(--s5);
+  margin: 0 0 var(--s6);
+  padding-block: var(--s4);
+  border-block: 1px solid var(--border);
+}
+.stats div { display: flex; flex-direction: column-reverse; gap: 0.15rem; }
+.stats dt {
+  font-size: var(--label);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.stats dd {
+  margin: 0;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ── 09 · Bento ─────────────────────────────────────────────────────────────*/
 
 .bento {
@@ -563,8 +587,26 @@ main { padding-block-start: var(--nav-h); }
   border-radius: var(--r-card);
   box-shadow: var(--edge);
   container-type: inline-size;
+  container-name: card;
   overflow: clip;
 }
+/* 1px ring, lit only where the pointer is: masked to the border box */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 0%), var(--hair), transparent 72%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--med) var(--ease);
+  pointer-events: none;
+}
+.card:hover::before { opacity: 1; }
 .card::after {
   content: "";
   position: absolute;
@@ -576,7 +618,10 @@ main { padding-block-start: var(--nav-h); }
   pointer-events: none;
 }
 .card:hover::after { opacity: 1; }
-@media (hover: none) { .card::after { display: none; } }
+@media (hover: none) {
+  .card::before,
+  .card::after { display: none; }
+}
 
 .card-head {
   display: flex;
@@ -595,6 +640,10 @@ main { padding-block-start: var(--nav-h); }
   gap: 0.15rem;
   padding-block: var(--s3);
   border-block-start: 1px solid var(--border);
+}
+@container card (min-width: 21rem) {
+  .log li { grid-template-columns: 1fr auto; align-items: baseline; column-gap: var(--s3); }
+  .log .d { text-align: end; }
 }
 .log li:first-child { border-block-start: 0; padding-block-start: 0; }
 .log .v { font-size: 0.875rem; color: var(--text); }
@@ -620,7 +669,7 @@ main { padding-block-start: var(--nav-h); }
 
 /* shelves */
 .shelves { display: grid; gap: var(--s5); }
-@media (min-width: 56rem) {
+@container card (min-width: 44rem) {
   .shelves { grid-template-columns: 1.4fr 1fr; gap: var(--s6); }
 }
 .shelf-list { display: grid; }
@@ -830,6 +879,10 @@ html.js [data-reveal] {
 }
 html.js [data-reveal].is-in { opacity: 1; translate: 0 0; }
 
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { background: var(--bg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -918,7 +971,7 @@ html.js [data-reveal].is-in { opacity: 1; translate: 0 0; }
     <div class="wrap">
       <p class="status"><span class="dot" aria-hidden="true"></span> Working <span aria-hidden="true">·</span> v0.13.3</p>
       <h1 class="display" id="heroTitle">An arcade that fits in one file.</h1>
-      <p class="lede">Thirteen game stashes, four proxy browsers and a mirrored wiki, in 1.29 MB of HTML. Open it and play. Nothing to install, nothing to sign in to.</p>
+      <p class="lede">Thirteen game shelves, four proxies, one file: 1.29 MB, no install.</p>
       <div class="hero-actions">
         <a class="btn btn--primary" href="index.html" target="_blank" rel="noopener" data-launch>Open Fluxus</a>
         <a class="btn btn--ghost" href="#inside">What is inside</a>
@@ -951,6 +1004,14 @@ html.js [data-reveal].is-in { opacity: 1; translate: 0 0; }
         <h2 class="h2" id="insideTitle">What the file actually holds</h2>
       </div>
       <p class="lede block-lede">Games are not packed into the file. The app reads thirteen stashes when you open Games, so the library is as current as the CDN it reads from. Every name below is the app's own.</p>
+
+      <dl class="stats" data-reveal>
+        <div><dt>Stashes</dt><dd>13</dd></div>
+        <div><dt>Proxies</dt><dd>4</dd></div>
+        <div><dt>Wiki pages</dt><dd>18</dd></div>
+        <div><dt>Tool shelves</dt><dd>2</dd></div>
+        <div><dt>File size</dt><dd>1.29 MB</dd></div>
+      </dl>
 
       <div class="bento">
         <article class="card span-7" data-reveal data-spot>
