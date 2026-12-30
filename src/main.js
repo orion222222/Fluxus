@@ -4073,7 +4073,7 @@ function renderGames() {
       <div>
         <div class="eyebrow">library</div>
         <h1 class="page-title">Game stashes</h1>
-        <p class="page-sub">Hover a card for the stash description and its game count. Click to open the hidden library.</p>
+        <p class="page-sub">Each plate opens its shelf — hundreds of games served straight from jsDelivr, nothing stored here.</p>
       </div>
       <span class="chip">${CONFIG.stashes.length} live &middot; ${CONFIG.comingSoon.length} soon</span>
     </div>
@@ -7092,6 +7092,7 @@ function stayHere() {
 }
 
 function launchInto(mode) {
+  if (mode === 'stay') { stayHere(); return; }
   const note = $('#launchNote');
   const doc = launchDoc(mode);
   let win = null;
@@ -7122,7 +7123,14 @@ function initLaunch() {
   box.hidden = false;
   document.body.classList.add('launching');
   $$('[data-launch]', box).forEach((btn) => { btn.onclick = () => launchInto(btn.dataset.launch); });
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); stayHere(); } });
+  const version = $('#launchVersion');
+  if (version) version.textContent = 'v' + CONFIG.version;
+  window.addEventListener('keydown', (e) => {
+    if (box.hidden) return;
+    if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); stayHere(); }
+    else if (e.key === '1') { e.preventDefault(); launchInto('about'); }
+    else if (e.key === '2') { e.preventDefault(); launchInto('blob'); }
+  });
 }
 
 function boot() {

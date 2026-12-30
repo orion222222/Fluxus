@@ -91,13 +91,28 @@
 
 <div id="launch" hidden>
   <div class="launch-inner">
+    <p class="launch-eyebrow">One file · nothing installed</p>
     <h1 class="launch-title">Fluxus</h1>
-    <p class="launch-sub">pick how this tab should run</p>
+    <p class="launch-sub">Thirteen game shelves, four proxies and a mirrored wiki. Choose what this tab should read in the address bar — or just come in.</p>
     <div class="launch-btns">
-      <button class="launch-btn" data-launch="about"><b data-flux-off>About:blank</b><small data-flux-off>tab reads about:blank</small></button>
-      <button class="launch-btn" data-launch="blob"><b data-flux-off>Blob:</b><small data-flux-off>tab reads blob:…</small></button>
+      <button class="launch-btn" data-launch="about">
+        <span class="lb-key" aria-hidden="true">1</span>
+        <b data-flux-off>about:blank</b>
+        <small data-flux-off>The arcade opens in a new, blank tab. Cleanest cover.</small>
+      </button>
+      <button class="launch-btn" data-launch="blob">
+        <span class="lb-key" aria-hidden="true">2</span>
+        <b data-flux-off>blob:…</b>
+        <small data-flux-off>A blob address instead. Holds up better across a reload.</small>
+      </button>
+      <button class="launch-btn" data-launch="stay">
+        <span class="lb-key" aria-hidden="true">↵</span>
+        <b data-flux-off>Stay here</b>
+        <small data-flux-off>No new tab. This one becomes the arcade.</small>
+      </button>
     </div>
     <p class="launch-note" id="launchNote"></p>
+    <p class="launch-foot"><span>Fluxus</span><span id="launchVersion">v0.13.3</span><span>built by St4tue</span></p>
   </div>
 </div>
 
