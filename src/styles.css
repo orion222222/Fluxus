@@ -1208,6 +1208,13 @@ body.immersive #musMini{display:none}
   transition:color .2s var(--ease);
 }
 .game-card:hover .g-name{color:var(--ink)}
+/* the porter's name sits under the title, one quiet line */
+.game-card .g-by{
+  padding:0 12px 12px; margin-top:-5px;
+  font-family:var(--sans); font-size:9.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.game-card:has(.g-by) .g-name{padding-bottom:2px; min-height:0}
 /* build size, and a marker for the release-only builds that cannot be framed */
 .game-card .g-tag{
   position:absolute;left:8px;bottom:8px;z-index:2;
