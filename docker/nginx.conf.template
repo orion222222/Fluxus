@@ -34,6 +34,16 @@ server {
         alias /tmp/tt-config.json;
     }
 
+    # The self-hosted TypeType build. It is its own document, so it must not be
+    # answered with index.html; the explicit type keeps a mis-set map from serving
+    # it as text and showing 3 MB of base64.
+    location = /typetype.svg {
+        types { }
+        default_type image/svg+xml;
+        add_header Cache-Control "public, max-age=3600" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
     # Routing is in the hash, so every real path is index.html. The fallback
     # keeps /index.html and any future path route working.
     location / {

@@ -36,6 +36,7 @@ ENV PORT=8080
 ENV TT_URL=
 
 COPY --from=build /app/dist/index.html /usr/share/nginx/html/index.html
+COPY --from=build /app/dist/typetype.svg /usr/share/nginx/html/typetype.svg
 COPY --chmod=0755 docker/entrypoint.sh /docker-entrypoint.d/40-fluxus.sh
 # --chmod because the build context is not always world-readable and the server
 # runs as uid 101. conf.d is writable by that user, so the rendered copy lands

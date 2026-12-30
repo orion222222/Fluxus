@@ -2223,6 +2223,15 @@ html[data-reduce="on"] .title{transform:none !important}
     },
     changelog: [
       {
+        version: 'v0.13.3 \u2014 the client also ships with the site',
+        date: '2026 \u00b7 rebuild',
+        items: [
+          ['new', 'The YouTube tab has an SVG button: the TypeType client as one self-hosted file at /typetype.svg, framed in place of an instance. Instance takes you back.'],
+          ['fix', 'An SVG that carries an app has to build its frame from a blob URL. A data: frame is an opaque origin, so the app\u2019s own storage calls throw and it never paints \u2014 the file opened as a blank page.'],
+          ['note', 'The hosted build is the client only. It renders, but searching and playing need a server, so it says so in the header instead of looking broken.']
+        ]
+      },
+      {
         version: 'v0.13.2 \u2014 embedded again, and every new tab starts at about:blank',
         date: '2026 \u00b7 rebuild',
         items: [
@@ -6661,19 +6670,26 @@ html[data-reduce="on"] .title{transform:none !important}
     })
     .catch(() => {});
 
+  /* The deploy also carries a self-hosted build of the client as /typetype.svg. It is
+     the same app in one file, useful when no instance is reachable, but it still needs
+     a server to search or play, so it is a switch rather than the default. */
+  const ttLocal = () => store.get('tt.local', '') === '1';
+
   function renderYouTube(force) {
     // A live frame is left alone, so a re-render does not restart the video.
     if (!force && $('#ttFrame')) return;
-    const url = ttUrl();
+    const local = ttLocal();
+    const url = local ? new URL('typetype.svg', location.href).href : ttUrl();
     $('#view').innerHTML = `
     <div class="tt-page">
       <div class="tt-bar">
         <span class="tt-dot"></span>
         <b>YouTube</b>
-        <span class="tt-sub">${esc(ttHostOf(url))}</span>
-        <span class="tt-note">framed &middot; new tab is about:blank</span>
+        <span class="tt-sub">${esc(local ? 'self-hosted svg' : ttHostOf(url))}</span>
+        <span class="tt-note">${local ? 'svg build &middot; a server still does the searching' : 'framed &middot; new tab is about:blank'}</span>
         <div class="tt-acts">
           <button class="tt-btn" data-tt-launch>${icon('ext')} New tab</button>
+          <button class="tt-btn" data-tt-local>${icon('globe')} ${local ? 'Instance' : 'SVG'}</button>
           <button class="tt-btn" data-tt-source>${icon('globe')} Server</button>
           <button class="tt-btn" data-tt-reload>${icon('reload')} Reload</button>
         </div>
@@ -6702,11 +6718,19 @@ html[data-reduce="on"] .title{transform:none !important}
       if (input) { input.focus(); input.select(); }
     };
     $$('#view [data-tt-source]').forEach((b) => { b.onclick = openPick; });
+    $$('#view [data-tt-local]').forEach((b) => {
+      b.onclick = () => {
+        if (local) store.del('tt.local'); else store.set('tt.local', '1');
+        renderYouTube(true);
+        toast(local ? 'INSTANCE' : 'SELF-HOSTED SVG');
+      };
+    });
     $('#ttPickForm').onsubmit = (e) => {
       e.preventDefault();
       const next = ttClean($('#ttPickInput').value);
       if (!next) { toast('THAT IS NOT AN ADDRESS', 'err'); return; }
       store.set('tt.url', next);
+      store.del('tt.local');
       renderYouTube(true);
     };
     $('#view [data-tt-clear]').onclick = () => { store.del('tt.url'); renderYouTube(true); };

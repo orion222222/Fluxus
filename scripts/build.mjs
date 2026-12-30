@@ -5,7 +5,7 @@
 // plugin keeps the artifact's exact shape under our control: no module loader, no
 // preload links, and every `</script` inside the code escaped so the parser cannot
 // end an inline block early.
-import { readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync, copyFileSync, mkdirSync } from 'node:fs';
 import { build } from 'vite';
 
 const dir = new URL('../', import.meta.url);
@@ -50,6 +50,11 @@ if (problems.length) throw new Error('single file is incomplete: ' + problems.jo
 
 rmSync(new URL('assets/', dist), { recursive: true, force: true });
 writeFileSync(new URL('index.html', dist), html);
+
+// The self-hosted TypeType build is a real file, not part of the single artifact:
+// it is 3 MB of base64 the page would otherwise carry for a tab nobody opened.
+mkdirSync(new URL('.', dist), { recursive: true });
+copyFileSync(new URL('src/assets/typetype.svg', dir), new URL('typetype.svg', dist));
 writeFileSync(new URL('index.html', dir), html);
 
 console.log(`index.html  ${(html.length / 1e6).toFixed(2)} MB  (one file, nothing external)`);

@@ -100,6 +100,14 @@ cannot be framed at all; a self-hosted stack (like `code.run` deployments) sets 
 such header. If a future default refuses framing, the frame will stay blank — check
 the header before blaming the tab.
 
+There is also a self-hosted copy of the client, `src/assets/typetype.svg`, served as
+`/typetype.svg` and reachable from the tab's `SVG` button. It is a wrapper: a payload
+plus a script that turns it into a blob URL for the frame. Keep the blob. A `data:`
+frame is an opaque origin, so the client's own storage calls throw and it renders a
+blank page — which is what the file did before the wrapper was fixed. The build is
+the client only: it renders, but it needs a server for search and playback, and says
+so in the tab header rather than looking broken.
+
 Games follow the same rule from the other side: `blankWindow()` opens about:blank and
 `openGameWindow()` writes the game into it. Nothing may build a new-tab address from
 `location.href` — this build is often previewed inside an editor, and there that
