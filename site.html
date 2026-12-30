@@ -987,7 +987,7 @@ html:not(.js) [data-theme-toggle] { display: none; }
       <!-- A blank tab appears and this one goes to Google. The href alone gives
            the blank tab if the script never runs; data-launch adds the rest. -->
       <div class="actions">
-        <a class="btn btn-primary" href="about:blank" target="_blank" rel="noopener" data-launch>
+        <a class="btn btn-primary" href="index.html" target="_blank" rel="noopener" data-launch>
           Open Fluxus
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -1271,7 +1271,7 @@ html:not(.js) [data-theme-toggle] { display: none; }
           <p>1.29 MB, one request, nothing to sign. Everything after that is yours to keep.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="about:blank" target="_blank" rel="noopener" data-launch>Open Fluxus</a>
+          <a class="btn btn-primary" href="index.html" target="_blank" rel="noopener" data-launch>Open Fluxus</a>
           <a class="btn btn-ghost" href="https://github.com/orion222222/Fluxus">Source</a>
         </div>
       </div>
@@ -1333,17 +1333,47 @@ html:not(.js) [data-theme-toggle] { display: none; }
     flipTheme();
   });
 
-  /* ── Launch: the page moves into a new tab, this tab becomes Google ──────
-     The same method Fluxus itself uses when it opens a game in a new tab: a
-     window at about:blank, the document written into it, opener left null so
-     the copy keeps no handle back here. Building an address instead is what
-     lands on the editor, since a relative path resolves against whatever page
-     is hosting this one.
+  /* ── Launch: Fluxus itself in a new tab, then this tab becomes Google ────
+     The app is index.html, a file that sits beside this one. Writing a copy of
+     this page into the tab is what made the button look broken: it opened the
+     page you were already reading. So the tab is sent to the app instead.
 
-     If the popup is blocked there is nothing to put the page into, so this tab
-     stays put rather than leaving the reader with neither. */
+     From a folder, or from any host that serves both files, that is a plain
+     relative load; the probe is only there to keep the tab away from a 404 or,
+     in an editor preview, from the editor's own page again. In an editor there
+     is no app beside this file, so the tab takes the app from the repo's CDN
+     and writes it in. If both fail, the tab says so rather than sitting blank. */
 
   const GOOGLE = 'https://www.google.com/';
+  const APP = 'index.html';
+  /* The app greets a plain tab with its own gate: pick about:blank or blob, and
+     it opens a second tab for the answer. Coming from this page that is one step
+     too many, so the tab lands on home in the detached view the app already uses
+     for tabs it opens itself. */
+  const ENTRY = APP + '#/home?detached=1';
+  const MIRROR = 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/index.html';
+  const APP_MIN = 100000; /* the app is 1.2 MB, so anything smaller is not it */
+
+  /* a copy written into the tab has no address to carry the route, so it is
+     marked the way the app marks its own launched tabs */
+  const marked = (html) => html.replace(/<head([^>]*)>/i, (m) =>
+    m + '<script>window.__FLUX_LAUNCHED="about:blank";window.__FLUX_ROUTE="#/home";<\/script>');
+
+  const putIn = (tab, html) => {
+    try {
+      tab.document.open();
+      tab.document.write(html);
+      tab.document.close();
+      tab.opener = null;
+    } catch (e) { /* closed before it landed */ }
+  };
+
+  const say = (tab, body) => putIn(tab,
+    '<!doctype html><meta charset="utf-8"><title>Fluxus</title>' +
+    '<style>html{color-scheme:light dark}body{margin:0;min-height:100svh;display:grid;' +
+    'place-content:center;padding:2rem;font:15px/1.6 system-ui,sans-serif;text-align:center}' +
+    'h1{font-size:1.1rem;margin:0 0 .4rem}p{max-width:34ch;margin:0 auto;opacity:.7}</style>' +
+    '<h1>Fluxus</h1><p>' + body + '</p>');
 
   document.querySelectorAll('[data-launch]').forEach((link) => {
     link.addEventListener('click', (event) => {
@@ -1352,21 +1382,49 @@ html:not(.js) [data-theme-toggle] { display: none; }
       const tab = window.open('about:blank', '_blank');
       if (!tab) return;
 
-      try {
-        tab.document.open();
-        tab.document.write('<!doctype html>' + document.documentElement.outerHTML);
-        tab.document.close();
-        tab.opener = null;
-      } catch (e) { /* the tab stays blank rather than half-written */ }
+      /* Leaving for Google straight away used to kill this page mid-fetch, and
+         the tab it had just opened stayed blank. So this tab leaves only once
+         the app has landed in the other one, with a watchdog in case the
+         network hangs. */
+      let left = false;
+      const leave = () => {
+        if (left) return;
+        left = true;
+        try {
+          if (window.top === window.self) location.replace(GOOGLE);
+          else window.top.location.replace(GOOGLE);
+        } catch (e) { /* framed and refused: stay on this page */ }
+      };
+      setTimeout(leave, 15000);
 
-      try {
-        if (window.top === window.self) location.replace(GOOGLE);
-        else window.top.location.replace(GOOGLE);
-      } catch (e) { /* framed and refused: leave this tab as it is */ }
+      const failed = () => {
+        say(tab, 'The app could not be reached. Open index.html from the Fluxus repository.');
+        leave();
+      };
+
+      if (location.protocol === 'file:') {
+        try { tab.location.replace(ENTRY); leave(); }
+        catch (e) { failed(); }
+      } else {
+        fetch(APP, { cache: 'no-store' })
+          .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+          .then((html) => {
+            if (html.length < APP_MIN) throw new Error('not the app');
+            tab.location.replace(ENTRY);
+            leave();
+          })
+          .catch(() => fetch(MIRROR)
+            .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+            .then((html) => {
+              if (html.length < APP_MIN) throw new Error('not the app');
+              putIn(tab, marked(html));
+              leave();
+            })
+            .catch(failed));
+      }
     });
   });
 
-  
 /* ── Bar: hairline after 24px ────────────────────────────────────────────*/
 
   const nav = document.getElementById('nav');
