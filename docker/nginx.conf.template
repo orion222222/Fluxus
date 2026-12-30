@@ -8,6 +8,10 @@ server {
     root /usr/share/nginx/html;
     index index.html;
 
+    # Redirects below are relative anyway; this keeps nginx from rewriting them to
+    # its own host and port, which behind a TLS proxy is an address nobody can reach.
+    absolute_redirect off;
+
     # The artifact is ~1.3 MB of HTML with all the CSS, JS and the wiki payload
     # inline; gzip takes it to ~746 KB and no further, because the weight is
     # base64 images and an already-dense payload. text/html is compressed anyway;
@@ -44,6 +48,14 @@ server {
         default_type image/svg+xml;
         add_header Cache-Control "public, max-age=3600" always;
         add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    # The client links to its own pages as paths (/login?redirect=..., /twitch/...),
+    # so in this deploy they would land on the site instead of the app. Send them to
+    # the client's hash form. The list is the client's router table, not a guess:
+    # every top-level segment its routes use.
+    location ~ ^/(admin-console|algorithm|auth|bilibili-session|channel|embed|export|favorites|hide-everything|history|import|link|login|pipepipe|playlist|playlists|podcasts|privacy|profile|register|reset-password|search|settings|shorts|sponsors|subscription-groups-preview|subscriptions|twitch|twitch-session|watch|watch-later|youtube|youtube-session)(/|$) {
+        return 302 /typetype.html#$uri$is_args$args;
     }
 
     # The self-hosted client at /typetype.svg is served from this origin, so it asks

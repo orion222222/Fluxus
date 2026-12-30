@@ -2229,7 +2229,7 @@ html[data-reduce="on"] .title{transform:none !important}
           ['new', 'The YouTube tab has an SVG button: the TypeType client as one self-hosted file at /typetype.svg, framed in place of an instance. Instance takes you back.'],
           ['fix', 'An SVG that carries an app has to build its frame from a blob URL. A data: frame is an opaque origin, so the app\u2019s own storage calls throw and it never paints \u2014 the file opened as a blank page.'],
           ['new', 'The deploy now proxies /api to the instance named by TT_URL, so the hosted client can search and play instead of just rendering. Its header says which API it reached.'],
-          ['fix', 'Inside a blob frame, fetch("/api") fails with "Failed to parse URL": a blob has no path to resolve against. The wrapper now gives the app an absolute base and tells it the API address.']
+          ['fix', 'The client ships as /typetype.html instead of running inside the svg\'s blob frame: a blob cannot navigate, so every link left the app. Served as a page with its router in hash mode, links stay inside it.']
         ]
       },
       {
@@ -6671,26 +6671,26 @@ html[data-reduce="on"] .title{transform:none !important}
     })
     .catch(() => {});
 
-  /* The deploy also carries a self-hosted build of the client as /typetype.svg. It is
-     the same app in one file, useful when no instance is reachable, but it still needs
-     a server to search or play, so it is a switch rather than the default. */
+  /* The deploy also carries the client itself, as /typetype.html, unpacked at build
+     time. It is the same app served from this origin, so it is useful when no instance
+     is reachable, but it still needs /api to search or play, so it stays a switch. */
   const ttLocal = () => store.get('tt.local', '') === '1';
 
   function renderYouTube(force) {
     // A live frame is left alone, so a re-render does not restart the video.
     if (!force && $('#ttFrame')) return;
     const local = ttLocal();
-    const url = local ? new URL('typetype.svg', location.href).href : ttUrl();
+    const url = local ? new URL('typetype.html', location.href).href : ttUrl();
     $('#view').innerHTML = `
     <div class="tt-page">
       <div class="tt-bar">
         <span class="tt-dot"></span>
         <b>YouTube</b>
-        <span class="tt-sub">${esc(local ? 'self-hosted svg' : ttHostOf(url))}</span>
-        <span class="tt-note" id="ttApiNote">${local ? 'svg build &middot; api&hellip;' : 'framed &middot; new tab is about:blank'}</span>
+        <span class="tt-sub">${esc(local ? 'self-hosted client' : ttHostOf(url))}</span>
+        <span class="tt-note" id="ttApiNote">${local ? 'client &middot; api&hellip;' : 'framed &middot; new tab is about:blank'}</span>
         <div class="tt-acts">
           <button class="tt-btn" data-tt-launch>${icon('ext')} New tab</button>
-          <button class="tt-btn" data-tt-local>${icon('globe')} ${local ? 'Instance' : 'SVG'}</button>
+          <button class="tt-btn" data-tt-local>${icon('globe')} ${local ? 'Instance' : 'Client'}</button>
           <button class="tt-btn" data-tt-source>${icon('globe')} Server</button>
           <button class="tt-btn" data-tt-reload>${icon('reload')} Reload</button>
         </div>
@@ -6725,14 +6725,14 @@ html[data-reduce="on"] .title{transform:none !important}
       const note = $('#ttApiNote');
       fetch('/api/instance', { cache: 'no-store' })
         .then((res) => (res.ok ? res.json() : null))
-        .then((cfg) => { if (note) note.textContent = cfg && cfg.name ? 'svg build · api · ' + cfg.name + ' ' + (cfg.version || '') : 'svg build · api answers, nothing useful'; })
-        .catch(() => { if (note) note.textContent = 'svg build · no api, set TT_URL on the deploy'; });
+        .then((cfg) => { if (note) note.textContent = cfg && cfg.name ? 'client · api · ' + cfg.name + ' ' + (cfg.version || '') : 'client · api answers, nothing useful'; })
+        .catch(() => { if (note) note.textContent = 'client · no api, set TT_URL on the deploy'; });
     }
     $$('#view [data-tt-local]').forEach((b) => {
       b.onclick = () => {
         if (local) store.del('tt.local'); else store.set('tt.local', '1');
         renderYouTube(true);
-        toast(local ? 'INSTANCE' : 'SELF-HOSTED SVG');
+        toast(local ? 'INSTANCE' : 'SELF-HOSTED CLIENT');
       };
     });
     $('#ttPickForm').onsubmit = (e) => {
