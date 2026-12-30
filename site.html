@@ -899,9 +899,10 @@ html:not(.js) [data-theme-toggle] { display: none; }
 
       <!-- A blank tab, not ./index.html: opened from an editor or from a folder
            with no app beside it, a relative link just reloads whatever page you
-           came from. A new tab starts empty, the way Fluxus's own New tab does. -->
+           came from. A new tab starts empty, the way Fluxus's own New tab does.
+           With script, the tab you leave behind goes to Google — see data-launch. -->
       <div class="actions">
-        <a class="btn btn-primary" href="about:blank" target="_blank" rel="noopener">
+        <a class="btn btn-primary" href="about:blank" target="_blank" rel="noopener" data-launch>
           Open Fluxus
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -1047,7 +1048,7 @@ html:not(.js) [data-theme-toggle] { display: none; }
           <p>1.29 MB, one request, nothing to sign. Everything after that is yours to keep.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="about:blank" target="_blank" rel="noopener">Open Fluxus</a>
+          <a class="btn btn-primary" href="about:blank" target="_blank" rel="noopener" data-launch>Open Fluxus</a>
           <a class="btn btn-ghost" href="https://github.com/orion222222/Fluxus" rel="noopener">Source</a>
         </div>
       </div>
@@ -1107,6 +1108,28 @@ html:not(.js) [data-theme-toggle] { display: none; }
     const t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     flipTheme();
+  });
+
+  /* ── Launch: a blank tab opens, this one becomes Google ──────────────────
+     The tab change goes first. Moving a top window from inside a frame needs
+     user activation, and that is the scarce thing in a click: opening the popup
+     afterwards still works in every case measured, while doing it the other way
+     round spends the activation and the tab never moves. */
+
+  const GOOGLE = 'https://www.google.com/';
+
+  document.querySelectorAll('[data-launch]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+
+      try {
+        if (window.top === window.self) location.replace(GOOGLE);
+        else window.top.location.replace(GOOGLE);
+      } catch (e) { /* framed and refused: leave this tab exactly as it is */ }
+
+      const blank = window.open('about:blank', '_blank');
+      if (blank) { try { blank.opener = null; } catch (e) {} }
+    });
   });
 
   /* ── Bar: hairline after 24px ────────────────────────────────────────────*/
