@@ -8,6 +8,12 @@
 <meta name="description" content="Fluxus is an arcade in a single HTML file: games, a browser, YouTube, film, music and tools. No build step, no accounts, nothing sent anywhere.">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fluxus">
+<meta property="og:title" content="Fluxus — nine tabs of the internet, filed down to one file">
+<meta property="og:description" content="Games, film, music, a browser and YouTube in a single HTML file. No build step, no accounts, nothing sent anywhere.">
+<meta name="twitter:card" content="summary">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='8' fill='none' stroke='%23B4C8DC' stroke-width='2'/%3E%3Ccircle cx='16' cy='12' r='3' fill='%23B4C8DC'/%3E%3C/svg%3E">
 
 <!-- Theme before first paint: no flash, ever. A stored choice wins; otherwise the OS. -->
@@ -21,6 +27,19 @@
   root.dataset.choice = stored ? 'manual' : 'auto';
   root.classList.add('js');   // CSS keeps its hiding tricks behind this class
 })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Fluxus",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "Any",
+  "description": "An arcade in a single HTML file: games, a browser, YouTube, film, music and tools, with no build step and no accounts.",
+  "url": "https://github.com/orion222222/Fluxus",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
 </script>
 
 <style>
@@ -202,6 +221,9 @@ code {
 
 ::selection { background: color-mix(in srgb, var(--accent) 24%, transparent); }
 
+/* The skip link focuses main on purpose; a ring around the whole page is noise. */
+#main:focus { outline: none; }
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -231,8 +253,9 @@ code {
   inset-inline: 0;
   inset-block-start: 0;
   z-index: 60;
-  padding-block: var(--s3) 0;
-  padding-inline: var(--gutter);
+  padding-block: max(var(--s3), env(safe-area-inset-top)) 0;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left))
+                  max(var(--gutter), env(safe-area-inset-right));
 }
 
 .nav-inner {
@@ -293,7 +316,7 @@ code {
   white-space: nowrap;
 }
 .nav-links a:hover { color: var(--text); }
-.nav-links a[aria-current="true"] { color: var(--text); }
+.nav-links a[aria-current="location"] { color: var(--text); }
 
 /* The sliding indicator: one element, measured from the active link. */
 .nav-rail {
@@ -860,7 +883,7 @@ html:not(.js) [data-theme-toggle] { display: none; }
   </div>
 </aside>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="hero" id="top">
     <div class="wrap">
       <p class="status">
@@ -1118,7 +1141,7 @@ html:not(.js) [data-theme-toggle] { display: none; }
   const setActive = (id) => {
     if (id === activeId) return;
     activeId = id;
-    links.forEach((a) => a.setAttribute('aria-current', a.dataset.nav === id ? 'true' : 'false'));
+    links.forEach((a) => a.setAttribute('aria-current', a.dataset.nav === id ? 'location' : 'false'));
     moveRail();
   };
 
