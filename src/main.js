@@ -1042,8 +1042,12 @@ try {
   }
 } catch (e) {}
 
+const OS_PREFERS_LIGHT = (() => {
+  try { return matchMedia('(prefers-color-scheme: light)').matches; } catch (e) { return false; }
+})();
+
 const DEFAULT_SETTINGS = {
-  theme: 'default', themePicked: false, motion: 'off', scanlines: 'off', titlespeed: 'normal',
+  theme: OS_PREFERS_LIGHT ? 'paper' : 'default', themePicked: false, motion: 'off', scanlines: 'off', titlespeed: 'normal',
   cache: true, remember: true, browser: 'refract',
   accent: 'mono', accentCustom: '#9ad4ff',
   bg: 'art', bgImage: '', bgDim: 55,
@@ -1435,6 +1439,8 @@ const reduceMotionOn = () => SETTINGS.reduce === 'on' ||
 function applySettings() {
   const root = document.documentElement;
   root.dataset.theme = themeExists(SETTINGS.theme) ? SETTINGS.theme : 'default';
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute('content', root.dataset.theme === 'paper' ? '#F6F4EF' : '#111113');
   const badge = document.querySelector('.dock-brand .mark');
   if (badge) badge.innerHTML = dockMarkHTML();
   root.dataset.motion = SETTINGS.motion;
@@ -2538,29 +2544,54 @@ function dockMarkHTML() {
 }
 
 function renderHome() {
+  const shelves = CONFIG.stashes.filter((st) => st.id !== CONFIG.tools.id).length;
   $('#view').innerHTML = `
     <section class="home">
       <div class="home-inner">
+        <p class="status">
+          <span class="dot" aria-hidden="true"></span> Working
+          <span class="sep" aria-hidden="true">\u00b7</span>
+          <span>v${esc(CONFIG.version)}</span>
+        </p>
         <div class="title-wrap">
-          ${homeMarkHTML()}
           <h1 class="title">Fluxus</h1>
-          <div class="marquee-rule" aria-hidden="true"></div>
         </div>
+        <p class="home-sub">${shelves} game shelves, ${CONFIG.browsers.length} proxies and a mirrored wiki, in one file. Nothing to install.</p>
         <div class="home-actions">
-          <button class="btn primary" data-act="changelog">${icon('doc')} Changelogs</button>
+          <button class="btn primary" data-act="random">${icon('shuffle')} Random game</button>
           <a class="btn" href="${esc(CONFIG.links.doc)}" target="_blank" rel="noopener noreferrer">${icon('book')} Our Doc</a>
-          <button class="btn" data-act="random">${icon('shuffle')} Random game</button>
-          <button class="btn" data-act="credits">${icon('heart')} Credits</button>
         </div>
+        <dl class="home-meta">
+          <div><dt>Local time</dt><dd><time id="homeClock">--:--</time></dd></div>
+          <div><dt>Version</dt><dd>v${esc(CONFIG.version)}</dd></div>
+          <div><dt>Shelves</dt><dd>${shelves}</dd></div>
+          <div><dt>Quick links</dt><dd><button class="linkish" data-act="changelog">Changelog</button> \u00b7 <button class="linkish" data-act="credits">Credits</button></dd></div>
+        </dl>
         <section class="now" id="nowCard" data-state="empty" aria-live="polite"></section>
-        <p class="home-foot">Use the taskbar on the left. Thirteen shelves, four proxies and a wiki — <button class="linkish" data-act="credits">built by ${esc(CREDITS.owner)}</button></p>
+        <p class="home-foot">Use the taskbar on the left, or press <kbd class="kbd">\u2318K</kbd> for everything. <button class="linkish" data-act="credits">built by ${esc(CREDITS.owner)}</button></p>
       </div>
     </section>`;
   $('[data-act="changelog"]', $('#view')).onclick = openChangelog;
   $$('[data-act="credits"]', $('#view')).forEach((b) => { b.onclick = () => goHash('#/credits'); });
   const roll = $('[data-act="random"]', $('#view'));
   roll.onclick = () => randomGame(roll);
+  startHomeClock();
   musPaintHome();
+}
+
+/* The clock is the one live number on the page: minute precision, and it stops
+   itself as soon as the home node is gone. */
+let homeClockTimer = 0;
+function startHomeClock() {
+  const paint = () => {
+    const el = document.getElementById('homeClock');
+    if (!el) { clearInterval(homeClockTimer); homeClockTimer = 0; return; }
+    const now = new Date();
+    el.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    el.setAttribute('datetime', now.toISOString());
+  };
+  paint();
+  if (!homeClockTimer) homeClockTimer = setInterval(paint, 20000);
 }
 
 // One stash manifest is enough: shuffle the stashes, open the first that answers.
@@ -4887,7 +4918,8 @@ function renderMovies() {
 // github.com/orion222222/Themes4Fluxus and is fetched at boot, so adding or
 // editing a theme there shows up here without touching this HTML.
 const THEMES = [
-  { id: 'default', name: 'Default', colors: ['#000000', '#ffffff'] },
+  { id: 'default', name: 'Default', colors: ['#111113', '#DFDFE2'] },
+  { id: 'paper', name: 'Paper', colors: ['#F6F4EF', '#222226'] },
   { id: 'xmas', name: 'Xmas', colors: ['#03060e', '#eef6ff'] }
 ];
 
@@ -6957,6 +6989,10 @@ function fluxUndo() {
   });
 }
 
+/* The house lettering is a signature, not a texture: it runs on the wordmark
+   and nowhere else, so labels and prose stay in plain Inter. */
+const FLUX_ALLOW = '.title,.dock-brand b,.launch-title';
+
 function fluxText(root) {
   if (!root || root.nodeType !== 1) return;
   if (FLUX_SKIP.has(root.nodeName) || (root.closest && root.closest('[data-flux-off]'))) return;
@@ -6964,7 +7000,9 @@ function fluxText(root) {
     acceptNode(node) {
       const parent = node.parentNode;
       if (!parent || FLUX_SKIP.has(parent.nodeName)) return NodeFilter.FILTER_REJECT;
-      if (parent.closest && (parent.closest('.gl-u') || parent.closest('[data-flux-off]'))) return NodeFilter.FILTER_REJECT;
+      // The house lettering belongs to display type. Body copy, controls and
+      // metadata stay in plain Inter so labels read at a glance.
+      if (!parent.closest || !parent.closest(FLUX_ALLOW) || parent.closest('.gl-u')) return NodeFilter.FILTER_REJECT;
       return /[aAuU]/.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }
   });
