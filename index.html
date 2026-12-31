@@ -2407,7 +2407,7 @@ body{overflow-x:clip}
   }
 
   const CONFIG = {
-    version: '0.13.5',
+    version: '0.13.6',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2420,6 +2420,16 @@ body{overflow-x:clip}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.13.6 \u2014 thirteen more ports',
+        date: '2026 \u00b7 games',
+        items: [
+          ['new', 'The Community ports shelf goes from fifty-two to sixty-five: thirteen more single-file builds off the web-port catalog, porter credited on every card.'],
+          ['new', 'Bad Piggies, Before Close, Domino Sandbox, FIH, Five Nights at Freddy\u2019s, HAYAI, Iron Lung, La Madriguera, Lethal Ape, Shift at Midnight, Stick Fight, Superflight and the Digital Logic Simulator.'],
+          ['new', 'Covers are frames from the builds themselves, shot at the title screen or the first menu.'],
+          ['fix', 'Candidates that ship their payload through Git LFS, ask for a COOP/COEP header, need your own game disc, or never get past the engine splash were dropped instead of shipped dead.']
+        ]
+      },
       {
         version: 'v0.13.5 \u2014 more ports',
         date: '2026 \u00b7 games',
@@ -3147,7 +3157,7 @@ body{overflow-x:clip}
         name: 'Community ports',
         art: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/content-warning.jpg',
         tag: 'github \u00b7 single file',
-        desc: 'Fifty-two ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the shelf by porter or re-sort it.',
+        desc: 'Sixty-five ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the shelf by porter or re-sort it.',
         loader: 'list',
         games: [
           {
@@ -3178,6 +3188,15 @@ body{overflow-x:clip}
             size: '18 KB'
           },
           {
+            id: 'bad-piggies',
+            name: 'Bad Piggies',
+            author: 'Kitaylena',
+            desc: 'Green pigs, scrap parts, and a contraption that has to fly.',
+            url: 'https://cdn.jsdelivr.net/gh/Kitaylena/web-ports@main/badpiggies/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/bad-piggies.jpg',
+            size: '71.0 MB'
+          },
+          {
             id: 'baldi-balds-the-universe',
             name: 'Baldi Balds The Universe',
             author: 'reeyuki',
@@ -3194,6 +3213,15 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/gays-studio/bat-to-the-heavens@master/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/bat-to-the-heavens.jpg',
             size: '5 KB'
+          },
+          {
+            id: 'before-close',
+            name: 'Before Close',
+            author: 'doof',
+            desc: 'Lock up the laundry after hours, then get out alive.',
+            url: 'https://cdn.jsdelivr.net/gh/xxuep/before-close-webport@main/beforeclosesf.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/before-close.jpg',
+            size: '18.5 MB'
           },
           {
             id: 'black-hole-fishing',
@@ -3234,6 +3262,15 @@ body{overflow-x:clip}
             size: '11 MB'
           },
           {
+            id: 'digital-logic-simulator',
+            name: 'Digital Logic Simulator',
+            author: 'thecheetoman',
+            desc: 'Wire gates together on a grid until the lights behave.',
+            url: 'https://cdn.jsdelivr.net/gh/thecheetoman/DLSWebPort@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/digital-logic-simulator.jpg',
+            size: '12.2 MB'
+          },
+          {
             id: 'ddlc-plus',
             name: 'Doki Doki Literature Club Plus!',
             author: 'Eric Larpman',
@@ -3241,6 +3278,15 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/AlexBoops/ddlc-plus-port@main/single.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/ddlc-plus.jpg',
             size: '22 KB'
+          },
+          {
+            id: 'domino-sandbox',
+            name: 'Domino Sandbox',
+            author: 'Musashi',
+            desc: 'Line up a thousand dominoes and knock the first one over.',
+            url: 'https://cdn.jsdelivr.net/gh/SnakierdoorCode/GAMES@main/Ports/DOMINOGAME/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/domino-sandbox.jpg',
+            size: '21.5 MB'
           },
           {
             id: 'dont-sleep-fishes',
@@ -3278,6 +3324,24 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Fallout-2-Web@main/single.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/fallout-2.jpg',
             size: '20 KB'
+          },
+          {
+            id: 'fih',
+            name: 'FIH',
+            author: 'InsayneBoko',
+            desc: 'Space shooter — pick a stage, clear the swarm.',
+            url: 'https://cdn.jsdelivr.net/gh/InsayneBoko/fih-port@main/port/fih.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/fih.jpg',
+            size: '60.5 MB'
+          },
+          {
+            id: 'five-nights-at-freddy-s-1',
+            name: 'Five Nights at Freddy\'s 1',
+            author: 'irv77',
+            desc: 'Watch the cameras, ration the power, make it to 6 AM.',
+            url: 'https://cdn.jsdelivr.net/gh/irv77/hd_fnaf@main/1/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/five-nights-at-freddy-s-1.jpg',
+            size: '164.4 MB'
           },
           {
             id: 'fnash2',
@@ -3335,6 +3399,15 @@ body{overflow-x:clip}
             size: '9 KB'
           },
           {
+            id: 'hayai',
+            name: 'HAYAI',
+            author: 'cirsius',
+            desc: 'Click to start, then run the rooftops until you miss.',
+            url: 'https://cdn.jsdelivr.net/gh/degloved-net/HAYAI@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/hayai.jpg',
+            size: '28.8 MB'
+          },
+          {
             id: 'hexic-hd',
             name: 'Hexic HD',
             author: 'mym',
@@ -3354,6 +3427,15 @@ body{overflow-x:clip}
             size: '5 KB'
           },
           {
+            id: 'iron-lung',
+            name: 'Iron Lung',
+            author: '98Corbins',
+            desc: 'A rusted submarine, an ocean of blood, one window.',
+            url: 'https://cdn.jsdelivr.net/gh/web-ports/iron-lung@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/iron-lung.jpg',
+            size: '63.3 MB'
+          },
+          {
             id: 'jewelrift',
             name: 'Jewelrift Demo',
             author: 'mym',
@@ -3371,6 +3453,24 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/squidward5/ktane-webport@main/singlefile.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/ktane.jpg',
             size: '30 KB'
+          },
+          {
+            id: 'la-madriguera',
+            name: 'La Madriguera',
+            author: 'bread',
+            desc: 'A bear, a chair, and a room that keeps asking questions.',
+            url: 'https://cdn.jsdelivr.net/gh/web-ports/la-madriguera@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/la-madriguera.jpg',
+            size: '97.0 MB'
+          },
+          {
+            id: 'lethal-ape',
+            name: 'Lethal Ape',
+            author: '98Corbins',
+            desc: 'Lethal Company’s ape, loose in a backroom.',
+            url: 'https://cdn.jsdelivr.net/gh/web-ports/lethal-ape@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/lethal-ape.jpg',
+            size: '125.2 MB'
           },
           {
             id: 'mini-motorways',
@@ -3472,6 +3572,15 @@ body{overflow-x:clip}
             size: '317 KB'
           },
           {
+            id: 'shift-at-midnight',
+            name: 'Shift at Midnight',
+            author: 'slant',
+            desc: 'Night shift at the store — serve, don’t stare.',
+            url: 'https://cdn.jsdelivr.net/gh/slqntdevss/ShiftAtMidnightPort@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/shift-at-midnight.jpg',
+            size: '131.2 MB'
+          },
+          {
             id: 'slime-ranchers',
             name: 'Slime Ranchers',
             author: 'snubby',
@@ -3508,6 +3617,15 @@ body{overflow-x:clip}
             size: '22 KB'
           },
           {
+            id: 'stick-fight-the-game',
+            name: 'Stick Fight: The Game',
+            author: 'zaddy',
+            desc: 'Stickmen, physics, and a lot of falling.',
+            url: 'https://cdn.jsdelivr.net/gh/Nawsif/sftg-web@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/stick-fight-the-game.jpg',
+            size: '91.2 MB'
+          },
+          {
             id: 'suicide-guy-deluxe',
             name: 'Suicide Guy Deluxe',
             author: 'reeyuki',
@@ -3533,6 +3651,15 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/spawndotenter/super-meat-boy-webport@main/meatboysinglefile.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/super-meat-boy.jpg',
             size: '358 KB'
+          },
+          {
+            id: 'superflight',
+            name: 'Superflight',
+            author: 'zay',
+            desc: 'Wingsuit through procedurally stacked cliffs.',
+            url: 'https://cdn.jsdelivr.net/gh/squidward5/superflight-webport@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/superflight.jpg',
+            size: '21.7 MB'
           },
           {
             id: 'tcg-card-shop-simulator',
@@ -3623,8 +3750,8 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/obsidian-ports/Your-Only-Move-Is-HUSTLE@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/your-only-move-is-hustle.jpg',
             size: '64 KB'
-          }
-        
+          },
+
         ]
       }
     ],
