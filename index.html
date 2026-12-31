@@ -2407,7 +2407,7 @@ body{overflow-x:clip}
   }
 
   const CONFIG = {
-    version: '0.13.7',
+    version: '0.13.8',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2420,6 +2420,16 @@ body{overflow-x:clip}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.13.8 \u2014 the big names arrive',
+        date: '2026 \u00b7 games',
+        items: [
+          ['new', 'Six more ports, and they are not small ones: Inscryption, Peaks of Yore, Slay the Spire, Stardew Valley, Vampire Survivors and Hollow Knight: Silksong.'],
+          ['fix', 'The shelf blurb and the count chip follow the array, so both now read 85.'],
+          ['new', 'Each of the six carries its own Steam key art, so the shelf stays logos rather than screenshots.'],
+          ['fix', 'Half-Life, Half-Life 2, Terraria, Celeste 64 and ULTRAKILL were tried and left out: script faults, raw source served as the page, a broken build, or a domain that now points somewhere else.']
+        ]
+      },
       {
         version: 'v0.13.7 \u2014 key art, not screenshots',
         date: '2026 \u00b7 games',
@@ -3167,7 +3177,7 @@ body{overflow-x:clip}
         name: 'Community ports',
         art: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/content-warning.jpg',
         tag: 'github \u00b7 single file',
-        desc: 'Seventy-nine ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the shelf by porter or re-sort it.',
+        desc: 'Eighty-five ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the shelf by porter or re-sort it.',
         loader: 'list',
         games: [
 {
@@ -3563,6 +3573,15 @@ body{overflow-x:clip}
             size: '5 KB'
           },
 {
+            id: 'inscryption',
+            name: 'Inscryption',
+            author: 'reeyuki',
+            desc: 'A card game that keeps changing the rules on you.',
+            url: 'https://cdn.jsdelivr.net/gh/Reeyuki/InscryptionWebport@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/inscryption.jpg',
+            size: '1.7 GB'
+          },
+{
             id: 'iron-lung',
             name: 'Iron Lung',
             author: '98Corbins',
@@ -3634,6 +3653,15 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/IordBeerus/Pawshot-mod-port@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/pawshot.jpg',
             size: '9 KB'
+          },
+{
+            id: 'peaks-of-yore',
+            name: 'Peaks of Yore',
+            author: 'bread',
+            desc: 'Climb very tall things with very small hands.',
+            url: 'https://cdn.jsdelivr.net/gh/web-ports/peaks-of-yore@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/peaks-of-yore.jpg',
+            size: '1.8 GB'
           },
 {
             id: 'pixel-gun-3d',
@@ -3717,6 +3745,24 @@ body{overflow-x:clip}
             size: '131.2 MB'
           },
 {
+            id: 'silksong',
+            name: 'Hollow Knight: Silksong',
+            author: '30nnguyen',
+            desc: 'The wasp sequel, in a tab.',
+            url: 'https://cdn.jsdelivr.net/gh/30nnguyen/silksong-webport@main/silksong.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/silksong.jpg',
+            size: '1.6 MB'
+          },
+{
+            id: 'slay-the-spire',
+            name: 'Slay the Spire',
+            author: 'bog',
+            desc: 'One more floor, one more deck.',
+            url: 'https://truffled.lol/games/sts/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/slay-the-spire.jpg',
+            size: '1.3 KB'
+          },
+{
             id: 'slime-ranchers',
             name: 'Slime Ranchers',
             author: 'snubby',
@@ -3742,6 +3788,15 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/HedgePlays2/Sonic-Mania-Plus-WEB@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/sonic-mania-plus.jpg',
             size: '38 KB'
+          },
+{
+            id: 'stardew-valley',
+            name: 'Stardew Valley',
+            author: 'cirsius',
+            desc: 'Plant, fish, marry, ignore the mines.',
+            url: 'https://cdn.jsdelivr.net/gh/degloved-net/stardew-wasm@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/stardew-valley.jpg',
+            size: '640.1 MB'
           },
 {
             id: 'startup-company',
@@ -3841,6 +3896,15 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/web-ports/untitled-goose-game@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/untitled-goose-game.jpg',
             size: '5 KB'
+          },
+{
+            id: 'vampire-survivors',
+            name: 'Vampire Survivors',
+            author: 'zyxify2000',
+            desc: 'Fifteen minutes against a thousand bones.',
+            url: 'https://cdn.jsdelivr.net/gh/Zyxify2000/vampire-survivors-web-port@master/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/vampire-survivors.jpg',
+            size: '171.2 MB'
           },
 {
             id: 'while-true-learn',
@@ -4994,7 +5058,7 @@ body{overflow-x:clip}
 
   const STASH_COUNTS = { gnmath: '850+', darknux: '630', ugs: '2,800+', scratch: '1', noah: '440+',
     seraph: '501', truffled: '6,000+', chickenkings: '820', strongdog: '250+', fourgames: '260',
-    '3kh0': '143', gameports: '79' };
+    '3kh0': '143', gameports: '85' };
   const stashCount = (st) => {
     if (st.id === 'scratch') return String((st.ids || []).length);
     return STASH_COUNTS[st.id] || '?';
