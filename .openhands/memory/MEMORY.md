@@ -11,10 +11,13 @@
 - YouTube tab: modes `embeds` / `server` / `build`; needs a TypeType `/api` server, static hosting can't boot the cdn build.
 
 ## Community ports shelf (gameports)
-- Shelf lives in the `gameports` loader: 52 entries `{ id, name, author, desc, url, cover, size }` sourced from `gays-studio/web-port-list` (raw `webports.json`/`data.json`); `url` is always the build's own `index.html` on jsDelivr, never a repo page.
-- Covers: `covers/gameports/<slug>.jpg` (640×360 JPEG), referenced as `https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/<slug>.jpg`, so a new cover only renders after it is pushed to `main`.
-- Counts to keep in sync when the shelf changes: `desc:` on the shelf entry, `STASH_COUNTS.gameports`, and the changelog line.
-- Release history: 0.13.4 shipped 26 ports, 0.13.5 shipped 52 (commit bf4a3f9).
+- Shelf lives in the `gameports` loader, entries `{ id, name, author, desc, url, cover, size }` sorted by id, sourced from `gays-studio/web-port-list` (`readme.md`, one markdown table line per game); `url` is always the build's own `index.html` on jsDelivr, never a repo page. 79 entries as of 0.13.7.
+- Covers: `covers/gameports/<id>.jpg` (640x360 JPEG) referenced as `https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/<id>.jpg`.
+- Covers are the game's own key art / logo, never an in-game frame. Best source is the Steam capsule: `https://cdn.akamai.steamstatic.com/steam/apps/<appid>/capsule_616x353.jpg`; appid lookup via `https://store.steampowered.com/api/storesearch/?cc=us&l=en&term=<name>`. Key out the flat background and paste onto a dark card for logos on white.
+- **jsDelivr serves a stale copy for any cover path that already existed** (new files are fine). After pushing changed images, purge each one: `curl -s -o /dev/null https://purge.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/<id>.jpg`, then md5-compare local vs CDN.
+- Counts to keep in sync: `desc:` on the shelf entry ("Seventy-nine ports ..."), `STASH_COUNTS.gameports`, and the changelog line. The "N GAMES" chip reads the array length, so it is right once the blurb matches.
+- Port survival check: open `#/play/gameports/<id>?detached=1`, wait 60-150 s, screenshot. Known dead patterns: Worker CORS (jsDelivr), 403 on asset fetch, "no longer maintained", COOP/COEP/SharedArrayBuffer (Godot, .NET), Unity build over 20 MB per file, "Cannot open resource pack 'index.pck'".
+- Release history: 0.13.4 shipped 26 ports, 0.13.5 shipped 52, 0.13.6 shipped 65, 0.13.7 reworked covers and settled at 79 (dropped 9 dead builds, added 6 live ones).
 
 ## Player/frame constraints (learned 2026-12-30)
 - Blob frames inherit the app's `<meta>` CSP. `base-uri 'none'` blocked the `<base>` the player injects, so every relative asset path resolved to the app origin and 404ed. The meta now reads `base-uri 'self' https:` — do not tighten it back.
