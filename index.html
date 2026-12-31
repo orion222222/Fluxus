@@ -2407,7 +2407,7 @@ body{overflow-x:clip}
   }
 
   const CONFIG = {
-    version: '0.13.8',
+    version: '0.13.9',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2420,6 +2420,16 @@ body{overflow-x:clip}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.13.9 \u2014 five that actually boot',
+        date: '2026 \u00b7 games',
+        items: [
+          ['new', 'Five more ports, each opened in the player and watched until a menu or a first prompt appeared: Hotline Miami, Papers, Please, Granny, Plague Inc: Evolved and Getting Over It.'],
+          ['fix', 'Inscryption, Hollow Knight: Silksong, Stardew Valley, Mindustry, Post Void, OMORI, Human Fall Flat, Gang Beasts and Nidhogg were tried and dropped: launcher blocked in a frame, stuck caching, a landing page instead of a game, a service worker that cannot register, or a canvas that never drew.'],
+          ['fix', 'The shelf is 87 entries and every count reads 87.'],
+          ['new', 'All five new cards wear the game\u2019s own Steam key art.']
+        ]
+      },
       {
         version: 'v0.13.8 \u2014 the big names arrive',
         date: '2026 \u00b7 games',
@@ -3177,7 +3187,7 @@ body{overflow-x:clip}
         name: 'Community ports',
         art: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/content-warning.jpg',
         tag: 'github \u00b7 single file',
-        desc: 'Eighty-five ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the shelf by porter or re-sort it.',
+        desc: 'Eighty-seven ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the shelf by porter or re-sort it.',
         loader: 'list',
         games: [
 {
@@ -3545,6 +3555,24 @@ body{overflow-x:clip}
             size: '1.3 GB'
           },
 {
+            id: 'getting-over-it',
+            name: 'Getting Over It',
+            author: 'slqnt',
+            desc: 'A man, a pot and a very tall mountain.',
+            url: 'https://cdn.jsdelivr.net/gh/genizy/web-port@main/getting-over-it/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/getting-over-it.jpg',
+            size: '660.1 MB'
+          },
+{
+            id: 'granny',
+            name: 'Granny',
+            author: 'bread',
+            desc: 'Five days, one house, do not get caught.',
+            url: 'https://cdn.jsdelivr.net/gh/web-ports/granny@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/granny.jpg',
+            size: '527.3 MB'
+          },
+{
             id: 'hayai',
             name: 'HAYAI',
             author: 'cirsius',
@@ -3564,6 +3592,15 @@ body{overflow-x:clip}
             size: '42 MB'
           },
 {
+            id: 'hotline-miami',
+            name: 'Hotline Miami',
+            author: '98corbins',
+            desc: 'Top-down violence with a synth soundtrack.',
+            url: 'https://cdn.jsdelivr.net/gh/genizy/web-port@main/hotline-miami/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/hotline-miami.jpg',
+            size: '175.6 MB'
+          },
+{
             id: 'hurricane-outbreak',
             name: 'Hurricane Outbreak',
             author: 'Eric Larpman',
@@ -3571,15 +3608,6 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/AlexBoops/hurricane-outbreak-port@main/single.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/hurricane-outbreak.jpg',
             size: '5 KB'
-          },
-{
-            id: 'inscryption',
-            name: 'Inscryption',
-            author: 'reeyuki',
-            desc: 'A card game that keeps changing the rules on you.',
-            url: 'https://cdn.jsdelivr.net/gh/Reeyuki/InscryptionWebport@main/index.html',
-            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/inscryption.jpg',
-            size: '1.7 GB'
           },
 {
             id: 'iron-lung',
@@ -3646,6 +3674,15 @@ body{overflow-x:clip}
             size: '549 KB'
           },
 {
+            id: 'papers-please',
+            name: 'Papers, Please',
+            author: 'dasher',
+            desc: 'Glory to Arstotzka. Stamp the papers.',
+            url: 'https://cdn.jsdelivr.net/gh/dashiellbenton/ports@main/papersplease/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/papers-please.jpg',
+            size: '785.8 MB'
+          },
+{
             id: 'pawshot',
             name: 'Pawshot',
             author: 'thatmilkdude',
@@ -3671,6 +3708,15 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/AlexBoops/Pixel-Gun-3D-Port@main/single.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/pixel-gun-3d.jpg',
             size: '27 KB'
+          },
+{
+            id: 'plague-inc',
+            name: 'Plague Inc: Evolved',
+            author: 'reeyuki',
+            desc: 'Design a plague, then watch the world react.',
+            url: 'https://cdn.jsdelivr.net/gh/Reeyuki/PlagueIncEvolved@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/plague-inc.jpg',
+            size: '298.2 MB'
           },
 {
             id: 'pocket-mortys',
@@ -3745,15 +3791,6 @@ body{overflow-x:clip}
             size: '131.2 MB'
           },
 {
-            id: 'silksong',
-            name: 'Hollow Knight: Silksong',
-            author: '30nnguyen',
-            desc: 'The wasp sequel, in a tab.',
-            url: 'https://cdn.jsdelivr.net/gh/30nnguyen/silksong-webport@main/silksong.html',
-            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/silksong.jpg',
-            size: '1.6 MB'
-          },
-{
             id: 'slay-the-spire',
             name: 'Slay the Spire',
             author: 'bog',
@@ -3788,15 +3825,6 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/HedgePlays2/Sonic-Mania-Plus-WEB@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/sonic-mania-plus.jpg',
             size: '38 KB'
-          },
-{
-            id: 'stardew-valley',
-            name: 'Stardew Valley',
-            author: 'cirsius',
-            desc: 'Plant, fish, marry, ignore the mines.',
-            url: 'https://cdn.jsdelivr.net/gh/degloved-net/stardew-wasm@main/index.html',
-            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/stardew-valley.jpg',
-            size: '640.1 MB'
           },
 {
             id: 'startup-company',
@@ -5058,7 +5086,7 @@ body{overflow-x:clip}
 
   const STASH_COUNTS = { gnmath: '850+', darknux: '630', ugs: '2,800+', scratch: '1', noah: '440+',
     seraph: '501', truffled: '6,000+', chickenkings: '820', strongdog: '250+', fourgames: '260',
-    '3kh0': '143', gameports: '85' };
+    '3kh0': '143', gameports: '87' };
   const stashCount = (st) => {
     if (st.id === 'scratch') return String((st.ids || []).length);
     return STASH_COUNTS[st.id] || '?';
