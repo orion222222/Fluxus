@@ -2,7 +2,7 @@
 <html lang="en" data-theme="default" data-motion="off" data-scanlines="off">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self' https:">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fluxus</title>
 <meta name="description" content="Fluxus — a monochrome pixel arcade of game stashes, browsers and tools.">
@@ -2407,7 +2407,7 @@ body{overflow-x:clip}
   }
 
   const CONFIG = {
-    version: '0.13.4',
+    version: '0.13.5',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2420,6 +2420,17 @@ body{overflow-x:clip}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.13.5 \u2014 more ports',
+        date: '2026 \u00b7 games',
+        items: [
+          ['new', 'The Community ports shelf goes from twenty-six to fifty-two: twenty-six more single-file ports off the web-port catalog, each one credited to its porter.'],
+          ['new', 'Every new card opens the build itself, never the repo page. Ports that need a file jsDelivr will not serve, or a COOP/COEP header a static host cannot send, were left out rather than shipped dead.'],
+          ['new', 'Covers are frames from the builds, captured at the title screen or the first menu.'],
+          ['fix', 'Ports that ask for their assets by relative path were landing on the app\u2019s own origin and 404ing inside the player; the frame CSP now lets the injected base through, so they boot.'],
+          ['fix', 'The count chip, the shelf blurb and the catalogue list all read the new total.']
+        ]
+      },
       {
         version: 'v0.13.4 \u2014 gameports',
         date: '2026 \u00b7 games',
@@ -3136,9 +3147,18 @@ body{overflow-x:clip}
         name: 'Community ports',
         art: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/content-warning.jpg',
         tag: 'github \u00b7 single file',
-        desc: 'Twenty-six ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the shelf by porter or re-sort it.',
+        desc: 'Fifty-two ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the shelf by porter or re-sort it.',
         loader: 'list',
         games: [
+          {
+            id: '20-minutes-till-dawn',
+            name: '20 Minutes Till Dawn',
+            author: 'bog and rah',
+            desc: 'Survive twenty minutes of the night.',
+            url: 'https://cdn.jsdelivr.net/gh/web-ports/20-minutes@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/20-minutes-till-dawn.jpg',
+            size: '6 KB'
+          },
           {
             id: 'a-short-hike',
             name: 'A Short Hike',
@@ -3158,6 +3178,24 @@ body{overflow-x:clip}
             size: '18 KB'
           },
           {
+            id: 'baldi-balds-the-universe',
+            name: 'Baldi Balds The Universe',
+            author: 'reeyuki',
+            desc: 'Baldi, in space, with a ruler.',
+            url: 'https://cdn.jsdelivr.net/gh/reeyuki/baldiBaldsTheUniverse@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/baldi-balds-the-universe.jpg',
+            size: '4 KB'
+          },
+          {
+            id: 'bat-to-the-heavens',
+            name: 'Bat to the Heavens',
+            author: 'aj',
+            desc: 'A bat, a climb, and a lot of gravity.',
+            url: 'https://cdn.jsdelivr.net/gh/gays-studio/bat-to-the-heavens@master/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/bat-to-the-heavens.jpg',
+            size: '5 KB'
+          },
+          {
             id: 'black-hole-fishing',
             name: 'Black Hole Fishing',
             author: 'crax',
@@ -3166,6 +3204,15 @@ body{overflow-x:clip}
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/black-hole-fishing.jpg',
             raw: true,
             size: '7.6 MB'
+          },
+          {
+            id: 'bombsquad',
+            name: 'Bombsquad',
+            author: 'OnyxSoul',
+            desc: 'Party brawler: throw your friends off the map.',
+            url: 'https://cdn.jsdelivr.net/gh/OnyxSoul-1/bombsquad-webport@main/web/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/bombsquad.jpg',
+            size: '17 KB'
           },
           {
             id: 'content-warning',
@@ -3215,6 +3262,15 @@ body{overflow-x:clip}
             size: '51 MB'
           },
           {
+            id: 'duck-life-8-adventure',
+            name: 'Duck Life 8: Adventure',
+            author: 'bog',
+            desc: 'Train the duck, win the races.',
+            url: 'https://cdn.jsdelivr.net/gh/web-ports/duck-8@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/duck-life-8-adventure.jpg',
+            size: '4 KB'
+          },
+          {
             id: 'fallout-2',
             name: 'Fallout 2',
             author: 'Eric Larpman',
@@ -3241,6 +3297,24 @@ body{overflow-x:clip}
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/fnati.jpg',
             raw: true,
             size: '43 MB'
+          },
+          {
+            id: 'five-nights-at-warios',
+            name: 'Five Nights at Wario\'s',
+            author: 'thatmilkdude',
+            desc: 'Wario takes the night shift.',
+            url: 'https://cdn.jsdelivr.net/gh/IordBeerus/Five-Nights-at-Wario-s-Port@main/src/shell.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/five-nights-at-warios.jpg',
+            size: '2 KB'
+          },
+          {
+            id: 'fundamental-paper-novel',
+            name: 'Fundamental Paper Novel',
+            author: 'bubbls',
+            desc: 'Paper Mario style, fully recrafted.',
+            url: 'https://cdn.jsdelivr.net/gh/bubbls/ports@main/fpn-FULLY_RECRAFTED-web/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/fundamental-paper-novel.jpg',
+            size: '7 KB'
           },
           {
             id: 'gamble-friends',
@@ -3317,6 +3391,15 @@ body{overflow-x:clip}
             size: '549 KB'
           },
           {
+            id: 'pawshot',
+            name: 'Pawshot',
+            author: 'thatmilkdude',
+            desc: 'The cat-led FNAF fangame, in a tab.',
+            url: 'https://cdn.jsdelivr.net/gh/IordBeerus/Pawshot-mod-port@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/pawshot.jpg',
+            size: '9 KB'
+          },
+          {
             id: 'pixel-gun-3d',
             name: 'Pixel Gun 3D',
             author: 'Eric Larpman',
@@ -3344,6 +3427,24 @@ body{overflow-x:clip}
             size: '11 KB'
           },
           {
+            id: 'pocket-mortys',
+            name: 'Pocket Mortys',
+            author: 'jilzebo',
+            desc: 'Collect Mortys, battle Mortys.',
+            url: 'https://cdn.jsdelivr.net/gh/jillzebo/pocketmortys-web@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/pocket-mortys.jpg',
+            size: '5 KB'
+          },
+          {
+            id: 'portal',
+            name: 'Portal',
+            author: 'crackers',
+            desc: 'Test chamber after test chamber.',
+            url: 'https://cdn.jsdelivr.net/gh/AlexBoops/portal-1-port@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/portal.jpg',
+            size: '27 KB'
+          },
+          {
             id: 'rocket-league',
             name: 'Rocket League',
             author: 'zay',
@@ -3351,6 +3452,15 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/squidward5/rl-webport@main/single-file.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/rocket-league.jpg',
             size: '1.1 MB'
+          },
+          {
+            id: 'rounds',
+            name: 'ROUNDS',
+            author: 'zaddy',
+            desc: 'Two players, one gun, one card that breaks it.',
+            url: 'https://cdn.jsdelivr.net/gh/Nawsif/host@main/ROUNDS/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/rounds.jpg',
+            size: '8 KB'
           },
           {
             id: 'schedule-1',
@@ -3362,6 +3472,33 @@ body{overflow-x:clip}
             size: '317 KB'
           },
           {
+            id: 'slime-ranchers',
+            name: 'Slime Ranchers',
+            author: 'snubby',
+            desc: 'Vacuum the slimes, sell the plorts.',
+            url: 'https://cdn.jsdelivr.net/gh/web-ports/slime-ranchers@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/slime-ranchers.jpg',
+            size: '5 KB'
+          },
+          {
+            id: 'smash-hit',
+            name: 'Smash Hit',
+            author: 'dudeluther',
+            desc: 'Break the glass, keep the balls flying.',
+            url: 'https://cdn.jsdelivr.net/gh/dudeluther/smash-hit-port@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/smash-hit.jpg',
+            size: '311 KB'
+          },
+          {
+            id: 'sonic-mania-plus',
+            name: 'Sonic Mania Plus',
+            author: 'Crunch Arcade',
+            desc: 'Mania with the Plus characters, all in one file.',
+            url: 'https://cdn.jsdelivr.net/gh/HedgePlays2/Sonic-Mania-Plus-WEB@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/sonic-mania-plus.jpg',
+            size: '38 KB'
+          },
+          {
             id: 'startup-company',
             name: 'Startup Company',
             author: 'Eric Larpman',
@@ -3371,6 +3508,24 @@ body{overflow-x:clip}
             size: '22 KB'
           },
           {
+            id: 'suicide-guy-deluxe',
+            name: 'Suicide Guy Deluxe',
+            author: 'reeyuki',
+            desc: 'Wake up. Find the exit. Try again.',
+            url: 'https://cdn.jsdelivr.net/gh/Reeyuki/SuicideGuyDeluxe@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/suicide-guy-deluxe.jpg',
+            size: '7 KB'
+          },
+          {
+            id: 'super-mario-galaxy',
+            name: 'Super Mario Galaxy',
+            author: 'T4ctica1',
+            desc: 'Gravity-bending platforming in the browser.',
+            url: 'https://cdn.jsdelivr.net/gh/T4ctica1YT/SMGwebport@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/super-mario-galaxy.jpg',
+            size: '9 KB'
+          },
+          {
             id: 'super-meat-boy',
             name: 'Super Meat Boy',
             author: 'spawn',
@@ -3378,7 +3533,98 @@ body{overflow-x:clip}
             url: 'https://cdn.jsdelivr.net/gh/spawndotenter/super-meat-boy-webport@main/meatboysinglefile.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/super-meat-boy.jpg',
             size: '358 KB'
+          },
+          {
+            id: 'tcg-card-shop-simulator',
+            name: 'TCG Card Shop Simulator',
+            author: 'thatmilkdude',
+            desc: 'Stock the shelves, crack the packs.',
+            url: 'https://cdn.jsdelivr.net/gh/IordBeerus/TGC-CARD-GAME@main/docs/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/tcg-card-shop-simulator.jpg',
+            size: '14 KB'
+          },
+          {
+            id: 'the-murder-of-sonic-the-hedgehog',
+            name: 'The Murder of Sonic the Hedgehog',
+            author: 'thatmilkdude',
+            desc: 'The April Fools visual novel, played straight.',
+            url: 'https://cdn.jsdelivr.net/gh/IordBeerus/The-Murder-of-Sonic-the-Hedgehog-Port@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/the-murder-of-sonic-the-hedgehog.jpg',
+            size: '6 KB'
+          },
+          {
+            id: 'tornado-research-and-rescue',
+            name: 'Tornado: Research and Rescue',
+            author: 'thatmilkdude',
+            desc: 'Drive into the storm and take the readings.',
+            url: 'https://cdn.jsdelivr.net/gh/IordBeerus/Tornado-Research-Rescue-port@main/docs/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/tornado-research-and-rescue.jpg',
+            size: '5 KB'
+          },
+          {
+            id: 'trombone-champ',
+            name: 'Trombone Champ',
+            author: 'gurtmuncher',
+            desc: 'Hit the notes, honk the horn.',
+            url: 'https://cdn.jsdelivr.net/gh/degloved-net/trombone-champ@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/trombone-champ.jpg',
+            size: '2 KB'
+          },
+          {
+            id: 'untitled-goose-game',
+            name: 'Untitled Goose Game',
+            author: 'bog',
+            desc: 'A goose with a list of crimes.',
+            url: 'https://cdn.jsdelivr.net/gh/web-ports/untitled-goose-game@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/untitled-goose-game.jpg',
+            size: '5 KB'
+          },
+          {
+            id: 'while-true-learn',
+            name: 'while True: learn()',
+            author: 'dasher',
+            desc: 'Machine learning, as a puzzle box.',
+            url: 'https://cdn.jsdelivr.net/gh/dashiellbenton/ports@main/while-true-learn/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/while-true-learn.jpg',
+            size: '6 KB'
+          },
+          {
+            id: 'windowkill',
+            name: 'Windowkill',
+            author: 'spawn',
+            desc: 'A shooter that lives in its own window.',
+            url: 'https://cdn.jsdelivr.net/gh/spawndotenter/windowkill-webport@main/SinglefileWindowkill.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/windowkill.jpg',
+            size: '6 KB'
+          },
+          {
+            id: 'wobbledogs',
+            name: 'Wobbledogs',
+            author: 'reeyuki',
+            desc: 'Physics dogs that wobble and mutate.',
+            url: 'https://cdn.jsdelivr.net/gh/Reeyuki/WobbleDogsWebport@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/wobbledogs.jpg',
+            size: '9 KB'
+          },
+          {
+            id: 'you-have-10-seconds',
+            name: 'You Have 10 Seconds',
+            author: 'emr09',
+            desc: 'Ten seconds a level, no time to think.',
+            url: 'https://cdn.jsdelivr.net/gh/emr09-cmd/You-Have-10-Seconds--Webport@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/you-have-10-seconds.jpg',
+            size: '4 KB'
+          },
+          {
+            id: 'your-only-move-is-hustle',
+            name: 'Your Only Move Is HUSTLE',
+            author: 'Nebelung, Obsidian Ports',
+            desc: 'Turn-based fighting, one frame at a time.',
+            url: 'https://cdn.jsdelivr.net/gh/obsidian-ports/Your-Only-Move-Is-HUSTLE@main/index.html',
+            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/your-only-move-is-hustle.jpg',
+            size: '64 KB'
           }
+        
         ]
       }
     ],
@@ -4486,7 +4732,7 @@ body{overflow-x:clip}
 
   const STASH_COUNTS = { gnmath: '850+', darknux: '630', ugs: '2,800+', scratch: '1', noah: '440+',
     seraph: '501', truffled: '6,000+', chickenkings: '820', strongdog: '250+', fourgames: '260',
-    '3kh0': '143', gameports: '26' };
+    '3kh0': '143', gameports: '52' };
   const stashCount = (st) => {
     if (st.id === 'scratch') return String((st.ids || []).length);
     return STASH_COUNTS[st.id] || '?';
