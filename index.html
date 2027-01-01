@@ -10291,7 +10291,7 @@ function findOwnPage(file, name) {
         if (res.ok) {
           const rd = res.body.getReader(), dec = new TextDecoder();
           let head = '';
-          while (head.length < 8192 && head.indexOf(mark) < 0) {
+          while (head.length < 300000 && head.indexOf(mark) < 0) {
             const { done, value } = await rd.read();
             if (done) break;
             head += dec.decode(value, { stream: true });
