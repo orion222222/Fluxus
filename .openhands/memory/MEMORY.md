@@ -60,3 +60,8 @@
 ## YouTube window and game tabs (v1.5.0)
 - `app:youtube` (`buildYouTube`, shown to people as FluxTube) frames a TypeType server: `TT_DEFAULT`, or the person's own address in `PREF.ttUrl`. Check `x-frame-options` on a new server before blaming the window; the public `watch.typetype.video` refuses framing.
 - Game "Open in tab" goes through `openGameTab()`: a blank tab plus `mountFrame`. Never point a tab straight at a jsDelivr `.html`, it shows as text. Threaded ports are the exception and open at top level.
+
+## Port repairs (v1.5.1)
+- `portShim()` in `index.html` is injected as source text into every port by `injectBase()`. It fixes the `about:srcdoc` address, retries files jsDelivr refuses (over 20 MB) on `raw.githack.com`, and wraps cross-origin workers.
+- Catalogue entries can carry `big: [files over 20 MB]`, `lfs: [files in Git LFS]`, `patch: [[from, to]]` and `threads: true, isolate: true`. This replaces the older notes that fat files and threaded jsDelivr ports cannot run.
+- `isolate` ports open in `port.html`; `_headers` gives it COOP/COEP on Cloudflare. A plain `python3 -m http.server` does not send those headers.
