@@ -1,14 +1,13 @@
-# Project memory
+## Artifacts in the repo (2026-12-31)
+- `index.html` — the app, v1.0.0 "Obsidian XP": a Windows XP desktop in an obsidian palette, ~830 KB, single file, unminified, no build step. Edit directly; there is no source tree in the repo (the modular build parts lived in `/tmp/xp` and are gone).
+- `site.html`, `typetype.html`, `covers/` — untouched extras from earlier work.
 
-## Artifacts in the repo (as of 2026-12-31)
-- `index.html` — the Fluxus app, 1.3 MB single file (inline CSS + one inline `<script>`, `CONFIG.version`/`changelog`, hash router). Edit directly, no build step. (Was `exported (5).html` before the rename.)
-- `site.html`, `typetype.html`, `typetype (2).html` — the ByteSchool/TypeType client; `typetype (2).html` carries the appended `#vw`/`__ZL` desktop overlay described in `2026-12-24.md`.
-
-## Catalogue skin (v0.14.0, layout)
-- Navigation is a masthead: `SETTINGS.navpos='top'` (one-shot `st4.skin` migration), `#dock` re-flowed by `html[data-navpos="top"]` rules. `body{padding-top:var(--mast)}` is scoped to that attribute so the left/bottom modes still work.
-- All skin CSS is one additive block just before the main `</style>`; tokens (`--display`, `--accent`, `--mast`) are overridden there, themes still repaint everything.
-- Source order matters: the old `@media (max-width:880px)` block hides `.dock-btn>span` and `.dock-brand .txt` for the icon rail, so the skin's 880px override must sit after it and before its 820px block.
-- Card titles are `.b-name`/`.tc-name`/`.sc-name`, not `h3`. `#stage` must keep `left:calc(var(--railw) + 12px)`.
+## Obsidian XP shell (v1.0.0, PR #2, branch `obsidian-xp`)
+- Shell: `WM` window manager over `.win[data-id]`; `openApp(id, arg)` (arg = Control Panel section or media tab), `openGame(src, title, entry)`. Desktop icons `.ico[data-id="app:steam"|"g:<key>"]`. Taskbar mirrors `WM.wins`; `paintMini()` draws the media mini player. Balloons via `balloon(title, msg)`.
+- Catalogue: `CAT.list`/`CAT.map`/`CAT.byStash`, `CAT.total` = 6,360 folded titles from 13,145 raw entries over 11 stashes; `normKey`, `stashName(id)`, `plural(n,w)`. App ids: `steam`, `files`, `store`, `bin`, `cp`, `browsers`, `media`.
+- Frame shell: jsDelivr serves `.html` as `text/plain` + nosniff, so a plain `iframe src` shows source. Games/tools are fetched, re-based with an injected `<base>` and rendered as blob/srcdoc. Never revert to plain iframe.
+- Accent default is Fluxus vermilion (`<html data-accent="fluxus">`, `--acc:#F4652A`); violet/steel/emerald/crimson are `[data-accent=…]` overrides. Control Panel: appearance, desktop, system, whatsnew, credits, about — the 67-entry `CONFIG.changelog` and the shelf credits stay in the build through these.
+- QA rig: `python3 -m http.server 12000` in the repo root; playwright with `/usr/bin/chromium --no-sandbox --enable-unsafe-swiftshader`; wait ~6 s for shelves to fold; `file://` works too (jsDelivr sends `*` CORS). The 2.5 s library interval must not repaint the body (resets scroll + search focus).
 
 ## Fluxus app facts
 - Serve `python3 -m http.server 12000`, open `http://localhost:12000/index.html#/<route>?detached=1`. `?detached=1` must sit inside the hash or the launch chooser covers the page. `#view` runs a transform animation, so a `position:fixed` child of `#view` is sized to `#view` — overlays belong under `<body>`.
