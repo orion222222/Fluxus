@@ -37,4 +37,6 @@
 - Shell contract that must not regress: `html,body{height:100dvh}`, body flex column, `#desk` grows, `#taskbar` fixed size. Window max stops above the taskbar.
 - Data: `CONFIG.stashes` (11), `CAT` (folded catalogue: 13,151 listings -> 6,365 titles), `PREF` (prefs, `savePref`), `ST` (device state), `NOTES`, `ST.collections`.
 - Catalogue folding is keyed on `normKey(name)`; `PREF.dupMode==='raw'` gives each listing its own key. Stash entries carry `.name`, folded entries `.title` — always use both when sorting.
+- Themes are live, not bundled: `THEME_CDN` = `cdn.jsdelivr.net/gh/orion222222/Themes4Fluxus@main`, listing from `data.jsdelivr.com/v1/packages/gh/...@main?structure=flat` (CORS ok, gives name+hash+size). `THEMES` holds `{walls, logos}`; `ST.wall` is `0..2` or `'theme:/backgrounds/x.png'`, `ST.logo` a `favicons-logos/` path, both with a `*Url` twin holding the hash-signed URL. Lore: `2026-12-31.md`.
+- Photo walls need `body[data-wall="theme"]` to hide `#desk::before`/`::after` (the glows and the horizon SVG) and show `<div id="scrim">`; the Start menu rebuilds on open, so the logo avatar lives in `renderStart()`'s markup, not only `paintLogo()`.
 - QA: serve on port 12000, drive with `/tmp/qa/*.py` (playwright + `/usr/bin/chromium --no-sandbox --enable-unsafe-swiftshader`).
