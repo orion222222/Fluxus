@@ -1303,6 +1303,79 @@ body[data-wall="wp"] #scrim{opacity:1;
 }
 
 </style>
+<style id="welcomeCss">
+/* =====================================================   WELCOME + TOUR — the Windows XP logon screen and its yellow balloons.
+   Colours are fixed on purpose, so a theme or accent cannot change them.
+   =========================================================== */
+.xpw{position:fixed; inset:0; z-index:8500; display:flex; flex-direction:column; overflow:auto;
+  color:#FFF; background:#5A7EDC; font:13px/1.4 Tahoma,"Segoe UI",Arial,sans-serif}
+.xpw-top,.xpw-foot{flex:none; background:#00309C; position:relative}
+.xpw-top{height:78px}
+.xpw-foot{min-height:88px; display:flex; align-items:center; justify-content:space-between; gap:12px 32px; flex-wrap:wrap; padding:16px 36px}
+.xpw-top::after,.xpw-foot::before{content:""; position:absolute; left:0; right:0; height:2px}
+.xpw-top::after{bottom:0; background:linear-gradient(90deg,#5A7EDC,#C7DDFF 32%,#5A7EDC 82%)}
+.xpw-foot::before{top:0; background:linear-gradient(90deg,#00309C,#F99736 32%,#00309C 82%)}
+.xpw-mid{flex:1 0 auto; display:grid; grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr); align-items:center;
+  background:radial-gradient(circle at 0 0,#9CBBF2 0,rgba(90,126,220,0) 300px)}
+.xpw-line{align-self:stretch; margin:36px 0; background:linear-gradient(180deg,transparent,#C7DDFF 50%,transparent)}
+.xpw-l{justify-self:end; width:min(360px,100%); padding:28px 36px; text-align:right}
+.xpw-l .mark{display:inline-block; width:84px; height:84px}
+.xpw-l .mark>*{width:84px; height:84px; object-fit:contain}
+/* the crest is drawn on black, which this drops out */
+.xpw-l .mark img{mix-blend-mode:screen}
+.xpw-l h1{margin:6px 0 12px; font:italic bold 34px/1.1 "Franklin Gothic Medium","Trebuchet MS",Tahoma,sans-serif; text-shadow:2px 2px 2px rgba(0,20,90,.55)}
+.xpw-l p{margin:0; font-size:16px; line-height:1.4}
+.xpw-r{padding:28px 36px; display:flex; flex-direction:column; gap:10px; max-width:480px}
+.xpw-tile{display:flex; align-items:center; gap:14px; width:100%; padding:8px 10px; text-align:left; cursor:pointer;
+  color:#FFF; font:inherit; background:none; border:0; border-radius:6px}
+.xpw-tile .pic{width:54px; height:54px; flex:none; display:grid; place-items:center; border:2px solid #DDE8FF; border-radius:5px;
+  background:linear-gradient(160deg,#F4F8FF,#A9C4F5); box-shadow:1px 2px 3px rgba(0,20,90,.5)}
+.xpw-tile .pic svg{width:36px; height:36px}
+.xpw-tile b{display:block; font:normal 18px/1.25 Tahoma,"Segoe UI",Arial,sans-serif}
+.xpw-tile small{display:block; margin-top:2px; font-size:12px; color:#EAF1FF}
+.xpw-tile:hover,.xpw-tile:focus-visible{outline:0; background:linear-gradient(90deg,#00309C,rgba(0,48,156,0))}
+.xpw-tile:hover .pic,.xpw-tile:focus-visible .pic{border-color:#FFC20E}
+.xpw-note{margin:2px 10px 0; padding:8px 10px; color:#000; background:#FFFFE1; border:1px solid #000; border-radius:5px; font-size:12px}
+.xpw-foot label{display:flex; align-items:center; gap:8px; cursor:pointer}
+.xpw-foot input{width:15px; height:15px; margin:0; accent-color:#21A121; color-scheme:light}
+@media (max-width:720px){
+  .xpw-top{height:30px}
+  .xpw-mid{grid-template-columns:minmax(0,1fr); align-content:center}
+  .xpw-line{display:none}
+  .xpw-l{justify-self:stretch; width:auto; text-align:left; padding:20px 20px 4px}
+  .xpw-l .mark,.xpw-l .mark>*{width:52px; height:52px}
+  .xpw-l h1{font-size:26px; margin:4px 0 6px}
+  .xpw-r{padding:10px 10px 20px; max-width:none}
+  .xpw-foot{min-height:0; padding:14px 20px}
+}
+/* the site waits behind the first screen, and its tips wait behind the tour */
+body[data-gate] #boot{display:none}
+body[data-tour] #balloon{display:none!important}
+#tourRing{position:fixed; z-index:6390; pointer-events:none; border:3px solid #FF9A1F; border-radius:6px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 12px 2px rgba(255,154,31,.75); animation:tourPulse 1.1s ease-in-out infinite alternate}
+@keyframes tourPulse{from{opacity:1}to{opacity:.45}}
+#tourTip{position:fixed; z-index:6400; width:min(310px,calc(100vw - 16px)); padding:9px 11px 10px; color:#000; background:#FFFFE1;
+  border:1px solid #000; border-radius:7px; box-shadow:3px 3px 4px rgba(0,0,0,.4); font:12px/1.45 Tahoma,"Segoe UI",Arial,sans-serif}
+#tourTip h2{display:flex; align-items:center; gap:7px; margin:0 22px 5px 0; font:bold 12px/1.3 Tahoma,"Segoe UI",Arial,sans-serif}
+#tourTip h2 i{width:16px; height:16px; flex:none; border-radius:50%; color:#FFF; background:radial-gradient(circle at 35% 30%,#7DB2FF,#1B52C4);
+  font:italic bold 12px/16px Georgia,serif; text-align:center}
+#tourTip[data-ok="true"] h2 i{background:radial-gradient(circle at 35% 30%,#8EE08A,#1E8E1E); font-style:normal}
+#tourTip p{margin:0}
+#tourTip .row{display:flex; align-items:center; gap:6px; margin-top:9px}
+#tourTip .row span{margin-right:auto; color:#5A5A46; font-size:11px}
+#tourTip button{font:11px Tahoma,"Segoe UI",Arial,sans-serif; color:#000; cursor:default}
+#tourTip .b{min-width:72px; padding:3px 9px 4px; border:1px solid #003C74; border-radius:3px; background:linear-gradient(180deg,#FFF,#ECEBE5 86%,#D8D0C4)}
+#tourTip .b:hover{box-shadow:inset 0 0 0 2px #FCD27A}
+#tourTip .b:focus-visible,#tourTip .x:focus-visible{outline:1px dotted #000; outline-offset:-4px}
+#tourTip .x{position:absolute; right:6px; top:6px; width:18px; height:18px; padding:0; border:1px solid #B9B8A2; border-radius:3px; background:none; line-height:14px}
+#tourTip .x:hover{color:#FFF; background:#E0442C; border-color:#9C2A18}
+#tourTip::after{content:""; position:absolute; width:11px; height:11px; background:#FFFFE1; transform:rotate(45deg); display:none}
+#tourTip[data-side="below"]::after{display:block; top:-7px; left:var(--tail); border:1px solid #000; border-right:0; border-bottom:0}
+#tourTip[data-side="above"]::after{display:block; bottom:-7px; left:var(--tail); border:1px solid #000; border-left:0; border-top:0}
+#tourTip[data-side="right"]::after{display:block; left:-7px; top:var(--tail); border:1px solid #000; border-right:0; border-top:0}
+#tourTip[data-side="left"]::after{display:block; right:-7px; top:var(--tail); border:1px solid #000; border-left:0; border-bottom:0}
+@media (prefers-reduced-motion:reduce){#tourRing{animation:none}}
+</style>
 <style id="look">
 /* ============================================================
    Sizes: big enough to read and to hit, in both looks
@@ -1805,7 +1878,7 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
   } catch (e) { /* private mode, nothing to do */ }
 
   const CONFIG = {
-    version: '1.7.0',
+    version: '1.8.0',
     links: {
       discord: 'https://discord.gg/WVRkbfg2uk',
       yappin: 'https://yappin.gg',
@@ -1817,6 +1890,14 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v1.8.0 \u2014 welcome',
+        date: '2027 \u00b7 welcome',
+        items: [
+          ['new', 'The site opens on a Windows XP welcome screen that offers an about:blank tab, a blob: tab or the tab you are in. Control Panel, System turns it off and on.'],
+          ['new', 'FluxusXP asks once whether you are new to Windows XP. Say yes and a short tour has you try icons, windows, the taskbar and the Start menu for yourself. Tour FluxusXP in the Start menu plays it again.']
+        ]
+      },
       {
         version: 'v1.7.0 \u2014 the real windows xp look',
         date: '2027 \u00b7 design',
@@ -3776,7 +3857,8 @@ const PREF_DEF = {
   startup: '', dupMode: 'merged', mirrorOrder: [],
   steamSkin: 'classic', steamTone: 'fluxus', steamCovers: 'landscape', steamCoverSize: 148,
   steamShelves: true, steamMirrors: true, steamStart: 'lib', wpPause: false, ttUrl: '',
-  look: 'luna', scheme: 'blue'
+  look: 'luna', scheme: 'blue',
+  tabAsk: true
 };
 const PREF = Object.assign({}, PREF_DEF, store.get('pref', {}) || {});
 if (!Array.isArray(PREF.alwaysTop)) PREF.alwaysTop = [];
@@ -4726,6 +4808,7 @@ function renderStart() {
     ['FluxTube', 'play', () => openApp('youtube')],
     ['Wallpaper Engine', 'palette', () => openApp('wall')],
     ['Control Panel', 'cp', () => openApp('cp')],
+    ['Tour FluxusXP', 'wiki', () => startTour()],
     ['Run…', 'run', () => openRun()]
   ];
   $('#start').innerHTML = `
@@ -4783,6 +4866,7 @@ function renderStart() {
       if (r === 'FluxTube') return openApp('youtube');
       if (r === 'Wallpaper Engine') return openApp('wall');
       if (r === 'Control Panel') return openApp('cp');
+      if (r === 'Tour FluxusXP') return startTour();
       if (r === 'Run…') return openRun();
       if (r === 'cmd') return openCmd();
       if (r === 'recycle') return openApp('bin');
@@ -4861,6 +4945,7 @@ function runSuggestions(q) {
       label: n, hint: 'app', icon,
       run: () => (id === 'cmd' ? openCmd() : id === 'fmhy' ? openWiki() : openApp(id))
     }));
+  if ('tourfluxusxp tutorial'.indexOf(k) > -1) out.push({ label: 'Tour FluxusXP', hint: 'app', icon: 'wiki', run: startTour });
   CONFIG.stashes.filter((x) => normKey(x.name).indexOf(k) > -1).slice(0, 3)
     .forEach((x) => out.push({ label: x.name, hint: 'stash', icon: 'folder', run: () => openApp('files', x.id) }));
   CAT.list.filter((g) => normKey(g.title).indexOf(k) > -1).slice(0, 7)
@@ -4887,7 +4972,8 @@ function runCommand(q) {
     convert: () => openApp('wall', 'convert'), gif: () => openApp('wall', 'convert'),
     control: () => openApp('cp'), settings: () => openApp('cp'), cmd: () => openCmd(),
     terminal: () => openCmd(), reset: () => resetDesktop(), about: () => openAbout(),
-    credits: () => openAbout(), help: () => openCmd('help')
+    credits: () => openAbout(), help: () => openCmd('help'),
+    tour: () => startTour(), tutorial: () => startTour()
   };
   if (alias[s]) return alias[s]();
   if (/^(https?:\/\/|www\.)\S+$/i.test(q.trim())) return openApp('browser', q.trim().replace(/^www\./i, 'https://$&'));
@@ -8284,6 +8370,9 @@ function buildCP(body, win, arg) {
           ${[['', 'Nothing — just the desktop'], ['steam', 'Steam'], ['files', 'My Files'], ['store', 'Fluxus Store'], ['notepad', 'Notepad'], ['media', 'Media Player'], ['youtube', 'FluxTube'], ['browser', 'Fluxus Browser'], ['ai', 'Fluxus AI'], ['cp', 'Control Panel']]
             .map(([v, l]) => `<option value="${v}"${PREF.startup === v ? ' selected' : ''}>${l}</option>`).join('')}
         </select></div>
+      <div class="cp-box"><b>Welcome</b>
+        ${T('tabAsk', 'Ask how to open FluxusXP', 'The first screen, with the about:blank and blob: tabs. Off means it always opens in the tab you are in.')}
+        <div style="margin-top:8px"><button class="btn" data-tour>${ico('wiki')} Take the tour</button></div></div>
 
       <div class="cp-sec">Duplicates &amp; mirrors</div>
       <div class="cp-box"><b>Duplicate listings</b>
@@ -8309,6 +8398,8 @@ function buildCP(body, win, arg) {
           <button class="btn" data-loadfile>Restore from a file…</button>
           <button class="btn" data-safe>Start clean (?safe=1)</button>
         </div></div>`;
+    bindPrefs(m);
+    $('[data-tour]', m).onclick = () => startTour();
     const su = $('#cpStartup', m);
     if (su) su.onchange = () => { setPref('startup', su.value); balloon('System', su.value ? '“' + su.options[su.selectedIndex].text + '” opens on boot.' : 'The desktop opens on its own again.'); };
     $$('[data-dup]', m).forEach((b) => b.onclick = () => { setPref('dupMode', b.dataset.dup); paint(); });
@@ -9264,6 +9355,294 @@ function wikiSearch(q) {
 }
 
 /* ============================================================
+   15b. welcome — how to open FluxusXP, "are you new?", and the tour
+   ============================================================ */
+const TAB_NAME = 'fluxusxp-tab';
+/* true inside the frame that an about:blank or blob: tab holds */
+const IN_TAB = window.name === TAB_NAME && window.parent !== window;
+
+/* one logon-style screen: a mark and a line on the left, choices on the right */
+function welcomeScreen(title, text, tiles, foot) {
+  const el = document.createElement('div');
+  el.className = 'xpw';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-label', title);
+  el.innerHTML = `<div class="xpw-top"></div>
+    <div class="xpw-mid">
+      <div class="xpw-l"><span class="mark"></span><h1>${esc(title)}</h1><p data-text>${esc(text)}</p></div>
+      <div class="xpw-line"></div>
+      <div class="xpw-r">${tiles.map((t) => `<button class="xpw-tile" data-go="${t.id}"><span class="pic">${ico(t.icon)}</span><span><b>${esc(t.name)}</b><small>${esc(t.hint)}</small></span></button>`).join('')}
+        <div class="xpw-note" data-note role="status" hidden></div></div>
+    </div>
+    <div class="xpw-foot">${foot}</div>`;
+  const mark = $('.mark', el);
+  const url = currentIcon();
+  mark.innerHTML = ico('flag');
+  if (url && !/^data:/.test(url)) {
+    const img = new Image();
+    img.alt = '';
+    img.onload = () => { mark.innerHTML = ''; mark.appendChild(img); };
+    img.src = url;
+  }
+  document.body.appendChild(el);
+  return el;
+}
+
+/* a tab at about:blank or blob: whose page is this same site in one full-size frame */
+function openTabAs(mode) {
+  const title = (PREF.cloakTitle || '').trim() || BASE_TITLE;
+  const icon = new URL(PREF.cloakIcon ? BLANK_ICON : currentIcon(), location.href).href;
+  const page = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title><link rel="icon" href="${esc(icon)}">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#5A7EDC}iframe{display:block;width:100%;height:100%;border:0}</style></head>
+<body><iframe name="${TAB_NAME}" src="${esc(location.href)}" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></body></html>`;
+  try {
+    if (mode === 'blob') return !!window.open(URL.createObjectURL(new Blob([page], { type: 'text/html' })), '_blank');
+    const tab = window.open('about:blank', '_blank');
+    if (!tab) return false;
+    tab.document.write(page);
+    tab.document.close();
+    tab.opener = null;
+    return true;
+  } catch (e) { return false; }
+}
+
+/* the tab shows the frame's title and icon, so the cloak and the boss key still work there */
+function mirrorTab() {
+  try {
+    const top = window.parent.document;
+    const sync = () => {
+      if (top.title !== document.title) top.title = document.title;
+      const from = $('link[rel="icon"]'), to = top.querySelector('link[rel="icon"]');
+      if (from && to && to.href !== from.href) to.href = from.href;
+    };
+    new MutationObserver(sync).observe(document.head, { subtree: true, childList: true, characterData: true, attributes: true });
+    sync();
+    window.focus();
+  } catch (e) { /* not our tab */ }
+}
+
+/* first screen: pick the kind of tab. The desktop only starts once this tab is the one in use */
+function welcomeGate(start) {
+  if (IN_TAB) { mirrorTab(); start(); return; }
+  let here = false;
+  try { here = sessionStorage.getItem('oxp.here') === '1'; } catch (e) {}
+  if (here || !PREF.tabAsk) { start(); return; }
+  applyTitle();
+  document.body.dataset.gate = 'true';
+  const el = welcomeScreen('FluxusXP', 'To begin, choose how to open it', [
+    { id: 'blank', icon: 'doc', name: 'about:blank tab', hint: 'Opens in a new tab. The address bar only says about:blank. Refreshing that tab empties it.' },
+    { id: 'blob', icon: 'globe', name: 'blob: tab', hint: 'Opens in a new tab with a blob: address, which still contains this site’s name. It survives a refresh while this tab stays open.' },
+    { id: 'here', icon: 'flag', name: 'This tab', hint: 'Opens right here. Pick this one if you are not sure.' }
+  ].filter((t) => t.id !== 'blob' || location.protocol !== 'file:') /* a blob: page may not frame a file on disk */
+  , `<label><input type="checkbox" data-skip> Always open in this tab and don’t ask again</label>
+    <span>You can bring this screen back in Control Panel, under System.</span>`);
+  const note = $('[data-note]', el);
+  const stay = () => {
+    try { sessionStorage.setItem('oxp.here', '1'); } catch (e) {}
+    delete document.body.dataset.gate;
+    el.remove();
+    start();
+  };
+  $$('[data-go]', el).forEach((b) => b.onclick = () => {
+    const mode = b.dataset.go;
+    store.set('tabMode', mode);
+    if (mode === 'here') return stay();
+    const ok = openTabAs(mode);
+    note.hidden = false;
+    note.textContent = ok ? 'FluxusXP is open in the new tab.' + (mode === 'blob' ? ' Keep this one open if you want to be able to refresh it.' : ' You can close this one.')
+      : 'Your browser blocked the new tab. Allow pop-ups for this site and try again, or choose “This tab”.';
+  });
+  $('[data-skip]', el).onchange = (e) => { PREF.tabAsk = !e.target.checked; savePref(); };
+  const last = $(`[data-go="${store.get('tabMode', 'here') === 'blob' ? 'blob' : store.get('tabMode', 'here') === 'blank' ? 'blank' : 'here'}"]`, el);
+  (last || $('[data-go="here"]', el)).focus({ preventScroll: true });
+}
+
+/* second screen, once per browser: are you new? */
+function welcomeAsk() {
+  if (store.get('newcomer', null) !== null) return;
+  const el = welcomeScreen('Welcome', 'Are you new to Windows XP?', [
+    { id: 'yes', icon: 'wiki', name: 'Yes, show me how it works', hint: 'A short tour. You try each thing yourself, and it takes about two minutes.' },
+    { id: 'no', icon: 'flag', name: 'No, take me to the desktop', hint: 'You already know your way around.' }
+  ], '<span>You can take the tour at any time from the Start menu.</span>');
+  $$('[data-go]', el).forEach((b) => b.onclick = () => {
+    store.set('newcomer', b.dataset.go);
+    el.remove();
+    if (b.dataset.go === 'yes') return startTour();
+    balloon('Welcome to FluxusXP', (PREF.openClick === 'single' ? 'Click' : 'Double-click') + ' Steam to open the library. Ctrl+K runs anything, and the Start menu has the rest.');
+  });
+  $('[data-go]', el).focus({ preventScroll: true });
+}
+
+/* ---- the tour: each step points at the real thing and waits until it has been done ---- */
+let TOUR = null;
+
+function tourSteps(T) {
+  const touch = matchMedia('(hover: none)').matches;
+  const tap = touch ? 'Tap' : 'Click';
+  const win = () => WM.wins.get(T.wid);
+  const icon = () => $(`.ico[data-id="${T.wid}"]`);
+  const wb = (k) => () => { const w = win(); return w && $(`[data-wb="${k}"]`, w.el); };
+  const startOpen = () => $('#start').dataset.open === 'true';
+  const at = () => { const r = win().el.getBoundingClientRect(); return { x: r.left, y: r.top }; };
+  const single = PREF.openClick === 'single';
+  return [
+    { title: 'This is the desktop', text: 'Each small picture is an icon, and each icon opens a program. Let’s try one.', target: () => $('#icons .ico') && $('#icons') , ring: false },
+    icon() && { id: 'open', title: 'Open a program', target: icon,
+      text: () => (!single && icon() && icon().getAttribute('aria-selected') === 'true' ? 'You selected it, which takes one click. To open it, ' + tap.toLowerCase() + ' twice quickly.'
+        : single ? `${tap} ${T.name} to open it.` : `Double-${tap.toLowerCase()} ${T.name}: two quick ${touch ? 'taps' : 'clicks with the left mouse button'}.`),
+      done: win, auto: () => openApp(T.app) },
+    !touch && icon() && { win: true, title: 'Move the window', text: 'Programs open in windows. Hold the left mouse button on the bar at the top, drag it somewhere else, then let go.',
+      target: () => $('.win-bar', win().el),
+      enter: () => { if (win().max) WM.maximize(T.wid); T.from = T.last = at(); },
+      done: () => {
+        const p = at(), still = p.x === T.last.x && p.y === T.last.y;
+        T.last = p;
+        return still && Math.hypot(p.x - T.from.x, p.y - T.from.y) > 12;
+      },
+      auto: () => { const r = win().el.getBoundingClientRect(), d = r.left > 60 ? -40 : 40; win().el.style.left = r.left + d + 'px'; win().el.style.top = Math.max(0, r.top + (r.top > 40 ? -24 : 24)) + 'px'; } },
+    icon() && { win: true, title: 'Hide the window', text: `${tap} the button with the small line. This is called minimising. The program keeps running.`,
+      target: wb('min'), done: () => win().min, auto: () => WM.minimize(T.wid) },
+    icon() && { id: 'back', win: true, title: 'Bring it back', text: `Open programs wait here on the taskbar. ${tap} ${T.name} to show its window again.`,
+      target: () => $$('#tasks .task').find((b) => $('.tt', b).textContent === win().title) || $('#tasks'),
+      done: () => !win().min, auto: () => WM.focus(T.wid) },
+    icon() && { win: true, title: 'Fill the screen', text: `${tap} the button with the square. The same button makes the window small again later.`,
+      enter: () => { if (win().max) WM.maximize(T.wid); },
+      target: wb('max'), done: () => win().max, auto: () => WM.maximize(T.wid) },
+    icon() && { title: 'Close the window', text: `${tap} the X in the corner when you are finished with a program.`,
+      target: () => win() && wb('close')(), done: () => !win(), auto: () => WM.close(T.wid) },
+    { title: 'The Start button', text: `${tap} start. Everything in FluxusXP can be found from here.`,
+      target: () => $('#startBtn'), done: startOpen, auto: () => { renderStart(); $('#start').dataset.open = 'true'; } },
+    { title: 'The Start menu', text: 'Programs are listed here. To find a game, type its name in the search box at the bottom and press Enter. The tour is in this menu too.',
+      target: () => startOpen() && $('#start'), done: () => !startOpen(), quiet: true, auto: closeStart, next: true },
+    !touch && { title: 'The right mouse button', text: 'Click an empty part of the desktop with the right mouse button. A menu of extra choices appears. It works on icons and windows too.',
+      enter: () => WM.wins.forEach((w) => { if (!w.min) WM.minimize(w.id); }),
+      done: () => $('#ctx').dataset.open === 'true', auto: () => ctxMenu(innerWidth / 2, innerHeight / 4, [{ label: 'This is a menu', icon: 'doc', run: () => {} }, { label: 'Pick a line to use it', icon: 'doc', run: () => {} }]) },
+    { title: 'The corner by the clock', text: 'The time is here, next to small buttons such as the sound switch.' + (touch ? '' : ' Rest the pointer on one to see what it does.'),
+      enter: () => { $('#ctx').dataset.open = 'false'; }, target: () => $('#tray') },
+    { title: 'You’re ready', text: 'To play something, open Steam and pick a game. To see this tour again, open the Start menu and choose Tour FluxusXP.', last: true }
+  ].filter(Boolean);
+}
+
+function startTour() {
+  endTour();
+  closeStart();
+  $('#ctx').dataset.open = 'false';
+  WM.wins.forEach((w) => { if (!w.min) WM.minimize(w.id); });
+  /* practise on a program that is on the desktop and not already in use */
+  const pick = ['steam', 'files', 'store', 'bin', 'cp'].map((a) => ST.pinned.find((p) => p.id === 'app:' + a))
+    .find((p) => p && !WM.wins.has(p.id) && $(`.ico[data-id="${p.id}"]`));
+  const T = TOUR = { app: pick ? pick.app : '', wid: pick ? pick.id : 'app:none', name: pick ? pick.name : '', i: -1 };
+  T.steps = tourSteps(T);
+  T.tip = document.createElement('div');
+  T.tip.id = 'tourTip';
+  T.tip.setAttribute('role', 'dialog');
+  T.tip.setAttribute('aria-label', 'Tour');
+  T.tip.innerHTML = `<button class="x" aria-label="End the tour" title="End the tour">✕</button>
+    <div aria-live="polite"><h2><i></i><b></b></h2><p></p></div>
+    <div class="row"><span></span><button class="b" data-steam hidden>Open Steam</button><button class="b" data-next></button></div>`;
+  T.ring = document.createElement('div');
+  T.ring.id = 'tourRing';
+  document.body.append(T.ring, T.tip);
+  document.body.dataset.tour = 'true';
+  /* a click on the balloon is not a click outside the Start menu */
+  T.tip.addEventListener('mousedown', (e) => e.stopPropagation());
+  $('.x', T.tip).onclick = () => { endTour(); balloon('Tour', 'You can start it again from the Start menu: Tour FluxusXP.'); };
+  $('[data-steam]', T.tip).onclick = () => { endTour(); openApp('steam'); };
+  $('[data-next]', T.tip).onclick = () => {
+    const s = T.steps[T.i];
+    if (T.ok) return;
+    if (s.last) return endTour();
+    if (s.auto) s.auto();
+    if (!s.done || s.quiet) tourGo(T.i + 1); else tourTick();
+  };
+  tourGo(0);
+  T.timer = setInterval(tourTick, 120);
+}
+
+function endTour() {
+  if (!TOUR) return;
+  clearInterval(TOUR.timer);
+  clearTimeout(TOUR.ok);
+  TOUR.tip.remove();
+  TOUR.ring.remove();
+  TOUR = null;
+  delete document.body.dataset.tour;
+}
+
+function tourGo(i) {
+  const T = TOUR;
+  T.i = i;
+  T.ok = 0;
+  const s = T.steps[i];
+  if (s.win && !WM.wins.has(T.wid)) return tourGo(T.steps.findIndex((x) => x.id === 'open'));
+  if (s.enter) s.enter();
+  T.tip.dataset.ok = 'false';
+  $('h2 i', T.tip).textContent = 'i';
+  $('h2 b', T.tip).textContent = s.title;
+  $('.row span', T.tip).textContent = `Step ${i + 1} of ${T.steps.length}`;
+  const next = $('[data-next]', T.tip);
+  next.textContent = s.last ? 'Finish' : s.done && !s.next ? 'Do it for me' : 'Next';
+  $('[data-steam]', T.tip).hidden = !s.last;
+  if (!s.done || s.next) next.focus({ preventScroll: true });
+  tourTick();
+}
+
+function tourTick() {
+  const T = TOUR;
+  if (!T) return;
+  const s = T.steps[T.i];
+  if (!T.ok) {
+    /* the practice window was closed or hidden early: go to the step that gets it back */
+    const w = WM.wins.get(T.wid);
+    if (s.win && !w) return tourGo(T.steps.findIndex((x) => x.id === 'open'));
+    if (s.win && w.min && s.id !== 'back' && !(s.done && s.done())) return tourGo(T.steps.findIndex((x) => x.id === 'back'));
+    if (s.done && s.done()) {
+      if (s.quiet) return tourGo(T.i + 1);
+      T.ok = setTimeout(() => { if (TOUR === T) tourGo(T.i + 1); }, 800);
+      T.tip.dataset.ok = 'true';
+      $('h2 i', T.tip).textContent = '✓';
+      $('h2 b', T.tip).textContent = 'That’s it!';
+      T.ring.hidden = true;
+      return;
+    }
+    const text = typeof s.text === 'function' ? s.text() : s.text;
+    const p = $('p', T.tip);
+    if (p.textContent !== text) p.textContent = text;
+  }
+  if (!T.ok) tourPlace(s.target && s.target(), s.ring !== false);
+}
+
+/* put the balloon beside its target, on the first side with room, tail towards it */
+function tourPlace(target, ring) {
+  const T = TOUR, tip = T.tip, gap = 14;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  const r = target ? target.getBoundingClientRect() : null;
+  T.ring.hidden = !(r && r.width && ring);
+  let side = '', x = (innerWidth - w) / 2, y = (innerHeight - h) / 3;
+  if (r && r.width && ring) {
+    T.ring.style.cssText = `left:${r.left - 4}px;top:${r.top - 4}px;width:${r.width + 8}px;height:${r.height + 8}px`;
+    const room = { right: innerWidth - r.right, below: innerHeight - r.bottom, above: r.top, left: r.left };
+    const fits = (k) => room[k] >= (k === 'right' || k === 'left' ? w : h) + gap + 8;
+    side = ['below', 'above', 'right', 'left'].find(fits) || '';
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (side === 'below' || side === 'above') {
+      x = clamp(cx - w / 2, 8, innerWidth - w - 8);
+      y = side === 'below' ? r.bottom + gap : r.top - h - gap;
+      tip.style.setProperty('--tail', clamp(cx - x - 6, 10, w - 24) + 'px');
+    } else if (side) {
+      x = side === 'right' ? r.right + gap : r.left - w - gap;
+      y = clamp(cy - h / 2, 8, innerHeight - h - 8);
+      tip.style.setProperty('--tail', clamp(cy - y - 6, 10, h - 24) + 'px');
+    } else y = 8;
+  }
+  tip.dataset.side = side;
+  tip.style.left = Math.round(x) + 'px';
+  tip.style.top = Math.round(y) + 'px';
+}
+
+/* ============================================================
    16. boot
    ============================================================ */
 const ACCENT_CYCLE = ['fluxus', 'violet', 'steel', 'emerald', 'crimson'];
@@ -9429,15 +9808,13 @@ function boot() {
     renderStart();
   });
 
-  if (!ST.seen) {
-    store.set('seen', 1);
-    setTimeout(() => balloon('Welcome to FluxusXP', (PREF.openClick === 'single' ? 'Click' : 'Double-click') + ' Steam to open the library. Ctrl+K runs anything, and the Start menu has the rest.'), 1100);
-  }
+  if (!ST.seen) store.set('seen', 1);
+  welcomeAsk();
 }
 
 window.addEventListener('hashchange', onHashChange);
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-else boot();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => welcomeGate(boot));
+else welcomeGate(boot);
 
 </script>
 </body>
