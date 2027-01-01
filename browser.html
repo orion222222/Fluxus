@@ -7468,6 +7468,10 @@ html:not([data-skin]) .nt-fav-add { border-color: rgba(255, 255, 255, .6); borde
 .sk-default .sp-body { background: #5a7edc; }
 html:not([data-skin]) #tutorialNext { color: #fff !important; border-radius: 3px !important; }
 html:not([data-skin]) #gxEasy { display: none; } /* Opera GX's drawer waits off screen and its shadow shows */
+/* the tour card is 380px wide and placed by script, which runs off a phone */
+@media (max-width: 420px) {
+    #tutorialCard { left: 8px !important; right: 8px; width: auto !important; }
+}
     </style>
 </head>
 

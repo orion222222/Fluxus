@@ -869,7 +869,9 @@ select.txt{padding-right:20px; text-overflow:ellipsis}
   #start .cols{flex-direction:column; overflow-y:auto}
   #start .l,#start .r{width:100%; max-height:none; overflow:visible}
   #start .l{border-right:0; border-bottom:1px solid #23232C}
-  #tasks{display:none}
+  .task{max-width:none; flex:none; padding:0 9px}
+  .task .tt{display:none}
+  #tasks{min-width:0; overflow-x:auto; scrollbar-width:none}
   #icons{flex-wrap:nowrap; flex-direction:column; overflow:hidden}
   .ico{width:76px}
   #startBtn{width:86px}
@@ -988,11 +990,13 @@ select.txt{padding-right:20px; text-overflow:ellipsis}
 #althud .g{width:26px; height:26px; display:grid; place-items:center; border:1px solid #2A2A36; border-radius:3px; background:#16161D}
 #althud svg{width:16px; height:16px}
 
-/* preview window note */
-.pl-note{
-  position:absolute; inset:38px 0 0; display:grid; place-items:center; gap:10px; text-align:center;
-  color:#9A9AAE; font:11px var(--ui); background:#0C0C11;
-}
+/* a frame swallows the mouse, so it stays out of the way while a window is dragged or
+   resized, while a menu is open, and until its window has been brought to the front */
+body[data-dragging] #wins iframe,
+body:has(#start[data-open="true"]) #wins iframe,
+body:has(#ctx[data-open="true"]) #wins iframe,
+.win[data-active="false"] iframe{pointer-events:none}
+
 .pl{position:relative}
 
 .win[data-dialog="true"] .win-bar{cursor:default}
@@ -1200,7 +1204,11 @@ select.txt{padding-right:20px; text-overflow:ellipsis}
   .lc-rows .hd span:last-child,.lc-rows .r span:last-child{display:none}
 }
 @media (max-width: 620px){
-  .lc-rail{display:none}
+  #quick{display:none}
+  .lc{flex-direction:column}
+  .lc-rail{width:auto; max-height:60%; border-right:0; border-bottom:1px solid var(--s-line)}
+  .lc-list,.lc-foot{display:none}
+  .lc[data-searching="true"] .lc-list{display:block}
   .lc-home{padding:10px}
   .lc-cv{width:112px}
   .lc-banner .in{flex-direction:column; align-items:stretch; gap:8px; padding:10px}
@@ -3361,6 +3369,9 @@ function setPref(k, v) {
   PREF[k] = v;
   if (k === 'alwaysTop' || k === 'openMax') PREF[k] = Array.isArray(v) ? v : [];
   savePref();
+  /* the player keeps its own copy, so a switch in Control Panel has to reach it */
+  if (k === 'mediaShuffle') { MUS.shuffle = !!v; musSave(); paintMusic(); }
+  if (k === 'mediaLoop') { MUS.repeat = v ? 1 : 0; musSave(); paintMusic(); }
   if (typeof applyPrefs === 'function') applyPrefs();
 }
 
@@ -3860,6 +3871,7 @@ const WM = {
   },
   drag(win, e) {
     if (win.max) return;
+    document.body.dataset.dragging = 'true';
     const r = win.el.getBoundingClientRect();
     const dx = e.clientX - r.left, dy = e.clientY - r.top;
     const move = (ev) => {
@@ -3868,19 +3880,20 @@ const WM = {
       win.el.style.left = l + 'px';
       win.el.style.top = t + 'px';
     };
-    const up = () => { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); saveGeo(win); };
+    const up = () => { delete document.body.dataset.dragging; document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); saveGeo(win); };
     document.addEventListener('mousemove', move);
     document.addEventListener('mouseup', up);
   },
   resize(win, e) {
     if (win.max) return;
+    document.body.dataset.dragging = 'true';
     const r = win.el.getBoundingClientRect();
     const sx = e.clientX, sy = e.clientY, w0 = r.width, h0 = r.height;
     const move = (ev) => {
       win.el.style.width = clamp(w0 + ev.clientX - sx, 300, innerWidth - 8) + 'px';
       win.el.style.height = clamp(h0 + ev.clientY - sy, 200, innerHeight - 40) + 'px';
     };
-    const up = () => { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); saveGeo(win); };
+    const up = () => { delete document.body.dataset.dragging; document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); saveGeo(win); };
     document.addEventListener('mousemove', move);
     document.addEventListener('mouseup', up);
   },
@@ -3893,6 +3906,9 @@ const WM = {
     WM.active = id;
     WM.mru = [id].concat(WM.mru.filter((k) => k !== id && WM.wins.has(k))).slice(0, 12);
     WM.wins.forEach((w) => { if (w.top && w.id !== id) w.el.style.zIndex = ++WM.z; });
+    /* a question always sits above the window it asks about, pinned or not */
+    WM.wins.forEach((w) => { if (w.el.dataset.dialog && w.id !== id) w.el.style.zIndex = ++WM.z; });
+    if (win.el.dataset.dialog) win.el.style.zIndex = ++WM.z;
     WM.paintTasks();
     if (typeof syncHash === 'function') syncHash();
   },
@@ -3904,8 +3920,15 @@ const WM = {
     if (!on) { const r = win.el.getBoundingClientRect(); win.el.style.top = r.top + 'px'; }
     WM.focus(id);
   },
+  /* the last used window that is still open takes over */
+  focusNext() {
+    const id = WM.mru.find((k) => { const w = WM.wins.get(k); return w && !w.min; });
+    if (id) WM.focus(id);
+  },
+  /* the order is frozen while Alt is held, or every step would swap the same two */
   cycle(dir) {
-    const order = WM.mru.filter((id) => WM.wins.has(id));
+    if (!WM.order || WM.order.indexOf(WM.active) < 0) WM.order = WM.mru.slice();
+    const order = WM.order = WM.order.filter((id) => WM.wins.has(id));
     if (order.length < 2) return;
     const at = Math.max(0, order.indexOf(WM.active));
     const next = order[(at + dir + order.length) % order.length];
@@ -3937,7 +3960,7 @@ const WM = {
     if (!win) return;
     win.min = true;
     win.el.style.display = 'none';
-    if (WM.active === id) WM.active = '';
+    if (WM.active === id) { WM.active = ''; WM.focusNext(); }
     WM.paintTasks();
   },
   maximize(id) {
@@ -3970,7 +3993,7 @@ const WM = {
     if (typeof win.onClose === 'function') { try { win.onClose(win); } catch (e) {} }
     win.el.remove();
     WM.wins.delete(id);
-    if (WM.active === id) WM.active = '';
+    if (WM.active === id) { WM.active = ''; WM.focusNext(); }
     WM.paintTasks();
     if (typeof syncHash === 'function') syncHash();
     if (!silent) sfx('close');
@@ -4067,6 +4090,8 @@ document.addEventListener('mousedown', (e) => {
   if (!e.target.closest('#start') && !e.target.closest('#startBtn')) $('#start').dataset.open = 'false';
 });
 let lastEscAt = 0;
+document.addEventListener('keyup', (e) => { if (e.key === 'Alt') WM.order = null; });
+addEventListener('blur', () => { WM.order = null; });
 document.addEventListener('keydown', (e) => {
   const tag = (document.activeElement || {}).tagName || '';
   const typing = /INPUT|TEXTAREA|SELECT/.test(tag);
@@ -4148,17 +4173,17 @@ function newShortcut() {
     if (!q) return;
     const k = normKey(q);
     const app = SHORTCUT_TARGETS().find((a) => normKey(a.name) === k);
-    if (app) { win.el.remove(); WM.wins.delete('newlink'); pinShortcut(app); return; }
+    if (app) { WM.close('newlink', true); pinShortcut(app); return; }
     const stash = CONFIG.stashes.find((st) => normKey(st.name) === k);
-    if (stash) { win.el.remove(); WM.wins.delete('newlink'); pinShortcut({ name: stash.name, kind: 'stash', stash: stash.id, id: 'stash:' + stash.id }); return; }
+    if (stash) { WM.close('newlink', true); pinShortcut({ name: stash.name, kind: 'stash', stash: stash.id, id: 'stash:' + stash.id }); return; }
     const game = CAT.map.get(k) || CAT.list.find((g) => normKey(g.title).indexOf(k) === 0) || CAT.list.find((g) => normKey(g.title).indexOf(k) > -1);
     if (!game) { $('#nlHint', win.el).textContent = 'Nothing matches “' + q + '”. Try a shorter name.'; return; }
-    win.el.remove(); WM.wins.delete('newlink');
+    WM.close('newlink', true);
     pinShortcut({ name: game.title, kind: 'game', key: game.key, cover: game.cover || '', id: 'g:' + game.key });
   };
-  input.onkeydown = (e) => { if (e.key === 'Enter') go(); if (e.key === 'Escape') { win.el.remove(); WM.wins.delete('newlink'); } };
+  input.onkeydown = (e) => { if (e.key === 'Enter') go(); if (e.key === 'Escape') { WM.close('newlink', true); } };
   $('[data-ok]', win.el).onclick = go;
-  $('[data-cancel]', win.el).onclick = () => { win.el.remove(); WM.wins.delete('newlink'); };
+  $('[data-cancel]', win.el).onclick = () => { WM.close('newlink', true); };
 }
 
 function renderDesktop() {
@@ -4206,10 +4231,21 @@ function deskCtx(it) {
   return items;
 }
 
+function repaintBin() {
+  const w = WM.wins.get('app:bin');
+  if (w && w.repaint) w.repaint();
+}
+/* out of the bin and back on the desktop, never twice */
+function restoreShortcuts(list) {
+  const ids = list.map((x) => x.id);
+  ST.deleted = ST.deleted.filter((x) => ids.indexOf(x.id) < 0);
+  ST.pinned = ST.pinned.concat(list.filter((x) => !ST.pinned.some((p) => p.id === x.id)));
+  savePinned(); saveDeleted(); renderDesktop(); repaintBin();
+}
 function deleteShortcut(it) {
   ST.pinned = ST.pinned.filter((x) => x.id !== it.id);
   ST.deleted = [it].concat(ST.deleted.filter((x) => x.id !== it.id));
-  savePinned(); saveDeleted(); renderDesktop();
+  savePinned(); saveDeleted(); renderDesktop(); repaintBin();
   balloon('Recycle Bin', `“${it.name}” was moved to the Recycle Bin.`);
 }
 
@@ -4224,7 +4260,12 @@ function openShortcut(it) {
   if (!it) return;
   if (it.kind === 'app') return openApp(it.app);
   if (it.kind === 'stash') return openApp('files', it.stash);
-  if (it.kind === 'game') return openGame(it);
+  if (it.kind === 'game') {
+    const k = normKey(it.name);
+    const g = CAT.map.get(it.key) || CAT.map.get(k) || CAT.list.find((x) => normKey(x.title) === k);
+    if (g) return openGameEntry(g);
+    return balloon(it.name, CAT.done ? 'No stash lists this game right now.' : 'The stashes are still loading. Try again in a moment.');
+  }
   if (it.kind === 'tool') return openTool({ name: it.name, url: it.url, cover: it.cover });
   if (it.kind === 'browser') return openBrowserWin(it.bid);
   if (it.kind === 'wiki') return openApp('fmhy', it.page);
@@ -4322,6 +4363,7 @@ function renderStart() {
       if (r === 'Notepad') return openApp('notepad');
       if (r === 'Media Player') return openApp('media');
       if (r === 'FluxTube') return openApp('youtube');
+      if (r === 'Wallpaper Engine') return openApp('wall');
       if (r === 'Control Panel') return openApp('cp');
       if (r === 'Run…') return openRun();
       if (r === 'cmd') return openCmd();
@@ -4341,8 +4383,9 @@ function renderStart() {
 
 function resetDesktop() {
   ST.pinned = DESK_DEFAULT.slice();
-  savePinned(); renderDesktop();
-  balloon('Desktop reset', 'The four default icons are back. Nothing was emptied.');
+  ST.deleted = ST.deleted.filter((x) => !DESK_DEFAULT.some((d) => d.id === x.id));
+  savePinned(); saveDeleted(); renderDesktop(); repaintBin();
+  balloon('Desktop reset', 'The default icons are back. Nothing was emptied.');
 }
 
 
@@ -4465,7 +4508,12 @@ function runCommand(q) {
 
 /* ---------- command prompt ---------- */
 function openCmd(pre) {
-  if (WM.wins.has('cmd')) { WM.focus('cmd'); return; }
+  const run = (line) => {
+    const el = $('#cmdIn');
+    el.value = line;
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+  };
+  if (WM.wins.has('cmd')) { WM.focus('cmd'); if (pre) run(pre); return; }
   const win = WM.open({
     id: 'cmd', title: 'C:\\WINDOWS\\system32\\cmd.exe', icon: 'run', w: 660, h: 400,
     body: `<div class="cmd"><div class="cmd-out" id="cmdOut"></div>
@@ -4480,7 +4528,6 @@ function openCmd(pre) {
     say('Type <b>help</b> for the command list.\n');
   };
   banner();
-  if (pre) { input.value = pre; input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); }
   input.focus();
   input.onkeydown = (e) => {
     if (e.key !== 'Enter') return;
@@ -4538,6 +4585,7 @@ function openCmd(pre) {
     }
     say('');
   };
+  if (pre) run(pre);
 }
 
 /* ---------- about ---------- */
@@ -4592,12 +4640,10 @@ function askBox(title, text, okLabel, onOk) {
 function needsConfirm(win) {
   if (!PREF.confirmClose) return false;
   if (String(win.id).indexOf('play:') === 0) return true;
-  if (win.id === 'app:media' && typeof MUS !== 'undefined' && MUS.playing) return true;
   return false;
 }
 
 function confirmText(win) {
-  if (win.id === 'app:media') return 'A track is still playing. Closing the player stops the music until you open it again.';
   return '“' + esc(win.title) + '” is still running. Closing the window ends this session and unsaved progress in the game is lost.';
 }
 
@@ -4943,13 +4989,13 @@ function newCollection(done) {
     if (!name) return;
     ST.collections.push({ id: 'c' + Date.now().toString(36), name, keys: [] });
     saveCollections();
-    win.el.remove(); WM.wins.delete('newcoll');
+    WM.close('newcoll', true);
     balloon('Collections', '“' + name + '” is ready — add games from a card menu.');
     if (done) done();
   };
-  inp.onkeydown = (e) => { if (e.key === 'Enter') go(); if (e.key === 'Escape') { win.el.remove(); WM.wins.delete('newcoll'); } };
+  inp.onkeydown = (e) => { if (e.key === 'Enter') go(); if (e.key === 'Escape') { WM.close('newcoll', true); } };
   $('[data-ok]', win.el).onclick = go;
-  $('[data-cancel]', win.el).onclick = () => { win.el.remove(); WM.wins.delete('newcoll'); };
+  $('[data-cancel]', win.el).onclick = () => { WM.close('newcoll', true); };
 }
 
 function renameCollection(c) {
@@ -4965,11 +5011,11 @@ function renameCollection(c) {
   const go = () => {
     const name = inp.value.trim();
     if (name) { c.name = name; saveCollections(); renderSteamIfOpen(); }
-    win.el.remove(); WM.wins.delete('rencoll');
+    WM.close('rencoll', true);
   };
-  inp.onkeydown = (e) => { if (e.key === 'Enter') go(); if (e.key === 'Escape') { win.el.remove(); WM.wins.delete('rencoll'); } };
+  inp.onkeydown = (e) => { if (e.key === 'Enter') go(); if (e.key === 'Escape') { WM.close('rencoll', true); } };
   $('[data-ok]', win.el).onclick = go;
-  $('[data-cancel]', win.el).onclick = () => { win.el.remove(); WM.wins.delete('rencoll'); };
+  $('[data-cancel]', win.el).onclick = () => { WM.close('rencoll', true); };
 }
 
 /* add / remove one title, from any card menu */
@@ -4993,8 +5039,8 @@ function collectionMenuFor(g) {
       balloon('Collections', (on ? 'Removed from ' : 'Added to ') + c.name + '.');
       renderSteamIfOpen();
     });
-    $('[data-new]', win.el).onclick = () => newCollection(() => { win.el.remove(); WM.wins.delete('collpick'); collectionMenuFor(g).run(); });
-    $('[data-ok]', win.el).onclick = () => { win.el.remove(); WM.wins.delete('collpick'); renderSteamIfOpen(); };
+    $('[data-new]', win.el).onclick = () => newCollection(() => { WM.close('collpick', true); collectionMenuFor(g).run(); });
+    $('[data-ok]', win.el).onclick = () => { WM.close('collpick', true); renderSteamIfOpen(); };
   } };
 }
 
@@ -5052,14 +5098,20 @@ async function openGameTab(src, title) {
 function openGameEntry(entry) {
   if (!entry) return;
   const src = entry.sources[0];
-  pushRecent(entry.key);
   openGame(src, entry.title, entry);
 }
 
 function openGame(src, title, entry) {
-  const id = 'play:' + slug(title) + ':' + src.stash;
-  if (title && CAT.map.has(normKey(title))) pushRecent(normKey(title));
-  const sources = entry ? entry.sources : [src];
+  let id = 'play:' + slug(title) + ':' + src.stash;
+  const open = WM.wins.get(id);
+  if (open && open.srcUrl !== src.url) id += ':' + slug(src.url);
+  /* already running: bring it up, never load it over the session in progress */
+  if (WM.wins.has(id)) { WM.focus(id); return; }
+  const key = entry ? entry.key : normKey(title);
+  const listed = CAT.map.has(key);
+  if (listed) pushRecent(key);
+  const sources = entry ? entry.sources.slice() : [src];
+  const first = Math.max(0, sources.indexOf(src));
   const win = WM.open({
     id, title: (title || 'Game') + ' — Steam', icon: gameLogo(entry || title), w: Math.min(1180, innerWidth - 60), h: Math.min(760, innerHeight - 80),
     body: `<div class="pl">
@@ -5080,9 +5132,12 @@ function openGame(src, title, entry) {
     </div>`,
     onClose: () => { /* iframe is removed with the window */ }
   });
+  win.srcUrl = src.url;
+  if (listed) { win.route = 'play:' + key; syncHash(); }
   const frame = $('[data-frame]', win.el);
   const sel = $('[data-mirror]', win.el);
   sel.innerHTML = sources.map((s, i) => `<option value="${i}">${esc((s.stashName || stashName(s.stash)) + (i ? ' (mirror)' : ' (primary)'))}</option>`).join('');
+  sel.value = String(first);
   const state = $('[data-fstate]', win.el);
   const hand = $('[data-hand]', win.el);
   const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return u; } };
@@ -5139,8 +5194,8 @@ function openGame(src, title, entry) {
     if (b && WM.wins.has(id)) b.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
   });
   win.el.addEventListener('keydown', (e) => { if (e.key === 'F11') { e.preventDefault(); fsBtn && fsBtn.click(); } });
-  load(0).then(() => {
-    const s = sources[0];
+  load(first).then(() => {
+    const s = sources[first];
     if (s && s.threads) popOut(s);
   });
   if (entry) {
@@ -5162,15 +5217,26 @@ function openTool(t) {
   const win = WM.wins.get(id);
   if (win) {
     mountFrame($('[data-frame]', win.el), t.url);
-    $('[data-tab]', win.el).onclick = () => window.open(t.url, '_blank', 'noopener');
+    $('[data-tab]', win.el).onclick = () => openGameTab({ url: t.url }, t.name);
   }
+}
+
+/* a typed address with https:// put in front when it is missing, or '' when it is not one */
+function webAddress(raw) {
+  const v = String(raw || '').trim();
+  if (!v) return '';
+  try {
+    const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(v) ? v : 'https://' + v);
+    return /^https?:$/.test(u.protocol) ? u.href : '';
+  } catch (e) { return ''; }
 }
 
 function openBrowserWin(bid) {
   const b = (CONFIG.browsers || []).concat(store.get('browsers', [])).find((x) => x.id === bid);
   if (!b) return;
-  const urls = b.urls || [];
+  const urls = (b.urls || []).map((u) => webAddress(u) || u);
   const id = 'bw:' + b.id;
+  if (WM.wins.has(id)) { WM.focus(id); return; }
   WM.open({
     id, title: b.name + ' — Browser', icon: 'globe', w: Math.min(1100, innerWidth - 60), h: Math.min(740, innerHeight - 80),
     body: `<div class="pl"><div class="pl-bar">
@@ -5197,6 +5263,7 @@ function buildSteam(body, win, arg) {
     q: '', filter: 'all', stash: '', coll: '', page: 1, per: 48, sel: '', view: 'grid',
     lcView: 'home', lcTab: 'overview', lcQ: '', heroKey: ''
   };
+  if (typeof arg === 'string' && arg.indexOf('g:') === 0) { S.tab = 'lib'; S.sel = arg.slice(2); S.view = 'detail'; }
 
   body.innerHTML = `<div class="st">
     <div class="st-top">
@@ -5318,6 +5385,14 @@ function buildSteam(body, win, arg) {
       ${lcBanner(hero)}
       ${recents.length ? lcShelf('Recently played', recents) : ''}
       ${favs.length ? lcShelf('Favourites', favs) : ''}
+      <div class="lc-shelf"><div class="lc-shelf-h"><b>Collections</b><span class="n">${ST.collections.length}</span><span class="ln"></span>
+        <div class="arw"><button data-coll-new style="width:auto; padding:0 8px">New</button></div></div>
+        ${ST.collections.length ? `<div class="lc-scroller">${ST.collections.map((c) => {
+          const art = (c.keys.map((k) => CAT.map.get(k)).find((g) => g && g.cover) || {}).cover;
+          return `<button class="lc-cv" data-coll="${esc(c.id)}" title="${esc(c.name)}">
+            ${art ? `<img class="art" src="${esc(art)}" loading="lazy" alt="">` : `<span class="art ph">${ico('folder')}</span>`}
+            <span class="cap">${esc(c.name)} — ${plural(c.keys.length, 'game')}</span></button>`;
+        }).join('')}</div>` : ''}</div>
       ${shelves}
       <div class="lc-shelf-h" style="margin:6px 0 8px"><b>All games</b><span class="n">${fmt(CAT.total)}</span><span class="ln"></span>
         <div class="arw"><button data-lcview="grid">Grid</button><button data-lcview="list">List</button></div></div>
@@ -5444,6 +5519,7 @@ function buildSteam(body, win, arg) {
     for (let i = from; i <= Math.min(pages, from + 4); i++) pagesBtns.push(`<button data-page="${i}" aria-current="${i === S.page}">${i}</button>`);
     const bar = `<div class="lc-toolbar">
       <span class="badge">${S.stash ? esc(stashName(S.stash)) : 'All stashes'}</span>
+      ${S.stash || S.coll ? `<button class="btn" data-lcall>Show all games</button>` : ''}
       <span class="badge">${fmt(list.length)} titles</span>
       ${S.q ? `<span class="badge acc">“${esc(S.q)}”</span>` : ''}
       ${S.coll ? `<span class="badge green">${esc((ST.collections.find((c) => c.id === S.coll) || {}).name || '')}</span>` : ''}
@@ -5490,6 +5566,16 @@ function buildSteam(body, win, arg) {
     </aside>`;
   }
 
+  function collectionCtx(e, id) {
+    e.preventDefault();
+    const c = ST.collections.find((x) => x.id === id);
+    if (!c) return;
+    ctxMenu(e.clientX, e.clientY, [
+      { label: 'Rename…', icon: 'doc', run: () => renameCollection(c) },
+      { label: 'Delete collection', icon: 'trash', run: () => { ST.collections = ST.collections.filter((x) => x.id !== c.id); saveCollections(); if (S.coll === c.id) S.coll = ''; paint(); balloon('Collections', '“' + c.name + '” removed.'); } }
+    ]);
+  }
+
   function paintClassic() {
     const root = $('.st', body);
     root.dataset.skin = 'classic';
@@ -5500,7 +5586,7 @@ function buildSteam(body, win, arg) {
     const keep = railScroll ? railScroll.scrollTop : 0;
     const selEntry = S.sel ? CAT.map.get(S.sel) : null;
     const main = S.tab === 'store' ? lcStore() : selEntry ? lcGame(selEntry) : S.lcView === 'home' ? lcHome() : lcBrowse();
-    bodyEl.innerHTML = `<div class="lc">${lcRail()}<main class="lc-main" id="lcMain">${main}</main></div>`;
+    bodyEl.innerHTML = `<div class="lc" data-searching="${!!S.lcQ}">${lcRail()}<main class="lc-main" id="lcMain">${main}</main></div>`;
 
     const q = $('#lcQ', bodyEl);
     q.oninput = () => {
@@ -5515,7 +5601,11 @@ function buildSteam(body, win, arg) {
     if (list) list.scrollTop = keep;
 
     const open = (k) => { S.sel = k; S.lcTab = 'overview'; paintClassic(); };
-    $$('[data-lcsel]', bodyEl).forEach((b) => b.onclick = () => open(b.dataset.lcsel));
+    $$('[data-lcsel]', bodyEl).forEach((b) => b.onclick = () => {
+      /* on a phone the results cover the page, so they fold away once one is picked */
+      if (innerWidth <= 620) S.lcQ = '';
+      open(b.dataset.lcsel);
+    });
     $$('[data-tile]', bodyEl).forEach((b) => {
       b.onclick = () => open(b.dataset.tile);
       b.oncontextmenu = (e) => {
@@ -5526,10 +5616,19 @@ function buildSteam(body, win, arg) {
     });
     $$('[data-lcview]', bodyEl).forEach((b) => b.onclick = () => {
       S.lcView = b.dataset.lcview;
+      if (S.lcView === 'home') { S.stash = ''; S.coll = ''; }
       S.sel = '';
       S.page = 1;
       paintClassic();
     });
+    const all = $('[data-lcall]', bodyEl);
+    if (all) all.onclick = () => { S.stash = ''; S.coll = ''; S.page = 1; paintClassic(); };
+    $$('[data-coll]:not(.btn)', bodyEl).forEach((b) => {
+      b.onclick = () => { S.coll = b.dataset.coll; S.stash = ''; S.page = 1; S.lcView = 'grid'; S.sel = ''; paintClassic(); };
+      b.oncontextmenu = (e) => collectionCtx(e, b.dataset.coll);
+    });
+    const addColl = $('[data-coll-new]', bodyEl);
+    if (addColl) addColl.onclick = () => newCollection(() => paint());
     $$('[data-lctab]', bodyEl).forEach((b) => b.onclick = () => { S.lcTab = b.dataset.lctab; paintClassic(); });
     $$('[data-scroll]', bodyEl).forEach((b) => b.onclick = () => {
       const shelf = b.closest('.lc-shelf');
@@ -5716,15 +5815,7 @@ function cardHTML(g) {
     $$('[data-f]', bodyEl).forEach((b) => b.onclick = () => { S.filter = b.dataset.f; S.page = 1; paint(); });
     $$('[data-st]', bodyEl).forEach((b) => b.onclick = () => { S.stash = b.dataset.st; S.coll = ''; S.page = 1; paint(); });
     $$('[data-coll]', bodyEl).forEach((b) => b.onclick = () => { S.coll = S.coll === b.dataset.coll ? '' : b.dataset.coll; S.page = 1; paint(); });
-    $$('[data-coll]', bodyEl).forEach((b) => b.oncontextmenu = (e) => {
-      e.preventDefault();
-      const c = ST.collections.find((x) => x.id === b.dataset.coll);
-      if (!c) return;
-      ctxMenu(e.clientX, e.clientY, [
-        { label: 'Rename…', icon: 'doc', run: () => renameCollection(c) },
-        { label: 'Delete collection', icon: 'trash', run: () => { ST.collections = ST.collections.filter((x) => x.id !== c.id); saveCollections(); if (S.coll === c.id) S.coll = ''; paint(); balloon('Collections', '“' + c.name + '” removed.'); } }
-      ]);
-    });
+    $$('[data-coll]', bodyEl).forEach((b) => b.oncontextmenu = (e) => collectionCtx(e, b.dataset.coll));
     const newColl = $('[data-coll-new]', bodyEl);
     if (newColl) newColl.onclick = () => newCollection(() => paint());
     $$('[data-lucky2]', bodyEl).forEach((b) => b.onclick = lucky);
@@ -6531,7 +6622,7 @@ function buildWall(body, win, arg) {
       });
       const inp = $('#wpRn', w2.el);
       inp.focus(); inp.select();
-      const close = () => { w2.el.remove(); WM.wins.delete('wpren'); };
+      const close = () => { WM.close('wpren', true); };
       const go = () => {
         const name = inp.value.trim();
         if (name) { s.name = name.slice(0, 60); wpSaveLib(); paintList(); paintLib(); }
@@ -6715,12 +6806,11 @@ function buildWall(body, win, arg) {
    9. My Files (Explorer)
    ============================================================ */
 function buildFiles(body, win, arg) {
-  const X = { stash: arg || '', view: 'tiles', hist: [], hi: -1, page: 1, per: 60, letter: '', q: '', sort: 'name' };
-  if (arg) { X.hist = ['']; X.hi = 0; }
+  const X = { stash: arg || '', view: 'tiles', hist: arg ? ['', arg] : [''], hi: arg ? 1 : 0, page: 1, per: 60, letter: '', q: '', sort: 'name' };
 
   const go = (stash, push) => {
     X.stash = stash; X.page = 1; X.letter = ''; X.q = '';
-    if (push !== false) { X.hist = X.hist.slice(0, X.hi + 1).concat([stash]); X.hi = X.hist.length - 1; }
+    if (push !== false && stash !== X.hist[X.hi]) { X.hist = X.hist.slice(0, X.hi + 1).concat([stash]); X.hi = X.hist.length - 1; }
     paint();
   };
   win.reopen = (a) => go(a || '', true);
@@ -6768,7 +6858,7 @@ function buildFiles(body, win, arg) {
           <div class="ex-crumb">${X.stash === '__index'
             ? `${ico('doc')}<b>_index</b><span class="muted">manifests · ${CONFIG.stashes.length} stashes · hidden folder</span>`
             : X.stash === '__az' ? `${ico('game')}<b>All games</b><span class="muted">every stash, folded · ${fmt(CAT.total)} titles${X.letter ? ' · ' + X.letter : ''}</span>`
-            : st ? `${ico('folder')}<b>${esc(st.name)}</b><span class="muted">${esc(st.tag)} · ${games.length ? plural(games.length, 'item') : 'loading…'}</span>` : `${ico('files')}<b>Game stashes</b><span class="muted">${CONFIG.stashes.length} folders · ${fmt(CAT.sources)} items</span>`}</div>
+            : st ? `${ico('folder')}<b>${esc(st.name)}</b><span class="muted">${esc(st.tag)} · ${games.length ? plural(games.length, 'item') : CAT.state[st.id] === 'err' ? 'offline' : 'loading…'}</span>` : `${ico('files')}<b>Game stashes</b><span class="muted">${CONFIG.stashes.length} folders · ${fmt(CAT.sources)} items</span>`}</div>
           <div class="ex-view" id="exView">${X.stash === '__index' ? indexView() : X.stash === '__az' ? azView() : st ? stashView(games) : rootView()}</div>
           <div class="ex-stat"><span>${X.stash === '__index' ? CONFIG.stashes.length + ' manifests'
             : X.stash === '__az' ? fmt(CAT.total) + ' titles'
@@ -6858,6 +6948,7 @@ function buildFiles(body, win, arg) {
     const pages = Math.max(1, Math.ceil(list.length / X.per));
     X.page = clamp(X.page, 1, pages);
     const slice = list.slice((X.page - 1) * X.per, X.page * X.per);
+    if (!games.length && CAT.state[X.stash] === 'err') return `<div class="empty">This stash is offline. It did not answer.<br><br><button class="btn" data-retry>Try again</button></div>`;
     if (!games.length) return `<div class="loading"><span class="spin"></span>reading ${esc(addr())}…</div>`;
     if (!list.length) return `<div class="empty">Nothing in ${esc(addr())} matches “${esc(X.q || X.letter || '?')}”.</div>`;
     if (X.view === 'details') {
@@ -6887,10 +6978,20 @@ function buildFiles(body, win, arg) {
       if (b.dataset.nav === 'back' && X.hi > 0) { X.hi -= 1; X.stash = X.hist[X.hi]; X.page = 1; paint(); }
       if (b.dataset.nav === 'fwd' && X.hi < X.hist.length - 1) { X.hi += 1; X.stash = X.hist[X.hi]; X.page = 1; paint(); }
     });
+    const retry = $('[data-retry]', body);
+    if (retry) retry.onclick = () => {
+      loadStashInto(st).then(() => {
+        applyMirrorOrder();
+        CAT.list.sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }));
+        if (WM.wins.has('app:files')) paint();
+      });
+      paint();
+    };
     $$('[data-view]', body).forEach((b) => b.onclick = () => { X.view = b.dataset.view; paint(); });
     $$('[data-st]', body).forEach((b) => b.onclick = () => go(b.dataset.st, true));
     $$('[data-task]', body).forEach((b) => b.onclick = () => {
       const t = b.dataset.task;
+      if (t === 'desk') return WM.wins.forEach((w) => WM.minimize(w.id));
       if (t === 'root') return go('', true);
       if (t === 'az') return go('__az', true);
       if (t === 'offline') { setPref('filesHideOffline', !PREF.filesHideOffline); paint(); return; }
@@ -7112,12 +7213,18 @@ function buildStore(body, win, arg) {
         <div class="cp-row"><label>Address</label><input class="txt" id="bwUrl" placeholder="https://example.com" style="flex:1;max-width:360px"></div>
         <div class="cp-row"><label></label><button class="btn primary" data-bwadd>Add browser</button></div>
         <div class="hint">Saved on this device only, under <b>localStorage</b>. They appear wherever a browser can be picked.</div>
+        ${custom.map((b) => `<div class="cp-row"><span>${esc(b.name)}</span><span class="hint">${esc(b.urls[0])}</span><button class="btn" data-bwdel="${esc(b.id)}">${ico('trash')} Remove</button></div>`).join('')}
       </div>`;
     $$('[data-bw]', main).forEach((b) => b.onclick = () => openBrowserWin(b.dataset.bw));
+    $$('[data-bwdel]', main).forEach((b) => b.onclick = () => {
+      store.set('browsers', store.get('browsers', []).filter((x) => x && x.id !== b.dataset.bwdel));
+      balloon('Browsers', 'Removed from the list.');
+      paint();
+    });
     $('[data-bwadd]', main).onclick = () => {
       const name = $('#bwName', main).value.trim();
-      const url = $('#bwUrl', main).value.trim();
-      if (!name || !url) return balloon('Browsers', 'A name and an address, please.');
+      const url = webAddress($('#bwUrl', main).value);
+      if (!name || !url) return balloon('Browsers', 'A name and a web address, please.');
       const list2 = store.get('browsers', []);
       list2.push({ id: 'c' + Date.now().toString(36), name, desc: 'added on this device', urls: [url] });
       store.set('browsers', list2);
@@ -7141,7 +7248,7 @@ function buildStore(body, win, arg) {
         <button class="sto-card" data-yt><span class="g">${ico('play')}</span><span><b>FluxTube</b><p>Search and watch YouTube in a window, through a TypeType server.</p><span class="go">Open window →</span></span></button>
       </div>
       <div class="sto-sec"><h3>How it stays playing</h3><span class="ln"></span></div>
-      <p class="sub">The audio element lives on the page, not in the window, so minimising or closing the player keeps the track running. The tray speaker mutes everything.</p>`;
+      <p class="sub">The audio element lives on the page, not in the window, so minimising or closing the player keeps the track running. The tray speaker only switches the interface sounds.</p>`;
     $$('[data-md]', main).forEach((b) => b.onclick = () => openMedia(b.dataset.md));
     $('[data-yt]', main).onclick = () => openApp('youtube');
   }
@@ -7154,6 +7261,7 @@ function buildStore(body, win, arg) {
    11. Recycle Bin
    ============================================================ */
 function buildBin(body, win) {
+  win.repaint = paint;
   function paint() {
     body.innerHTML = `<div class="rb">
       <div class="ex-bar" style="border-bottom:1px solid #23232C">
@@ -7167,9 +7275,7 @@ function buildBin(body, win) {
             <div class="tiny muted" style="margin-top:4px">Delete a desktop shortcut and it lands here.</div></div></div>`}
     </div>`;
     $('[data-restore-all]', body).onclick = () => {
-      ST.pinned = ST.pinned.concat(ST.deleted);
-      ST.deleted = [];
-      savePinned(); saveDeleted(); renderDesktop(); paint();
+      restoreShortcuts(ST.deleted);
       balloon('Recycle Bin', 'Everything was put back on the desktop.');
     };
     $('[data-empty]', body).onclick = () => {
@@ -7183,12 +7289,12 @@ function buildBin(body, win) {
       b.oncontextmenu = (e) => {
         e.preventDefault();
         ctxMenu(e.clientX, e.clientY, [
-          { label: 'Restore', icon: 'restore', run: () => { ST.deleted = ST.deleted.filter((x) => x.id !== it.id); ST.pinned = ST.pinned.concat([it]); savePinned(); saveDeleted(); renderDesktop(); paint(); balloon('Recycle Bin', it.name + ' is back on the desktop.'); } },
+          { label: 'Restore', icon: 'restore', run: () => { restoreShortcuts([it]); balloon('Recycle Bin', it.name + ' is back on the desktop.'); } },
           '-',
           { label: 'Delete for good', icon: 'trash', run: () => { ST.deleted = ST.deleted.filter((x) => x.id !== it.id); saveDeleted(); paint(); } }
         ]);
       };
-      b.ondblclick = () => { ST.deleted = ST.deleted.filter((x) => x.id !== it.id); ST.pinned = ST.pinned.concat([it]); savePinned(); saveDeleted(); renderDesktop(); paint(); };
+      b.ondblclick = () => restoreShortcuts([it]);
     });
   }
   paint();
@@ -7211,7 +7317,19 @@ function buildCP(body, win, arg) {
   const ACCENTS = [['fluxus', '#F4652A'], ['violet', '#7C6FF0'], ['steel', '#94A3B8'], ['emerald', '#3E8F6E'], ['crimson', '#C2433B']];
   const WALLS = [['Obsidian', 0], ['Deep Field', 1], ['Emerald Fade', 2]];
 
+  /* a repaint of the section already on screen keeps the reader where they were */
   function paint() {
+    const was = $('#cpMain', body), nav = $('.cp-nav', body);
+    const keep = was && was.dataset.sec === S.sec ? was.scrollTop : 0;
+    const keepX = nav ? nav.scrollLeft : 0;
+    draw();
+    const now = $('#cpMain', body);
+    now.dataset.sec = S.sec;
+    now.scrollTop = keep;
+    $('.cp-nav', body).scrollLeft = keepX;
+  }
+
+  function draw() {
     body.innerHTML = `<div class="cp">
       <aside class="cp-nav">${secs.map(([k, l]) => `<button data-s="${k}" aria-selected="${S.sec === k}">${l}</button>`).join('')}</aside>
       <div class="cp-main" id="cpMain"></div></div>`;
@@ -7341,7 +7459,8 @@ function buildCP(body, win, arg) {
     };
     const thClear = $('[data-thclear]', m);
     if (thClear) thClear.onclick = () => { setWall(0); setLogo(''); paint(); };
-    if (THEMES.state === 'idle' || THEMES.state === 'error') {
+    /* not after an error: a failed read repaints this page, which would ask again for ever */
+    if (THEMES.state === 'idle') {
       loadThemes(false).then(() => {
         const w = WM.wins.get('app:cp');
         if (w && w.repaint) w.repaint();
@@ -7352,7 +7471,8 @@ function buildCP(body, win, arg) {
     const vol = $('#sfxVol', m);
     if (vol) {
       vol.oninput = () => {
-        setPref('sfxVol', Number(vol.value) / 100);
+        PREF.sfxVol = Number(vol.value) / 100;
+        savePref();
         $('#sfxVolN', m).textContent = Math.round(Number(vol.value)) + '%';
       };
       vol.onchange = () => sfx('click');
@@ -7433,7 +7553,7 @@ function buildCP(body, win, arg) {
       <div class="chk-grid">${APPS.map(([k, l]) => T2('openMax', k, l)).join('')}</div>
 
       <div class="cp-sec">Closing</div>
-      ${T('confirmClose', 'Ask before closing a running game or stream', 'The prompt appears only while a game window or the music player is live.')}`;
+      ${T('confirmClose', 'Ask before closing a running game', 'The prompt appears only while a game window is open.')}`;
     bindPrefs(m);
     $('[data-forget]', m).onclick = () => {
       Object.keys(GEO).forEach((k) => delete GEO[k]);
@@ -7574,7 +7694,7 @@ function buildCP(body, win, arg) {
 
       <div class="cp-sec">FMHY links</div>
       ${SEG('fmhyOpen', [['tab', 'Open in a new tab'], ['frame', 'Preview in a window']])}
-      <div class="hint" style="margin-top:6px">Previews fall back to a tab when the site refuses to be framed.</div>
+      <div class="hint" style="margin-top:6px">Some sites refuse to be framed. The preview stays blank then, and its Open in tab button still works.</div>
 
       <div class="cp-sec">Player</div>
       <div class="cp-row"><label>Volume</label>
@@ -7622,25 +7742,23 @@ function buildCP(body, win, arg) {
 
       <div class="cp-sec">Desktop shortcuts</div>
       <div class="cp-box">
-        <div class="chk-grid">${ST.pinned.map((it) => `<label class="chk" data-pin="${esc(it.id)}" aria-checked="true"><i></i> ${esc(it.name)}</label>`).join('') || '<span class="hint">The desktop is empty.</span>'}</div>
+        <div class="chk-grid">${ST.pinned.map((it) => `<label class="chk" data-pin="${esc(it.id)}" aria-checked="false"><i></i> ${esc(it.name)}</label>`).join('') || '<span class="hint">The desktop is empty.</span>'}</div>
         <div class="cp-row" style="margin-top:8px"><button class="btn" data-rmpins>${ico('trash')} Remove ticked shortcuts</button>
-          <button class="btn" data-respins>${ico('restore')} Put the four defaults back</button></div>
+          <button class="btn" data-respins>${ico('restore')} Put the default icons back</button></div>
       </div>`;
     $('[data-refresh]', m).onclick = refreshIndex;
     $('[data-wipe]', m).onclick = () => askBox('Wipe this device?', 'Favourites, desktop shortcuts, history and every setting are removed. The catalog is read again from the shelves.', 'Wipe it', () => {
-      store.wipe();
-      wpWipeAll();
-      location.reload();
+      wipeDevice();
     });
     $$('[data-pin]', m).forEach((b) => b.onclick = () => b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true')));
     $('[data-rmpins]', m).onclick = () => {
-      const drop = $$('[data-pin]', m).filter((b) => b.getAttribute('aria-checked') !== 'true').map((b) => b.dataset.pin);
+      const drop = $$('[data-pin]', m).filter((b) => b.getAttribute('aria-checked') === 'true').map((b) => b.dataset.pin);
       if (!drop.length) return balloon('Desktop', 'Tick the shortcuts you want to remove first.');
-      ST.pinned = ST.pinned.filter((it) => drop.indexOf(it.id) < 0);
-      ST.deleted = ST.deleted.concat(ST.pinned.filter((x) => drop.indexOf(x.id) >= 0));
-      savePinned();
-      renderDesktop();
-      balloon('Desktop', plural(drop.length, 'shortcut') + ' removed.');
+      const out = ST.pinned.filter((x) => drop.indexOf(x.id) >= 0);
+      ST.pinned = ST.pinned.filter((x) => drop.indexOf(x.id) < 0);
+      ST.deleted = out.concat(ST.deleted.filter((x) => drop.indexOf(x.id) < 0));
+      savePinned(); saveDeleted(); renderDesktop(); repaintBin();
+      balloon('Recycle Bin', plural(drop.length, 'shortcut') + ' moved to the Recycle Bin.');
       paint();
     };
     $('[data-respins]', m).onclick = () => { resetDesktop(); paint(); };
@@ -7660,7 +7778,7 @@ function buildCP(body, win, arg) {
       <div class="cp-box"><b>Profile</b><div class="hint">Everything lives under the <b>oxp.</b> prefix in localStorage: shortcuts, bin, favourites, recent, accent.</div>
         <div style="display:flex;gap:6px;margin-top:8px"><button class="btn" data-export>Export profile</button><button class="btn" data-import>Import profile</button><button class="btn" data-wipe>Wipe everything</button></div></div>`;
     $('[data-reset]', m).onclick = () => { resetDesktop(); paint(); };
-    $('[data-empties]', m).onclick = () => { ST.deleted = []; saveDeleted(); balloon('Recycle Bin', 'Emptied.'); paint(); };
+    $('[data-empties]', m).onclick = () => { ST.deleted = []; saveDeleted(); repaintBin(); balloon('Recycle Bin', 'Emptied.'); paint(); };
     $('[data-openbin]', m).onclick = () => openApp('bin');
     $('[data-cache]', m).onclick = () => { ST.cache = !ST.cache; store.set('cache', ST.cache); paint(); };
     $('[data-clearcache]', m).onclick = () => {
@@ -7699,14 +7817,7 @@ function buildCP(body, win, arg) {
       };
       inp.click();
     };
-    $('[data-wipe]', m).onclick = () => {
-      store.wipe();
-      wpWipeAll();
-      ST.pinned = DESK_DEFAULT.slice(); ST.deleted = []; ST.favs = []; ST.recent = [];
-      savePinned(); saveDeleted(); saveFavs(); saveRecent(); renderDesktop();
-      balloon('Control Panel', 'Everything local was wiped.');
-      paint();
-    };
+    $('[data-wipe]', m).onclick = () => askBox('Wipe everything?', 'Favourites, desktop shortcuts, notes, wallpapers, history and every setting are removed from this device. This cannot be undone.', 'Wipe it', wipeDevice);
   }
 
   function system(m) {
@@ -7832,11 +7943,19 @@ function buildCP(body, win, arg) {
     m.innerHTML = `<h2>About this build</h2><p class="sub">FluxusXP ${esc(CONFIG.version)} — one HTML file, no dependencies, no build step.</p>
       <div class="cp-box"><b>Design</b><div class="hint">Windows XP geometry (bevels, title bars, taskbar, two-column start menu) repainted in an obsidian palette. Layout patterns after ShizukuIchi/winXP, control styling after botoxparty/XP.css, library framing after steam-classic-vgui.</div></div>
       <div class="cp-box"><b>Content</b><div class="hint">${CONFIG.stashes.length} game stashes (${fmt(CAT.sources)} raw entries), ${CONFIG.browsers.length} proxies, ${CONFIG.fmhy.pages.length} FMHY pages, Audius for music, m0vies for film.</div></div>
-      <div class="cp-box"><b>Keys</b><div class="hint"><b>Win+R</b> or <b>Ctrl+K</b> — Run · <b>Esc</b> — close menus · double-click a title bar to maximise · right-click a desktop icon for its menu.</div></div>`;
+      <div class="cp-box"><b>Keys</b><div class="hint"><b>Ctrl+K</b> — Run · <b>Esc</b> — close menus · double-click a title bar to maximise · right-click a desktop icon for its menu.</div></div>`;
   }
 
   paint();
   return win;
+}
+
+/* the reload waits for the wallpaper files to go, but not for ever */
+function wipeDevice() {
+  store.wipe();
+  const gone = () => location.reload();
+  setTimeout(gone, 1500);
+  wpWipeAll().then(gone, gone);
 }
 
 function setAccent(a, silent) {
@@ -7943,8 +8062,15 @@ function setWall(n) {
     const probe = new Image();
     probe.onerror = () => {
       if (String(ST.wall) !== raw) return;
-      setWall(0);
-      balloon('Themes', 'That wallpaper is not there any more — back to the built-in wall.');
+      if (!known && THEMES.state === 'ready') {
+        setWall(0);
+        balloon('Themes', 'That wallpaper is not there any more — back to the built-in wall.');
+        return;
+      }
+      /* only unreachable right now: show the built-in wall but keep the choice */
+      desk.style.background = '';
+      document.body.dataset.wall = '0';
+      balloon('Themes', 'Your wallpaper could not be loaded. It will be tried again next time.');
     };
     probe.src = url;
     return;
@@ -8207,6 +8333,7 @@ function paintMusic() {
   if (!body) return;
   if (!body.dataset.music) {
     body.dataset.music = '1';
+    $('#mpChip', win.el).textContent = 'audius';
     body.innerHTML = `<div class="mp-list">
         <div class="mp-q"><input class="txt" id="mq" placeholder="Search Audius — track, artist" style="flex:1"><button class="btn" id="mgo">Search</button></div>
         <div class="mp-res" id="mres"><div class="loading"><span class="spin"></span>loading trending…</div></div>
@@ -8233,8 +8360,8 @@ function paintMusic() {
       if (m === 'prev') musPrev();
       if (m === 'play') musToggle();
       if (m === 'next') musNext(false);
-      if (m === 'shuffle') { MUS.shuffle = !MUS.shuffle; musSave(); paintMusic(); }
-      if (m === 'repeat') { MUS.repeat = (MUS.repeat + 1) % 3; musSave(); paintMusic(); }
+      if (m === 'shuffle') { MUS.shuffle = PREF.mediaShuffle = !MUS.shuffle; savePref(); musSave(); paintMusic(); }
+      if (m === 'repeat') { MUS.repeat = (MUS.repeat + 1) % 3; PREF.mediaLoop = MUS.repeat === 1; savePref(); musSave(); paintMusic(); }
       if (m === 'mute') { MUS.muted = !MUS.muted; musAudio().muted = MUS.muted; store.set('aud.muted', MUS.muted); paintMusic(); }
     });
     $('[data-vol]', body).oninput = (e) => musSetVolume(Number(e.target.value) / 100);
@@ -8305,7 +8432,7 @@ function paintNow() {
   const nowBox = $('#mnow', win.el);
   if (nowBox) nowBox.classList.toggle('playing', !!(MUS.playing && MUS.currentId));
   const shf = $('[data-m="shuffle"]', win.el); if (shf) shf.setAttribute('aria-pressed', String(MUS.shuffle));
-  const rpt = $('[data-m="repeat"]', win.el); if (rpt) rpt.textContent = ['RPT', 'RPT 1', 'RPT ∞'][MUS.repeat];
+  const rpt = $('[data-m="repeat"]', win.el); if (rpt) rpt.textContent = ['RPT', 'RPT ALL', 'RPT 1'][MUS.repeat];
   const mt = $('[data-m="mute"]', win.el); if (mt) mt.innerHTML = ico(MUS.muted ? 'mute' : 'vol');
   paintMini();
 }
@@ -8321,7 +8448,12 @@ function paintQueue() {
       : `<div class="ph-note tiny">Queue is empty — add something from the results.</div>`);
   $$('[data-q]', box).forEach((r) => r.onclick = () => musPlay(Number(r.dataset.q)));
   const cl = $('[data-clear]', box);
-  if (cl) cl.onclick = () => { MUS.queue = []; MUS.index = -1; musSave(); paintQueue(); paintNow(); };
+  if (cl) cl.onclick = () => {
+    const a = musAudio();
+    MUS.queue = []; MUS.index = -1; MUS.currentId = ''; MUS.playing = false;
+    a.pause(); a.removeAttribute('src'); a.load();
+    musSave(); paintMusic();
+  };
 }
 
 function paintSeek() {
@@ -8437,7 +8569,8 @@ function paintMovies() {
   body.innerHTML = `<div class="mv-note" id="mvNote"><span class="spin"></span><div>resolving a host for the m0vies app…</div></div>`;
   const note = $('#mvNote', body);
   mvAppBase().then((base) => {
-    if (!WM.wins.has('app:media')) return;
+    /* the tab may have been left while the hosts were being tried */
+    if (!note.isConnected) return;
     if (!base) { note.innerHTML = '<div>No host answered. Try the Movies tab again.</div>'; return; }
     if (chip) chip.textContent = mvHostOf(base);
     note.remove();
@@ -8650,17 +8783,13 @@ function openPreview(url, title) {
         <span class="badge acc">preview</span><span class="nm">${esc(url.replace(/^https?:\/\//, '').slice(0, 60))}</span><span class="sp"></span>
         <button class="btn" data-tab>Open in tab</button><button class="btn" data-reload>Reload</button></div>
       <iframe class="pl-frame" data-frame referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-      <div class="pl-note" data-note hidden>That site refuses to be framed. <button class="btn" data-tab2>Open it in a tab</button></div></div>`
+      <div class="pl-bar"><span class="hint">Blank page? Some sites refuse to be shown in a window. Use Open in tab for those.</span></div></div>`
   });
   const win = WM.wins.get(id);
   const frame = $('[data-frame]', win.el);
   frame.src = url;
-  const note = $('[data-note]', win.el);
-  const fail = setTimeout(() => { if (!frame.dataset.ok) { note.hidden = false; frame.hidden = true; } }, 4500);
-  frame.onload = () => { frame.dataset.ok = '1'; clearTimeout(fail); };
   $('[data-tab]', win.el).onclick = () => window.open(url, '_blank', 'noopener');
-  $('[data-tab2]', win.el).onclick = () => window.open(url, '_blank', 'noopener');
-  $('[data-reload]', win.el).onclick = () => { frame.hidden = false; note.hidden = true; frame.dataset.ok = ''; frame.src = url; };
+  $('[data-reload]', win.el).onclick = () => { frame.src = url; };
 }
 
 function wikiShow(pid) {
@@ -8712,12 +8841,13 @@ let hashTries = 0;
 function onHashChange() {
   const r = hashRoute();
   if (!r) return;
-  if (r.id.indexOf('play:') === 0 && !CAT.list.length && hashTries++ < 6) { setTimeout(onHashChange, 1200); return; }
+  if (r.id.indexOf('play:') === 0 && !CAT.map.has(r.id.slice(5)) && !CAT.done && hashTries++ < 40) { setTimeout(onHashChange, 1200); return; }
   hashTries = 0;
   applyRoute(r);
 }
 function syncHash() {
-  const id = WM.active || '';
+  const win = WM.wins.get(WM.active);
+  const id = win ? win.route || win.id : '';
   const next = id ? '#/' + encodeURIComponent(id) : '';
   if ((location.hash || '') === next) return;
   try { history.replaceState(null, '', next || (location.pathname + location.search)); } catch (e) { /* ignore */ }
