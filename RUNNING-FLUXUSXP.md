@@ -17,10 +17,10 @@ FluxusXP is one file, `index.html`. You can paste it into an online HTML editor,
 
 | What you see | What to do |
 | --- | --- |
-| The new tab shows the editor, or is empty | Go back and choose **This tab**. |
+| "This website does not allow an about:blank tab" | Choose the **blob: tab** or **This tab**. |
 | "Your browser blocked the new tab" | Allow pop-ups and try again, or choose **This tab**. |
-| Everything resets, and installed games are gone, when the preview reloads | The editor blocks saving. Run the saved file instead. |
-| Fluxus Browser or Fluxus AI is blank, says "not found", or shows the editor | Those two need their own files. See below. |
+| Everything resets, and your games are gone, when the preview reloads | The editor blocks saving. Run the saved file instead. |
+| "Fluxus Browser could not be downloaded" | Your network blocks the site it comes from. Press **Try again**, or see "Needs more than one file". |
 | A game window stays white | Try another entry in the list at the top of the game window, then **Open in tab**. |
 | The Fullscreen button does nothing | The editor blocks it. Enlarge the preview, or run the saved file. |
 | Steam lists about 94 games instead of over 6,000 | Your network is blocking the site the games come from. |
@@ -34,13 +34,16 @@ FluxusXP is one file, `index.html`. You can paste it into an online HTML editor,
 
 **Turn off auto-run if you can.** Each time the preview reloads, FluxusXP restarts and any open game closes.
 
-## The opening screen: choose "This tab"
+## The opening screen
 
 FluxusXP first asks how to open: an **about:blank tab**, a **blob: tab** or **This tab**.
 
-In most online editors only **This tab** works. The other two open a new tab that loads the page's address again, and in an editor that address belongs to the editor. You get the editor or an empty page, even though FluxusXP says it opened.
+- **This tab** always works. Pick it if you are not sure.
+- **The other two open a new tab**, so your browser may ask you to allow pop-ups. Some editors forbid new tabs completely.
+- **Strict editors refuse the about:blank tab** but may still allow the blob: tab. FluxusXP tells you when that happens.
+- **From a file on your computer**, the blob: tab is not offered.
 
-Both choices work on a real web host. From a file on your computer, about:blank works and blob: is not offered.
+The new tab keeps running after you close the editor. Refreshing an about:blank tab empties it, so open it again from the editor.
 
 Changing the tab title, and hiding it with the boss key, don't affect the editor's own tab. They only work when FluxusXP has a tab to itself.
 
@@ -54,17 +57,17 @@ Settings, favourites, notes, desktop icons and wallpapers are saved in your brow
 - **Safari** [deletes saved data](https://webkit.org/tracking-prevention/) after 7 days of browser use without visiting that site. It can also forget data from a preview when you quit.
 - **Other projects in the same editor** may share that storage, so clearing the editor's site data also clears FluxusXP.
 
-**Keep a backup.** Open **Control Panel**, then **System**, then **Download backup**. Use **Restore from a file…** in the same place to bring it back. It covers settings, favourites, notes, installed games, folders and desktop icons. It does not include wallpapers you added or progress inside games. Some editors block downloads too; if no file appears, you cannot back up from there.
+**Keep a backup.** Open **Control Panel**, then **System**, then **Download backup**. Use **Restore from a file…** in the same place to bring it back. It covers settings, favourites, notes, games on the desktop, folders and other icons. It does not include wallpapers you added or progress inside games. Some editors block downloads too; if no file appears, you cannot back up from there.
 
 **To start over in an editor**, use **Control Panel**, **Desktop**, **Wipe everything**. The **Start clean** button needs a real web address.
 
 ## Games
 
-**Install a game before you play it.** Press Play and an installer opens. It looks like a shop, but everything is free: the price, the checkout and the download size are make-believe, and nobody asks for a card. After a few seconds the game's icon appears on your desktop. You can move it, sort it or put it in a folder.
+**Add a game to your desktop before you play it.** Press **Add to desktop** and a short download window opens. After a few seconds the game's icon appears on your desktop. You can move it, sort it or put it in a folder. Every game is free.
 
-- **Your games disappear after a reload** if the editor blocks saving. The installer tells you when that is the case. Install them again, or run the saved file.
-- **Deleting the icon uninstalls the game.** It goes to the Recycle Bin, and installing it again skips the checkout.
-- **"Installed" does not mean stored on your computer.** The game still loads from the internet each time, so an installed game can stay white if its site is blocked.
+- **Your games disappear after a reload** if the editor blocks saving. The download window tells you when that is the case. Add them again, or run the saved file.
+- **To take a game off**, right-click its icon and choose **Remove from desktop**. It goes to the Recycle Bin.
+- **Games are not stored on your computer.** They load from the internet each time, so a game on your desktop can still stay white if its site is blocked.
 
 Most games run in any editor.
 
@@ -75,17 +78,17 @@ Most games run in any editor.
 
 ## Needs more than one file
 
-These parts are not inside `index.html`:
+Fluxus Browser and Fluxus AI are separate pages, but FluxusXP downloads them by itself when they are missing. The browser is about 5 MB, so it can take a moment the first time.
+
+These parts still need files that are not inside `index.html`:
 
 | Part | Files it needs beside `index.html` |
 | --- | --- |
-| Fluxus Browser | `browser.html` |
-| Fluxus AI | `ai.html` |
 | Portal, Psychopomp, Super Mario Galaxy | `port.html` and `_headers` |
 | Wallpaper Engine's Collection tab | the `walls` folder |
 | The FluxusXP logo | `fluxusxp-logo.png` (a plain flag is shown without it) |
 
-To get them all, [download the whole project](https://github.com/orion222222/Fluxus/archive/refs/heads/obsidian-xp.zip), unzip it, and keep the files together. Fluxus Browser and Fluxus AI then work even from your own computer. The Collection tab and the three games still need a web host.
+To get them all, [download the whole project](https://github.com/orion222222/Fluxus/archive/refs/heads/obsidian-xp.zip), unzip it, and keep the files together. Put them on a web host: the Collection tab and the three games don't work from your own computer.
 
 You can always add your own wallpapers with **Add wall**.
 
@@ -95,7 +98,7 @@ FluxusXP needs the internet. A school, work or parental filter, or an ad blocker
 
 | If this is blocked | You lose |
 | --- | --- |
-| `cdn.jsdelivr.net` | Most games, all covers, themes |
+| `cdn.jsdelivr.net` | Most games, all covers, themes, and Fluxus Browser and Fluxus AI in a pasted copy |
 | `raw.githack.com`, `raw.githubusercontent.com` | The backup copies of many games |
 | `truffled.lol` | Some games, including Slay the Spire |
 | `code.run` | FluxTube |
