@@ -40,3 +40,13 @@
 - Themes are live, not bundled: `THEME_CDN` = `cdn.jsdelivr.net/gh/orion222222/Themes4Fluxus@main`, listing from `data.jsdelivr.com/v1/packages/gh/...@main?structure=flat` (CORS ok, gives name+hash+size). `THEMES` holds `{walls, logos}`; `ST.wall` is `0..2` or `'theme:/backgrounds/x.png'`, `ST.logo` a `favicons-logos/` path, both with a `*Url` twin holding the hash-signed URL. Lore: `2026-12-31.md`.
 - Photo walls need `body[data-wall="theme"]` to hide `#desk::before`/`::after` (the glows and the horizon SVG) and show `<div id="scrim">`; the Start menu rebuilds on open, so the logo avatar lives in `renderStart()`'s markup, not only `paintLogo()`.
 - QA: serve on port 12000, drive with `/tmp/qa/*.py` (playwright + `/usr/bin/chromium --no-sandbox --enable-unsafe-swiftshader`).
+
+## Obsidian XP (this repo, `index.html`, branch `obsidian-xp`, PR #2)
+- One file, no build. Storage prefix `oxp.` via `store` (get/set/del/wipe). Serve `python3 -m http.server 12000`; QA with `/usr/bin/chromium --no-sandbox --enable-unsafe-swiftshader`.
+- Deep links: `#/app:<id>|<arg>` and `#/play:<key>`. `syncHash()` uses `replaceState` (no history entries), so routing needs an explicit `hashchange` listener — added in 1.3.1 along with a `play:` retry while `CAT.list` is empty.
+- `?safe=1` must wipe `oxp.*` **before** `const ST` reads storage, otherwise boot restores the old settings. It now sits at the top of the script.
+- `ST.wall` is `0..2` or `'theme:/backgrounds/x.png'`; anything that does arithmetic on it must go through `Number()` (a string wall made `(ST.wall+1)%3` NaN and blanked the desk).
+- Backups (`backupDump`/`restoreBackup`) must round-trip `wall` (string or number) and `logo`, not just numbers.
+- `gameCtx(g)` is the one card menu — bind it to every card surface (`[data-azg]`, `[data-tile]`, `[data-card]`), not just My Files.
+- Version + changelog live in `CONFIG` (`version`, `changelog[]` with `['new'|'fix', text]`); About and `cmd ver` must read `CONFIG.version`.
+- CP markup: sections render into `#wins .cp-main`; nav is a `nowrap` scroll row. Files toolbar sort is `#exSort`. Pins are `ST.pinned`.
