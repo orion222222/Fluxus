@@ -1,11 +1,17 @@
 # Project memory
 
-## Artifacts in the repo (both present again, as of 2026-12-24)
-- `exported (5).html` — Fluxus app, ~1.17 MB single file (inline CSS + two inline `<script>` blocks, `CONFIG.version`/`changelog`, hash router). Edit directly, no build step.
-- `exported (17).html` — 121 KB ByteSchool site with an appended overlay: `#vw`/`#vwf` + `window.__ZL` (base64, 82 KB fake "new tab" desktop) + obfuscated loader that blob-loads the desktop over the whole page. Details: `2026-12-24.md`.
+## Artifacts in the repo (as of 2026-12-31)
+- `index.html` — the Fluxus app, 1.3 MB single file (inline CSS + one inline `<script>`, `CONFIG.version`/`changelog`, hash router). Edit directly, no build step. (Was `exported (5).html` before the rename.)
+- `site.html`, `typetype.html`, `typetype (2).html` — the ByteSchool/TypeType client; `typetype (2).html` carries the appended `#vw`/`__ZL` desktop overlay described in `2026-12-24.md`.
+
+## Catalogue skin (v0.14.0, layout)
+- Navigation is a masthead: `SETTINGS.navpos='top'` (one-shot `st4.skin` migration), `#dock` re-flowed by `html[data-navpos="top"]` rules. `body{padding-top:var(--mast)}` is scoped to that attribute so the left/bottom modes still work.
+- All skin CSS is one additive block just before the main `</style>`; tokens (`--display`, `--accent`, `--mast`) are overridden there, themes still repaint everything.
+- Source order matters: the old `@media (max-width:880px)` block hides `.dock-btn>span` and `.dock-brand .txt` for the icon rail, so the skin's 880px override must sit after it and before its 820px block.
+- Card titles are `.b-name`/`.tc-name`/`.sc-name`, not `h3`. `#stage` must keep `left:calc(var(--railw) + 12px)`.
 
 ## Fluxus app facts
-- Serve `python3 -m http.server 12000`, open `http://localhost:12000/exported%20(5).html#/<route>?detached=1`. `?detached=1` must sit inside the hash or the launch chooser covers the page. `#view` runs a transform animation, so a `position:fixed` child of `#view` is sized to `#view` — overlays belong under `<body>`.
+- Serve `python3 -m http.server 12000`, open `http://localhost:12000/index.html#/<route>?detached=1`. `?detached=1` must sit inside the hash or the launch chooser covers the page. `#view` runs a transform animation, so a `position:fixed` child of `#view` is sized to `#view` — overlays belong under `<body>`.
 - Sections: home, games, browser, youtube, movies, music, tools, fmhy, settings, credits. `NAV` ~line 3110, switch inside `render()` ~line 6300.
 - Icons are `<symbol id="i-*">` in one sprite (`i-film` added). Poster cards: `.jk-*` (Jikan) and `.mv-*` (Movies) share rules. Storage = `store` (`st4.` prefix).
 - YouTube tab: modes `embeds` / `server` / `build`; needs a TypeType `/api` server, static hosting can't boot the cdn build.

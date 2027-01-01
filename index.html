@@ -2265,6 +2265,290 @@ body{overflow-x:clip}
   .set-pane .tabs .tab{flex:0 0 auto}
   .set-rail{contain:inline-size}
 }
+/* ============================================================
+   Catalogue skin — masthead navigation, print-index typography,
+   one vermilion accent, hairline rules instead of glass.
+   Everything here is additive: the tokens and the route renderers
+   are untouched, so themes and type pairs keep working.
+   ============================================================ */
+
+:root{
+  --display:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif;
+  --display-w:400; --display-ls:-.018em;
+  --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+  --mast:66px;
+  --accent:#FF5A36; --accent-glow:rgba(255,90,54,.2);
+  --rule:color-mix(in srgb, var(--ink) 16%, transparent);
+}
+[data-theme="paper"],[data-theme="sepia"]{--accent:#C1442B; --accent-glow:rgba(193,68,43,.16)}
+[data-theme="void"]{--accent:#FF5A36; --accent-glow:rgba(255,90,54,.24)}
+
+/* ---------- masthead ---------- */
+html[data-navpos="top"] body{padding-left:0; padding-top:var(--mast)}
+html[data-navpos="top"] #dock{
+  left:0; right:0; top:0; bottom:auto; width:auto; height:var(--mast);
+  flex-direction:row; align-items:center; gap:clamp(8px,1.6vw,22px);
+  padding:0 clamp(16px,3vw,40px);
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  border:0; border-bottom:1px solid var(--hair); border-radius:0;
+  backdrop-filter:blur(18px) saturate(130%); -webkit-backdrop-filter:blur(18px) saturate(130%);
+  box-shadow:none;
+}
+html[data-navpos="top"] #dock::after{
+  content:""; position:absolute; left:0; bottom:-1px; width:clamp(80px,9vw,150px); height:2px;
+  background:var(--accent);
+}
+html[data-navpos="top"] .dock-brand{
+  padding:0; margin:0; border:0; width:auto; gap:11px; flex:none;
+}
+html[data-navpos="top"] .dock-brand .mark{
+  width:26px; height:26px; border-radius:0; border:1px solid var(--ink);
+  background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:12px;
+}
+html[data-navpos="top"] .dock-brand b{
+  font-family:var(--display); font-weight:400; font-size:23px; letter-spacing:-.02em;
+}
+html[data-navpos="top"] .dock-brand small{
+  margin:0; font-family:var(--mono); font-size:9px; letter-spacing:.2em;
+  color:var(--dim); padding-left:9px; border-left:1px solid var(--hair-2);
+}
+html[data-navpos="top"] .dock-group{
+  flex:1 1 auto; min-width:0;
+  flex-direction:row; align-items:center; gap:0; counter-reset:nav; margin-left:clamp(4px,1.4vw,18px);
+}
+html[data-navpos="top"] .dock-btn{
+  width:auto; padding:9px 13px; gap:8px; border:0; border-radius:0;
+  font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--dock-ink);
+  background:transparent; box-shadow:none; counter-increment:nav;
+}
+html[data-navpos="top"] .dock-btn svg{display:none}
+html[data-navpos="top"] .dock-btn::before{
+  content:counter(nav,decimal-leading-zero);
+  font-family:var(--mono); font-size:9px; letter-spacing:.06em;
+  color:var(--dim); opacity:.85; margin-right:1px;
+}
+html[data-navpos="top"] .dock-btn:hover{background:transparent; color:var(--ink)}
+html[data-navpos="top"] .dock-btn:hover::before{color:var(--accent)}
+html[data-navpos="top"] .dock-btn[aria-current="page"]{
+  background:transparent; color:var(--ink); box-shadow:inset 0 -2px 0 var(--accent);
+}
+html[data-navpos="top"] .dock-btn[aria-current="page"]::before{color:var(--accent); opacity:1}
+html[data-navpos="top"] .dock-btn .soon{
+  font-size:8.5px; letter-spacing:.1em; padding:1px 4px; border:1px solid var(--hair-2);
+  background:transparent; color:var(--dim); border-radius:0;
+}
+html[data-navpos="top"] .dock-right{
+  flex:0 0 auto; flex-direction:row; align-items:center; gap:2px; margin-left:auto;
+  padding:0; border:0;
+}
+html[data-navpos="top"] .dock-right .dock-btn{counter-increment:none}
+html[data-navpos="top"] .dock-right .dock-btn::before{content:none}
+html[data-navpos="top"] .dock-right .dock-btn svg{display:block; width:15px; height:15px}
+html[data-navpos="top"] .dock-sep{display:block; width:1px; height:18px; background:var(--hair); margin:0 10px; flex:none}
+html[data-navpos="top"] .brand-links{margin:0 10px 0 auto; padding:0; gap:6px; order:3}
+html[data-navpos="top"] .dock-right{order:4; margin-left:0}
+html[data-navpos="top"] .brand-links .brand-btn{
+  width:30px; height:30px; border-radius:0; border-color:var(--hair); background:transparent;
+  backdrop-filter:none; box-shadow:none;
+}
+html[data-navpos="top"] .brand-links .brand-ico{width:17px; height:17px}
+
+/* ---------- page frame ---------- */
+#view{max-width:1340px; padding:clamp(26px,3.4vw,46px) clamp(18px,3.4vw,48px) 72px}
+html[data-navpos="top"] #view{max-width:1340px}
+html[data-navpos="top"] #stage{left:calc(var(--railw) + 12px); top:12px}
+
+.page-head{
+  position:relative; align-items:flex-start; margin:0 0 clamp(22px,3vw,34px);
+  padding:0 0 20px; border-bottom:0;
+}
+.page-head::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--hair)}
+.page-head::before{content:""; position:absolute; left:0; bottom:0; width:64px; height:2px; background:var(--accent); z-index:1}
+.page-title{
+  font-family:var(--display); font-weight:400;
+  font-size:clamp(34px,4.4vw,56px); line-height:.98; letter-spacing:-.024em;
+}
+.page-sub{margin:10px 0 0; max-width:58ch; font-size:14.5px; line-height:1.55}
+.eyebrow{font-family:var(--mono); font-size:9.5px; font-weight:500; letter-spacing:.26em}
+
+/* ---------- home: an index card, not a splash ---------- */
+.home{min-height:0; padding:clamp(10px,2vw,26px) 0 0; display:block}
+.home-inner{
+  display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  column-gap:clamp(26px,5vw,84px); row-gap:clamp(18px,2.4vw,30px); max-width:none; align-items:start;
+  grid-template-rows:auto auto auto auto 1fr auto;
+  min-height:calc(100vh - var(--mast) - 150px);
+}
+.home .status{grid-column:1; grid-row:1; margin:0; border-radius:0; border:0; border-left:2px solid var(--accent); padding:2px 0 2px 10px; font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase}
+.home .title-wrap{grid-column:1; grid-row:2; margin:0}
+.home .title{
+  font-family:var(--display); font-weight:400; font-size:clamp(64px,10.2vw,138px);
+  line-height:.82; letter-spacing:-.035em; margin:0;
+}
+.home-sub{grid-column:1; grid-row:3; margin:0; max-width:40ch; font-size:clamp(15px,1.35vw,17.5px); color:var(--ink)}
+.home-actions{grid-column:1; grid-row:4; margin:0}
+.home-meta{
+  grid-column:2; grid-row:1 / span 2; margin:0; padding:0; border-top:2px solid var(--ink);
+  display:grid; gap:0; align-self:start;
+}
+.home-meta>div{display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid var(--hair)}
+.home-meta dt{font-family:var(--mono); font-size:9.5px; letter-spacing:.2em}
+.home-meta dd{font-size:13px}
+.home .now{grid-column:2; grid-row:3; margin:0; align-self:start}
+.home-index{
+  grid-column:1 / -1; grid-row:5; align-self:end;
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:0 clamp(6px,1.4vw,18px);
+  padding-top:16px; border-top:1px solid var(--hair);
+}
+.hi-label{
+  font-family:var(--mono); font-size:9px; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--dim); margin-right:clamp(6px,1.4vw,18px);
+}
+.hi-item{
+  display:inline-flex; align-items:baseline; gap:5px; padding:2px 0;
+  background:none; border:0; cursor:pointer; color:var(--ink);
+  font-family:var(--display); font-size:15px; letter-spacing:-.01em;
+  border-bottom:1px solid transparent; transition:border-color .18s var(--ease), color .18s var(--ease);
+}
+.hi-item i{
+  font-family:var(--mono); font-style:normal; font-size:9px; letter-spacing:.08em; color:var(--dim);
+}
+.hi-item:hover{border-bottom-color:var(--accent); color:var(--accent)}
+.home-foot{
+  grid-column:1 / -1; grid-row:6; align-self:end; margin:6px 0 0; padding-top:16px; border-top:1px solid var(--hair);
+  font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim);
+}
+.home-foot .kbd{font-family:var(--mono)}
+
+/* ---------- surfaces: hairline plates, no glass, no drop shadows ---------- */
+.panel,.stash-card,.browser-card,.tool-card,.game-card,.cred-card,
+.cred-hero,.jk-card,.tt-card,.empty{
+  background:transparent; border:1px solid var(--hair); border-radius:var(--r-sm);
+  box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+.panel{padding:20px 22px}
+.panel h3{font-family:var(--mono); font-size:10px; letter-spacing:.22em; color:var(--dim)}
+.stash-card:hover,.browser-card:hover,.tool-card:hover,.game-card:hover{
+  border-color:var(--ink); box-shadow:none;
+}
+.chip,.tag,.pill,.f-chip{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase;
+  border-radius:0; background:transparent;
+}
+.f-chip{padding:6px 10px; border-color:var(--hair); color:var(--dim)}
+.f-chip span{font-family:var(--mono); font-size:9px; letter-spacing:.08em}
+.f-chip:hover{background:var(--surface); color:var(--ink); border-color:var(--ink)}
+.f-chip[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.f-chip[aria-pressed="true"] span{color:inherit; opacity:.7}
+
+/* ---------- controls ---------- */
+.btn{
+  font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.15em; text-transform:uppercase;
+  padding:12px 18px; border-radius:0; border:1px solid var(--ink); background:transparent; color:var(--ink);
+}
+.btn:hover{background:var(--ink); color:var(--paper); border-color:var(--ink); box-shadow:none}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.btn.ghost{border-color:var(--hair); color:var(--dim)}
+.btn.sm{padding:8px 12px; font-size:10px}
+.home-actions .btn{background:transparent; border-color:var(--ink); backdrop-filter:none; box-shadow:none}
+.home-actions .btn:hover{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.home-actions .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.home-actions .btn.primary:hover{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+
+.tab,.seg .tab{font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; border-radius:0}
+.linkish{font-family:inherit; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px}
+
+html[data-navpos="top"] #musBar{bottom:22px}
+html[data-navpos="top"] #musMini{bottom:22px}
+body:has(#musBar:not([hidden])) #view{padding-bottom:118px}
+
+/* card titles read as the same serif as the page titles */
+.browser-card h3,.tool-card h3,.stash-card h3,.game-card h3,.cred-card h3,
+.b-name,.tc-name,.sc-name,.gc-name,.card-name{
+  font-family:var(--display); font-weight:400; letter-spacing:-.012em;
+}
+.b-name,.tc-name,.sc-name,.gc-name,.card-name{font-size:19px; line-height:1.2}
+
+.tt-page{height:calc(100vh - var(--mast) - 104px)}
+.tt-bar{padding:0 0 12px; border:0; border-bottom:1px solid var(--hair); border-radius:0; background:transparent}
+.tt-bar b{font-family:var(--display); font-size:20px; font-weight:400; letter-spacing:-.01em; text-transform:none}
+.tt-sub,.tt-note{font-family:var(--mono); font-size:9px; letter-spacing:.14em}
+.tt-btn{
+  border-radius:0; background:transparent; font-family:var(--mono);
+  font-size:9px; letter-spacing:.12em; text-transform:uppercase;
+}
+.tt-btn:hover{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.tt-shell{border-radius:0; border-color:var(--hair)}
+
+.pal-box{border-radius:0; border-color:var(--ink); box-shadow:0 30px 80px -30px rgba(0,0,0,.45)}
+.pal-field{padding:15px 16px; border-bottom-color:var(--ink)}
+.pal-field input{font-family:var(--display); font-size:17px; letter-spacing:-.01em}
+.pal-row{border-radius:0}
+.pal-row[aria-selected="true"]{background:var(--surface-2); box-shadow:inset 2px 0 0 var(--accent)}
+.pal-kind{font-family:var(--mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase}
+.pal-scrim{background:rgba(10,10,12,.4); backdrop-filter:blur(10px) saturate(120%)}
+
+/* ---------- motion: one orchestrated rise per route ---------- */
+@media (prefers-reduced-motion:no-preference){
+  #view.enter > *{animation:catRise .5s var(--ease) both}
+  #view.enter > *:nth-child(2){animation-delay:.05s}
+  #view.enter > *:nth-child(3){animation-delay:.1s}
+  #view.enter > *:nth-child(4){animation-delay:.14s}
+  #view.enter > *:nth-child(5){animation-delay:.18s}
+  .stash-card,.game-card,.browser-card,.tool-card{transition:border-color .18s var(--ease), transform .18s var(--ease)}
+  .stash-card:hover,.game-card:hover,.browser-card:hover,.tool-card:hover{transform:translateY(-2px)}
+}
+@keyframes catRise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+
+/* ---------- narrow screens ---------- */
+@media (max-width:1000px){
+  .home-inner{display:flex; flex-direction:column; gap:22px; min-height:0}
+  .home .status{order:1} .home .title-wrap{order:2} .home-sub{order:3} .home-actions{order:4}
+  .home-meta{order:5; margin:8px 0 0}
+  .home .now{order:6}
+  .home-index{order:7; grid-row:auto; align-self:stretch}
+  .home-foot{order:8; grid-row:auto}
+}
+/* the 880px rules above collapse the rail to icons; the masthead keeps its words */
+@media (max-width:880px){
+  html[data-navpos="top"] #dock{padding:0 10px; align-items:center}
+  html[data-navpos="top"] #dock::after{top:auto; bottom:-1px; right:auto; height:2px}
+  html[data-navpos="top"] .dock-brand{justify-content:flex-start; padding:0}
+  html[data-navpos="top"] .dock-brand .txt{display:block}
+  html[data-navpos="top"] .dock-btn{justify-content:flex-start; padding:8px 8px}
+  html[data-navpos="top"] .dock-btn>span:not(.soon){display:inline}
+  html[data-navpos="top"] .dock-btn .soon{display:inline}
+  html[data-navpos="top"] .dock-right{padding-top:0}
+}
+
+@media (max-width:820px){
+  :root{--mast:96px}
+  html[data-navpos="top"] #dock{
+    flex-wrap:wrap; align-content:flex-start; gap:0; padding:5px 10px 0; height:var(--mast);
+  }
+  html[data-navpos="top"] .dock-brand{height:42px; padding:0; align-items:center}
+  html[data-navpos="top"] .dock-brand small{display:none}
+  html[data-navpos="top"] .dock-brand b{font-size:20px}
+  html[data-navpos="top"] .dock-right{height:42px; align-items:center; gap:4px}
+  html[data-navpos="top"] .dock-group{
+    order:5; flex:1 0 100%; height:38px; margin:0; gap:0; align-items:center;
+    border-top:1px solid var(--hair); overflow-x:auto; scrollbar-width:none;
+    mask-image:linear-gradient(to right, #000 92%, transparent);
+  }
+  html[data-navpos="top"] .dock-group::-webkit-scrollbar{display:none}
+  html[data-navpos="top"] .dock-btn{padding:0 10px; font-size:10px; letter-spacing:.1em; height:100%}
+  html[data-navpos="top"] .dock-btn::before{display:none}
+  html[data-navpos="top"] .brand-links{display:none}
+  html[data-navpos="top"] .dock-right .dock-btn span{display:none}
+  html[data-navpos="top"] .dock-btn[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--accent)}
+  .page-title{font-size:clamp(30px,7vw,40px)}
+  .shelf-filter{flex-wrap:nowrap; max-height:none; overflow-x:auto; padding-bottom:6px}
+  .home .title{font-size:clamp(56px,17vw,96px)}
+}
+
+
 </style>
 </head>
 <body>
@@ -2407,7 +2691,7 @@ body{overflow-x:clip}
   }
 
   const CONFIG = {
-    version: '0.13.9',
+    version: '0.14.0',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -2420,6 +2704,17 @@ body{overflow-x:clip}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v0.14.0 \u2014 the catalogue',
+        date: '2026 \u00b7 layout',
+        items: [
+          ['new', 'A new skin from the ground up: the taskbar moved to a masthead across the top, numbered 01 to 08, with the wordmark and the social links on the same rule.'],
+          ['new', 'Serif display type for every page title, card title and the wordmark; labels, counts and chips are set in mono small caps. Hairline rules replace the glass cards, and one vermilion accent carries the buttons, the active tab and the page rule.'],
+          ['new', 'The home page reads like a magazine cover: the wordmark, a two-line standfirst, then an index of all eleven shelves at the foot of the page with their counts.'],
+          ['new', 'Below 820px the masthead folds into two rows \u2014 brand and search on top, the numbered pages scrolling underneath \u2014 and the shelf filters scroll sideways instead of stacking.'],
+          ['fix', 'The player, the browser shell, the music bar and the launch screen were re-checked against the new chrome, and every theme still repaints the whole thing.']
+        ]
+      },
       {
         version: 'v0.13.9 \u2014 five that actually boot',
         date: '2026 \u00b7 games',
@@ -4196,7 +4491,7 @@ body{overflow-x:clip}
     panic: false, panicKey: 'esc2', panicDecoy: 'docs',
     clearExit: false, quiet: true,
     radius: 'soft', density: 'comfy', docklabels: 'on', glow: 'on',
-    navpos: 'left', typepair: 'arcade', bg3d: 'on',
+    navpos: 'top', typepair: 'arcade', bg3d: 'on',
     contrast: 'auto', reduce: 'off', lettering: 'on', frameStrict: false,
     landing: 'home', newTabGames: false, awake: false,
     fx: 'on', artTiles: 'full', packOnStart: 'on',
@@ -4212,6 +4507,8 @@ body{overflow-x:clip}
   ];
 
   let SETTINGS = Object.assign({}, DEFAULT_SETTINGS, store.get('settings', {}));
+  /* one-shot: the catalogue skin moves navigation into the masthead */
+  if (store.get('skin') !== 'catalogue') { SETTINGS.navpos = 'top'; store.set('skin', 'catalogue'); store.set('settings', SETTINGS); }
 
   // v0.1.8 parked the title wobble: existing profiles get it switched off once,
   // then the Appearance toggle still works normally.
@@ -4591,7 +4888,7 @@ body{overflow-x:clip}
     root.dataset.density = SETTINGS.density || 'comfy';
     root.dataset.docklabels = SETTINGS.docklabels || 'on';
     root.dataset.glow = SETTINGS.glow || 'on';
-    root.dataset.navpos = SETTINGS.navpos === 'bottom' ? 'bottom' : 'left';
+    root.dataset.navpos = ['bottom', 'top'].includes(SETTINGS.navpos) ? SETTINGS.navpos : 'left';
     root.dataset.bg3d = SETTINGS.bg3d === 'off' ? 'off' : 'on';
     root.dataset.type = TYPEPAIRS.some((t) => t.id === SETTINGS.typepair) ? SETTINGS.typepair : 'arcade';
     root.dataset.reduce = reduceMotionOn() ? 'on' : 'off';
@@ -5550,6 +5847,11 @@ body{overflow-x:clip}
           <button class="btn primary" data-act="random">${icon('shuffle')} Random game</button>
           <a class="btn" href="${esc(CONFIG.links.doc)}" target="_blank" rel="noopener noreferrer">${icon('book')} Our Doc</a>
         </div>
+        <nav class="home-index" aria-label="Shelves">
+          <span class="hi-label">Index</span>
+          ${CONFIG.stashes.filter((st) => st.id !== CONFIG.tools.id).map((st) => `
+            <button class="hi-item" data-nav="#/stash/${esc(st.id)}">${esc(st.name)}<i>${stashCount(st)}</i></button>`).join('')}
+        </nav>
         <dl class="home-meta">
           <div><dt>Local time</dt><dd><time id="homeClock">--:--</time></dd></div>
           <div><dt>Version</dt><dd>v${esc(CONFIG.version)}</dd></div>
@@ -5557,9 +5859,10 @@ body{overflow-x:clip}
           <div><dt>Quick links</dt><dd><button class="linkish" data-act="changelog">Changelog</button> \u00b7 <button class="linkish" data-act="credits">Credits</button></dd></div>
         </dl>
         <section class="now" id="nowCard" data-state="empty" aria-live="polite"></section>
-        <p class="home-foot">Use the taskbar on the left, or press <kbd class="kbd">\u2318K</kbd> for everything. <button class="linkish" data-act="credits">built by ${esc(CREDITS.owner)}</button></p>
+        <p class="home-foot">Use the bar ${SETTINGS.navpos === 'bottom' ? 'at the bottom' : SETTINGS.navpos === 'left' ? 'on the left' : 'at the top'}, or press <kbd class="kbd">\u2318K</kbd> for everything. <button class="linkish" data-act="credits">built by ${esc(CREDITS.owner)}</button></p>
       </div>
     </section>`;
+    $$('.home-index [data-nav]', $('#view')).forEach((b) => { b.onclick = () => goHash(b.dataset.nav); });
     $('[data-act="changelog"]', $('#view')).onclick = openChangelog;
     $$('[data-act="credits"]', $('#view')).forEach((b) => { b.onclick = () => goHash('#/credits'); });
     const roll = $('[data-act="random"]', $('#view'));
@@ -8556,9 +8859,9 @@ body{overflow-x:clip}
         </div>
       </div>
       <div class="row">
-        <div class="r-label">Taskbar<small>Left is a transparent rail, bottom is the floating dock.</small></div>
+        <div class="r-label">Taskbar<small>Top is the masthead, left is a rail, bottom is the floating dock.</small></div>
         <div class="tabs" style="margin:0">
-          ${[['left', 'Left rail'], ['bottom', 'Bottom']].map(([id, name]) => `<button class="tab" data-nav-opt="${id}" aria-selected="${(SETTINGS.navpos || 'left') === id}">${name}</button>`).join('')}
+          ${[['top', 'Top bar'], ['left', 'Left rail'], ['bottom', 'Bottom']].map(([id, name]) => `<button class="tab" data-nav-opt="${id}" aria-selected="${(SETTINGS.navpos || 'top') === id}">${name}</button>`).join('')}
         </div>
       </div>
       <div class="row">
@@ -9009,7 +9312,7 @@ body{overflow-x:clip}
       const density = e.target.closest('[data-density-opt]');
       if (density) { SETTINGS.density = density.dataset.densityOpt; saveSettings(); applySettings(); rerender(); return; }
       const navOpt = e.target.closest('[data-nav-opt]');
-      if (navOpt) { SETTINGS.navpos = navOpt.dataset.navOpt; saveSettings(); applySettings(); renderDock(); rerender(); toast('TASKBAR ' + (SETTINGS.navpos === 'left' ? 'LEFT' : 'BOTTOM')); return; }
+      if (navOpt) { SETTINGS.navpos = navOpt.dataset.navOpt; saveSettings(); applySettings(); renderDock(); rerender(); toast('TASKBAR ' + (SETTINGS.navpos === 'left' ? 'LEFT' : SETTINGS.navpos === 'bottom' ? 'BOTTOM' : 'TOP')); return; }
       const typeOpt = e.target.closest('[data-type-opt]');
       if (typeOpt) { SETTINGS.typepair = typeOpt.dataset.typeOpt; saveSettings(); applySettings(); rerender(); return; }
       const landing = e.target.closest('[data-landing]');
