@@ -7,13 +7,14 @@
 GUST is (C) Nautilus Labs and contributors, AGPL-3.0. browser.html is a modified
 version under the same licence (see LICENSE-AGPL-3.0.txt). What this script changes:
   * the AI assistant is taken out; it lives in ai.html as its own app
-  * name, icon, colours and links are ours; the credits stay
+  * name, logo, links and the default look (classic.css) are ours; the credits stay
   * the self-updater is off, because it would put plain GUST back over this file
   * the nearby / watch party feature connects when its panel is opened, not at start
   * a page can be opened from the desktop (#open=<url> or window.fluxusOpen)
 Every edit must match, so a GUST update that moves something stops the build.
 """
-import re, sys
+import base64, re, sys
+from pathlib import Path
 
 SOURCE = 'https://github.com/orion222222/Fluxus'
 src, out = sys.argv[1], sys.argv[2]
@@ -102,15 +103,20 @@ sub('            init();\n        })();', '''            // Fluxus: the desktop 
         })();''')
 
 # ---------- 3. name, icon, colours ----------
-ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' "
-        "fill='%23F4652A'/%3E%3Cpath d='M2 12h20M12 2c-7 6-7 14 0 20 7-6 7-14 0-20' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E")
-rsub(r'<link rel="icon" type="image/svg\+xml" href="[^"]*"', f'<link rel="icon" type="image/svg+xml" href="{ICON}"')
+ROOT = Path(__file__).resolve().parent.parent
+ICON = 'data:image/png;base64,' + base64.b64encode((ROOT / 'fluxusxp-logo.png').read_bytes()).decode()
+LOGO = '<span class="fluxus-logo"></span>'
+rsub(r'<link rel="icon" type="image/svg\+xml" href="[^"]*"', f'<link rel="icon" type="image/png" href="{ICON}"')
 sub('<meta name="description" content="GUST: A service worker -less web proxy" />',
     '<meta name="description" content="Fluxus Browser, the web browser of the FluxusXP desktop" />')
 rsub(r'<span class="gust-letter-G">G</span>.*?<span class="gust-letter-T">T</span>',
      '<span class="gust-letter-G">F</span><span class="gust-letter-G">L</span><span class="gust-letter-U">U</span>'
      '<span class="gust-letter-U">X</span><span class="gust-letter-S">U</span><span class="gust-letter-T">S</span>')
-rsub(r'(">)v4\.0(</span>)', r'\1browser\2')
+rsub(r'(">)v4\.0(</span>)', r'\1xp\2')
+# the logo on the start page, on new tabs and in the welcome tour
+rsub(r'<i class="fas fa-wind gust-icon-anim"[^>]*></i>', '<span class="fluxus-logo gust-icon-anim"></span>')
+sub('<i class="fas fa-earth-americas"></i>', LOGO, 2)
+sub("icon: '<i class=\"fas fa-wind\"></i>',", "icon: '" + LOGO + "',")
 rsub(r'Made with <i class="fas fa-heart"[^\n]*by Nautilus Labs', 'Based on GUST by Nautilus Labs')
 sub('window.open("https://github.com/nautilus-os/GUST",', f'window.open("{SOURCE}",')
 sub('A fast, private browser by Nautilus Labs.', 'The web browser of the FluxusXP desktop.')
@@ -151,22 +157,23 @@ sub('<div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color
     '<a href="https://github.com/nautilus-os/GUST" target="_blank" rel="noopener" style="color:var(--ac);">Original GUST</a></div>\n'
     '                                                    <div style="padding-bottom:8px;')
 
-# GUST's light blue accent is written out in many places; ours is the desktop's orange
-s = s.replace('#9de5ff', '#f4652a').replace('#70d4ff', '#ff9160')
-s = re.sub(r'rgba\(157, ?229, ?255', 'rgba(244,101,42', s)
+# GUST's light blue accent is written out in many places; follow the skin, or use a readable blue
+s = re.sub(r'(?<!-)(color: ?)#9de5ff', r'\1var(--ac, #5b8fe0)', s)
+s = re.sub(r'(?<!-)(color: ?)#facc15', r'\1var(--warn, #facc15)', s)
+s = re.sub(r'(?<!-)(color: ?)#38bdf8', r'\1var(--ac, #38bdf8)', s)
+rsub(r'(<div class="skin-tile-name">)<i class="fas fa-globe"[^>]*></i>', r'\1' + LOGO)
+s = re.sub(r'rgba\(157, ?229, ?255', 'rgba(91,143,224', s)
+rsub(r"(const WALLPAPER_GRADIENTS = \[\s*)", r"\1'radial-gradient(900px 500px at 15% 10%, #91b1ee, #5a7edc 70%)',\n                ")
 
-# the desktop's dark panels and orange accent, for the default skin only
-THEME = '''
-    <style id="fluxusTheme">
-        html:not([data-skin]), html[data-skin=""] {
-            --bg0: #08080b; --bg1: #111116; --bg2: #181820; --bg3: #252531; --bg-elevated: #14141b;
-            --bd: #3a3a48; --bd2: #4a4a5a; --tx: #e4e4ec; --tx2: #b4b4c4; --tx3: #8a8a9e;
-            --ac: #f4652a; --ac2: #ff9160;
-            --radius-sm: 4px; --radius-md: 5px; --radius-lg: 8px;
-            --ui: Tahoma, 'Segoe UI', Arial, sans-serif;
-        }
-    </style>'''
-sub('    <style id="skinStyles">', THEME.lstrip('\n') + '\n    <style id="skinStyles">')
+err = Path(__file__).with_name('classic-error.css').read_text(encoding='utf-8')
+start = s.index('<title>Error - ')
+end = s.index('    </style>\n</head>', start) + len('    </style>\n')
+s = s[:end] + "    ${document.documentElement.dataset.skin ? '' : `<style>\n" + err + "</style>`}\n" + s[end:]
+
+css = Path(__file__).with_name('classic.css').read_text(encoding='utf-8').replace('@@LOGO@@', ICON)
+# after GUST's own style sheets, so it wins without !important
+at = s.index('</head>\n\n<body>\n    <noscript>')
+s = s[:at] + '<style id="fluxusTheme">\n' + css + '    </style>\n' + s[at:]
 
 NOTICE = f'''<!doctype html>
 <!--

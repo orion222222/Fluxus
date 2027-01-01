@@ -1,0 +1,133 @@
+/* Fluxus Browser's own look: the browser that came with Windows XP.
+   Only the default skin; GUST's other skins keep theirs. */
+html:not([data-skin]) {
+    --bg0: #ffffff; --bg1: #ece9d8; --bg2: #f6f5ee; --bg3: #ffffff; --bg-elevated: #f6f5ee;
+    --surface: rgba(49, 106, 197, .10); --surface2: #dbe6f8;
+    --bd: #aca899; --bd2: #7f9db9; --tx: #000000; --tx2: #33332c; --tx3: #5f5d52;
+    --ac: #1c56b8; --ac2: #0a3f9c; --ok: #1d7a1d; --warn: #7a5200; --err: #b3241a;
+    --radius-sm: 3px; --radius-md: 3px; --radius-lg: 4px;
+    --shadow-sm: none; --shadow-md: 2px 2px 4px rgba(0, 0, 0, .35);
+    --ui: Tahoma, 'Segoe UI', Arial, sans-serif;
+    --mono: 'Lucida Console', Consolas, monospace;
+    color-scheme: light;
+}
+html:not([data-skin]) body { background: #ece9d8; }
+html:not([data-skin]) ::selection { background: #316ac5; color: #fff; }
+
+/* toolbar, address and links first, tabs right above the page */
+html:not([data-skin]) .navbar { order: 1; gap: 3px; padding: 3px 6px; background: linear-gradient(#f5f4ee, #ece9d8 60%, #e0dcc8); border-bottom: 1px solid #c5c2b2; }
+html:not([data-skin]) .bookmarks-bar-wrap { order: 2; }
+html:not([data-skin]) .titlebar { order: 3; }
+html:not([data-skin]) .app > main { order: 4; }
+html:not([data-skin]) .navbar::after {
+    content: ''; order: 99; width: 42px; align-self: stretch; margin: -3px -6px -3px 3px;
+    background: #000 url("@@LOGO@@") center / 26px no-repeat; border-left: 1px solid #aca899;
+}
+html:not([data-skin]) .nav-btn, html:not([data-skin]) .tool-btn, html:not([data-skin]) .ext-puzzle-btn {
+    width: 30px; height: 30px; border: 1px solid transparent; border-radius: 3px; color: #2f5c9f;
+}
+html:not([data-skin]) :is(.nav-btn, .tool-btn, .ext-puzzle-btn):hover:not(:disabled) { background: linear-gradient(#fff, #e3e0d0); border-color: #cecaba; color: #0a3f9c; }
+html:not([data-skin]) :is(.nav-btn, .tool-btn, .ext-puzzle-btn):active:not(:disabled) { background: #dad6c5; border-color: #aca899; }
+html:not([data-skin]) :is(#devToggle, #codeBtn).active { background: #dbe6f8; color: #0a3f9c; }
+html:not([data-skin]) .nav-pill-group { gap: 3px; }
+html:not([data-skin]) :is(#back, #fwd) {
+    border-radius: 50% !important; border: 1px solid #1f6b1f; color: #fff; opacity: 1;
+    background: radial-gradient(circle at 35% 25%, #b6efa2, #4dbb3c 45%, #23801f) !important;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, .5);
+}
+html:not([data-skin]) #back { width: 32px !important; height: 32px !important; }
+html:not([data-skin]) #fwd { width: 26px !important; height: 26px !important; font-size: 13px; }
+html:not([data-skin]) :is(#back, #fwd):hover:not(:disabled) { filter: brightness(1.1); color: #fff; }
+html:not([data-skin]) :is(#back, #fwd):disabled { background: radial-gradient(circle at 35% 25%, #fbfbf8, #d6d3c6 60%, #b9b5a4) !important; border-color: #aca899; color: #fff; }
+html:not([data-skin]) #reload { color: #23801f; }
+html:not([data-skin]) #stop { color: #b3241a; }
+html:not([data-skin]) #home { color: #b5651d; }
+
+html:not([data-skin]) .omnibox { height: 26px; gap: 6px; padding: 0 2px 0 6px; border: 1px solid #7f9db9; border-radius: 0; background: #fff; }
+html:not([data-skin]) .omnibox:focus-within { border-color: #316ac5; }
+html:not([data-skin]) .url-input { font-size: 12px; }
+html:not([data-skin]) .omni-btn { width: 22px; height: 20px; border-radius: 2px; font-size: 12px; }
+html:not([data-skin]) .omni-btn.go { background: linear-gradient(#8fd97c, #2f9a2a); border: 1px solid #1f6b1f; color: #fff; }
+html:not([data-skin]) :is(.tool-toggle, .status-pill) { height: 24px; border-radius: 3px; padding: 0 8px; font-size: 11px; }
+html:not([data-skin]) .tool-toggle.on { background: #eef8ea; border-color: #7fb573; }
+html:not([data-skin]) .status-pill { background: transparent; border-color: transparent; }
+html:not([data-skin]) .status-dot.idle { background: #3fae35; }
+
+html:not([data-skin]) .bookmarks-bar { padding: 2px 8px; gap: 2px; background: #ece9d8; border-bottom-color: #c5c2b2; }
+html:not([data-skin]) .bookmark { padding: 3px 22px 3px 6px; border-color: transparent !important; border-radius: 3px; font-size: 11px; color: #000; }
+html:not([data-skin]) .bookmark:hover { border-color: #cecaba !important; background: #f8f7f1; }
+html:not([data-skin]) .bookmarks-toggle { width: 22px; height: 22px; border-radius: 3px; font-size: 11px; }
+
+html:not([data-skin]) .titlebar { padding: 4px 6px 0; gap: 8px; background: #ece9d8; border-bottom: 1px solid #919b9c; }
+html:not([data-skin]) .tab-strip-wrapper { align-items: flex-end; }
+html:not([data-skin]) .tab { height: 24px; margin-left: 0; border: 1px solid #919b9c; border-bottom: 0; border-radius: 3px 3px 0 0; background: linear-gradient(#fff, #ecebe3 70%, #d8d5c6); color: #000; }
+html:not([data-skin]) .tab:hover:not(.active) { background: linear-gradient(#fff, #f6f5ee); border-color: #919b9c; box-shadow: inset 0 2px 0 #ffc73c; }
+html:not([data-skin]) .tab.active { background: #fff; border-color: #919b9c; box-shadow: inset 0 3px 0 #e68b2c; }
+html:not([data-skin]) .tab-title { font-size: 11px; }
+html:not([data-skin]) .tab-add { width: 22px; height: 20px; border: 1px solid #aca899; border-radius: 3px; background: #f6f5ee; color: #33332c; font-size: 10px; }
+html:not([data-skin]) main { padding: 0; gap: 0; }
+html:not([data-skin]) .view { background: #fff; border: 0; border-radius: 0; }
+
+/* start page */
+html:not([data-skin]) .newtab { background: #5a7edc; }
+html:not([data-skin]) #newtab .nt-bg { opacity: 1; filter: none; }
+html:not([data-skin]) #newtab .nt-overlay { background: linear-gradient(#00309c 0 62px, #f5b36b 62px 64px, transparent 64px calc(100% - 64px), #f5b36b calc(100% - 64px) calc(100% - 62px), #00309c calc(100% - 62px)); }
+html:not([data-skin]) .nt-header { height: 62px; padding: 0 24px; }
+html:not([data-skin]) :is(.nt-time, .nt-date) { color: #fff; font-size: 14px; font-weight: 400; }
+html:not([data-skin]) #ntTimeIcon { color: #ffd76a !important; }
+html:not([data-skin]) .nt-brand { color: #fff; font: italic 700 56px 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; text-shadow: 2px 2px 3px rgba(0, 20, 90, .6); }
+html:not([data-skin]) .nt-brand > span:not(.gust-badge-anim) { letter-spacing: -1px !important; }
+html:not([data-skin]) .nt-brand .gust-badge-anim { color: #ffb15c !important; background: none !important; border: 0 !important; font: italic 700 26px 'Franklin Gothic Medium', Arial, sans-serif !important; }
+html:not([data-skin]) .nt-search { width: min(560px, 100%); gap: 4px; margin-top: 30px; }
+html:not([data-skin]) .nt-search input { height: 26px; border: 1px solid #7f9db9; border-radius: 0; background: #fff; padding: 0 6px; font-size: 12px; }
+html:not([data-skin]) .nt-search input:focus { background: #fff; border-color: #00309c; }
+html:not([data-skin]) :is(.nt-search-engine, .nt-search > button) { height: 26px; margin: 0; padding: 0 10px; border: 1px solid #003c74; border-radius: 3px; background: linear-gradient(#fff, #ecebe5 86%, #d6d0c5); color: #000; font-size: 11px; font-weight: 400; }
+html:not([data-skin]) :is(.nt-search-engine, .nt-search > button):hover { background: linear-gradient(#fff, #f5f4ee); box-shadow: inset 0 0 0 1px #f8b330; }
+html:not([data-skin]) .nt-engine-dropdown { border-radius: 0; background: #fff; }
+html:not([data-skin]) .nt-engine-dropdown button { height: 24px; padding: 0 10px; border-radius: 0; background: #fff; color: #000; font-weight: 400; font-size: 11px; }
+html:not([data-skin]) .nt-engine-dropdown button:hover { background: #316ac5; color: #fff; }
+html:not([data-skin]) .nt-fav-box { border-radius: 4px; background: rgba(255, 255, 255, .92); border-color: #00309c; }
+html:not([data-skin]) .nt-favorites :is(.nt-fav-label, .nt-fav-wrapper > span) { color: #fff; }
+html:not([data-skin]) .nt-wallpaper-btn { bottom: 14px !important; width: 34px; height: 34px; border-radius: 4px; background: #3c6ad0; border: 1px solid #8fb0f5; color: #fff; }
+html:not([data-skin]) #ntWallpaperBtn { left: 20px !important; }
+html:not([data-skin]) #ntGithubBtn { left: 62px !important; }
+html:not([data-skin]) #gustCredit { bottom: 22px !important; color: #fff !important; font-size: 12px !important; font-weight: 400 !important; text-shadow: none !important; }
+
+/* settings: GUST paints these dark inline */
+html:not([data-skin]) :is(#settingsPage, #extStorePage) > .nt-bg { background: #fff !important; }
+html:not([data-skin]) :is(#settingsPage, #extStorePage) > .nt-overlay { background: #fff !important; }
+html:not([data-skin]) #settingsPage [style*="width:200px; min-width:200px"] { background: linear-gradient(#7ba2e7, #6375d6) !important; border-right: 0 !important; padding: 12px 0 !important; backdrop-filter: none !important; }
+html:not([data-skin]) .settings-nav-item, html:not([data-skin]) .settings-nav-item i { color: #fff; }
+html:not([data-skin]) .settings-nav-item { border-radius: 3px; font-size: 12px; }
+html:not([data-skin]) .settings-nav-item:hover { background: rgba(255, 255, 255, .2); }
+html:not([data-skin]) .settings-nav-item.active, html:not([data-skin]) .settings-nav-item.active i { color: #0c327d; }
+html:not([data-skin]) .settings-nav-item.active { background: #fff; }
+html:not([data-skin]) .settings-card { background: #f6f5ee; border-color: #d0d0bf; border-radius: 4px; }
+html:not([data-skin]) .settings-card-head { background: linear-gradient(90deg, #fff, #c6d3f7); color: #215dc6; border-bottom-color: #d0d0bf; }
+html:not([data-skin]) .settings-input { background: #fff; border-color: #7f9db9; border-radius: 0; color: #000; }
+
+/* menus and dialogs */
+html:not([data-skin]) .context-menu { background: #fff; border-color: #aca899; border-radius: 0; }
+html:not([data-skin]) :is(.site-info-box, .bookmark-modal-content, .find-bar, .gl-panel) { background: #ece9d8; border-radius: 4px; }
+html:not([data-skin]) .overlay { background: rgba(236, 233, 216, .92); color: #000; }
+
+.fluxus-logo { display: inline-block; width: 1em; height: 1em; background: url("@@LOGO@@") center / contain no-repeat; vertical-align: -.12em; }
+.tab-icon .fluxus-logo { width: 16px; height: 16px; }
+.nt-brand .fluxus-logo { width: 84px; height: 84px; flex: none; }
+
+/* small pieces that assume a dark page */
+html:not([data-skin]) :is(.gl-btn, .wisp-mini-btn, .bookmark-modal-btn, .settings-btn-primary).primary { color: #fff; }
+html:not([data-skin]) .wisp-tut-body code { color: #0a3f9c; background: #e6ecf8; }
+html:not([data-skin]) .gxk-play-status.experimental { color: var(--warn); }
+html:not([data-skin]) .gl-tab, html:not([data-skin]) .gl-btn, html:not([data-skin]) .skin-tile { border-radius: 3px; }
+html:not([data-skin]) .nt-fav-add { border-color: rgba(255, 255, 255, .6); border-radius: 4px; color: #fff; }
+.skin-prev.sk-default { background: #ece9d8; }
+.sk-default .sp-tabs { background: #ece9d8; }
+.sk-default .sp-tab { background: #fff; border: 1px solid #919b9c; border-top: 2px solid #e68b2c; border-radius: 2px 2px 0 0; }
+.sk-default .sp-tab.sp-inactive { background: #e3e0d0; border-top: 1px solid #919b9c; }
+.sk-default .sp-bar { background: #ece9d8; border-color: #c5c2b2; }
+.sk-default .sp-dot { background: #4dbb3c; }
+.sk-default .sp-omni { background: #fff; border: 1px solid #7f9db9; border-radius: 0; }
+.sk-default .sp-body { background: #5a7edc; }
+html:not([data-skin]) #tutorialNext { color: #fff !important; border-radius: 3px !important; }
+html:not([data-skin]) #gxEasy { display: none; } /* Opera GX's drawer waits off screen and its shadow shows */

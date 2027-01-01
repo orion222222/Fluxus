@@ -68,6 +68,8 @@ body{
 
 /* icons: every <use> box defaults to 16px, rules below override */
 svg{width:16px; height:16px; flex:none}
+.ico-img{width:16px; height:16px; flex:none; object-fit:cover; border-radius:2px}
+:is(.win-bar .wi,.task .ti,#start .mi .g,.icon .g,#althud .g)>.ico-img{width:100%; height:100%}
 #sprite{position:absolute!important; width:0!important; height:0!important; overflow:hidden}
 .btn svg{width:13px; height:13px}
 .badge svg{width:11px; height:11px}
@@ -1404,6 +1406,8 @@ body[data-wall="wp"] #scrim{opacity:1;
         date: '2027 \u00b7 browser',
         items: [
           ['new', 'Fluxus Browser opens real websites in a window, with tabs, bookmarks, history, ad blocking and extensions. It is built on GUST by Nautilus Labs and sends pages through a public WISP relay, which you can change in its settings. A web address typed into Run\u2026 opens there too.'],
+          ['new', 'The browser wears the classic look of the one that came with Windows XP, with the FluxusXP flag as its logo.'],
+          ['fix', 'A game shows its own logo in the title bar, the taskbar, the Start menu, Run\u2026 and its browser tab, in place of the gamepad.'],
           ['new', 'Fluxus AI is a separate chat window. It starts on a free service and takes your own key for Groq, OpenRouter and others.']
         ]
       },
@@ -3232,7 +3236,16 @@ body[data-wall="wp"] #scrim{opacity:1;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ico = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+/* an icon is a sprite name, or the address of a picture (a game's logo, the browser's mark) */
+const ico = (id, cls = '') => (/[./:]/.test(id)
+  ? `<img class="ico-img ${cls}" src="${esc(id)}" alt="" onerror="this.outerHTML=ico('game')">`
+  : `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`);
+const XP_LOGO = 'fluxusxp-logo.png';
+/* a game's own logo, by entry or by title; the gamepad only when no stash has a picture */
+const gameLogo = (g) => {
+  const e = g && typeof g === 'object' ? g : CAT.map.get(normKey(g || ''));
+  return (e && e.cover) || 'game';
+};
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
@@ -4081,14 +4094,14 @@ document.addEventListener('keydown', (e) => {
    ============================================================ */
 const APP_ICON = {
   steam: 'steam', files: 'files', store: 'store', bin: 'bin', cp: 'cp',
-  media: 'music', fmhy: 'wiki', tools: 'tools', browser: 'globe', run: 'run', cmd: 'run', game: 'game', stash: 'folder',
+  media: 'music', fmhy: 'wiki', tools: 'tools', browser: XP_LOGO, run: 'run', cmd: 'run', game: 'game', stash: 'folder',
   wall: 'palette', notepad: 'doc', youtube: 'play', ai: 'ai'
 };
 
 function iconOf(it) {
   if (it.kind === 'app') return APP_ICON[it.app] || 'doc';
   if (it.kind === 'stash') return 'folder';
-  if (it.kind === 'game') return 'game';
+  if (it.kind === 'game') return gameLogo(it.cover ? it : it.name);
   if (it.kind === 'tool') return 'tools';
   if (it.kind === 'browser') return 'globe';
   if (it.kind === 'wiki') return 'wiki';
@@ -4243,7 +4256,7 @@ function renderStart() {
   const right = [
     ['Game Stashes', 'folder', () => openApp('files')],
     ['Tools', 'tools', () => openApp('store', 'tools')],
-    ['Fluxus Browser', 'globe', () => openApp('browser')],
+    ['Fluxus Browser', XP_LOGO, () => openApp('browser')],
     ['Fluxus AI', 'ai', () => openApp('ai')],
     ['Browsers', 'globe', () => openApp('store', 'browsers')],
     ['FMHY', 'wiki', () => openApp('fmhy')],
@@ -4266,7 +4279,7 @@ function renderStart() {
         ${startItem('Fluxus Store', 'tools, browsers, wiki, media', 'store', () => openApp('store'), true)}
         ${startItem('My Files', CONFIG.stashes.length + ' stashes', 'files', () => openApp('files'), true)}
         <div class="sep"></div>
-        ${recent.length ? recent.map((g) => startItem(g.title, g.stashIds.map(stashName).slice(0, 2).join(' · '), 'game', () => openGameEntry(g))).join('')
+        ${recent.length ? recent.map((g) => startItem(g.title, g.stashIds.map(stashName).slice(0, 2).join(' · '), gameLogo(g), () => openGameEntry(g))).join('')
           : `<div class="mi" style="color:#6E6E82">Recently played games land here.</div>`}
       </div>
       <div class="r">
@@ -4379,7 +4392,7 @@ function runSuggestions(q) {
   const out = [];
   const apps = [['steam', 'Steam', 'steam'], ['files', 'My Files', 'files'], ['store', 'Fluxus Store', 'store'],
     ['notepad', 'Notepad', 'doc'], ['media', 'Media Player', 'music'], ['youtube', 'FluxTube', 'play'], ['fmhy', 'FMHY', 'wiki'],
-    ['browser', 'Fluxus Browser', 'globe'], ['ai', 'Fluxus AI', 'ai'],
+    ['browser', 'Fluxus Browser', XP_LOGO], ['ai', 'Fluxus AI', 'ai'],
     ['wall', 'Wallpaper Engine', 'palette'], ['cp', 'Control Panel', 'cp'], ['bin', 'Recycle Bin', 'bin'], ['cmd', 'Command Prompt', 'run']];
   apps.filter(([id, n]) => normKey(n).indexOf(k) > -1 || normKey(id).indexOf(k) === 0)
     .forEach(([id, n, icon]) => out.push({
@@ -4389,7 +4402,7 @@ function runSuggestions(q) {
   CONFIG.stashes.filter((x) => normKey(x.name).indexOf(k) > -1).slice(0, 3)
     .forEach((x) => out.push({ label: x.name, hint: 'stash', icon: 'folder', run: () => openApp('files', x.id) }));
   CAT.list.filter((g) => normKey(g.title).indexOf(k) > -1).slice(0, 7)
-    .forEach((g) => out.push({ label: g.title, hint: 'game', icon: 'game', run: () => openGameEntry(g) }));
+    .forEach((g) => out.push({ label: g.title, hint: 'game', icon: gameLogo(g), run: () => openGameEntry(g) }));
   ST.collections.filter((c) => normKey(c.name).indexOf(k) > -1).slice(0, 3)
     .forEach((c) => out.push({ label: c.name, hint: 'collection', icon: 'folder', run: () => openApp('steam', 'lib') }));
   return out.slice(0, 10);
@@ -4849,7 +4862,7 @@ function openApp(id, arg) {
     notepad: { title: 'Notepad', icon: 'doc', w: 720, h: 480, build: buildNotepad },
     wall: { title: 'Wallpaper Engine', icon: 'palette', w: 1000, h: 620, build: buildWall },
     youtube: { title: 'FluxTube', icon: 'play', w: Math.min(1100, innerWidth - 60), h: Math.min(720, innerHeight - 80), build: buildYouTube },
-    browser: { title: 'Fluxus Browser', icon: 'globe', w: Math.min(1100, innerWidth - 60), h: Math.min(720, innerHeight - 80), build: buildBrowser },
+    browser: { title: 'Fluxus Browser', icon: XP_LOGO, w: Math.min(1100, innerWidth - 60), h: Math.min(720, innerHeight - 80), build: buildBrowser },
     ai: { title: 'Fluxus AI', icon: 'ai', w: Math.min(560, innerWidth - 40), h: Math.min(660, innerHeight - 80), build: buildAI }
   }[id];
   if (!def) return;
@@ -5011,6 +5024,11 @@ async function openGameTab(src, title) {
   if (!tab) return;
   const doc = tab.document;
   doc.title = PREF.cloakTitle || title || 'Game';
+  const logo = gameLogo(title);
+  const mark = doc.createElement('link');
+  mark.rel = 'icon';
+  mark.href = PREF.cloakIcon ? BLANK_ICON : logo === 'game' ? currentIcon() : logo;
+  doc.head.appendChild(mark);
   doc.body.style.cssText = 'margin:0;background:#000;overflow:hidden';
   const note = doc.createElement('p');
   note.textContent = 'Loading…';
@@ -5042,7 +5060,7 @@ function openGame(src, title, entry) {
   if (title && CAT.map.has(normKey(title))) pushRecent(normKey(title));
   const sources = entry ? entry.sources : [src];
   const win = WM.open({
-    id, title: (title || 'Game') + ' — Steam', icon: 'game', w: Math.min(1180, innerWidth - 60), h: Math.min(760, innerHeight - 80),
+    id, title: (title || 'Game') + ' — Steam', icon: gameLogo(entry || title), w: Math.min(1180, innerWidth - 60), h: Math.min(760, innerHeight - 80),
     body: `<div class="pl">
       <div class="pl-bar">
         <span class="badge green">${esc(src.stashName || stashName(src.stash))}</span>
