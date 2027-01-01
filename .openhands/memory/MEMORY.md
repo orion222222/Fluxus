@@ -50,3 +50,5 @@
 - `gameCtx(g)` is the one card menu — bind it to every card surface (`[data-azg]`, `[data-tile]`, `[data-card]`), not just My Files.
 - Version + changelog live in `CONFIG` (`version`, `changelog[]` with `['new'|'fix', text]`); About and `cmd ver` must read `CONFIG.version`.
 - CP markup: sections render into `#wins .cp-main`; nav is a `nowrap` scroll row. Files toolbar sort is `#exSort`. Pins are `ST.pinned`.
+- GIF writer (`wpLzw` in `index.html`): the code width must follow the *decoder's* table — `width = min s with (clear+1+emitted) < 1<<s`, reset `emitted` on every clear. Growing it from the encoder's own dict count shifts every later code. GCE is 9 bytes (`21 F9 04 04 dlo dhi 00 00`).
+- Wallpapers: `WP.items` metadata in localStorage, blobs in IndexedDB `oxp-wallpapers` store `files` (keyPath id, record {id, blob}); `ST.wall = 'wp:<id>'`, layer `#wp` under `#desk`. `wpWipeAll()` must be called from every wipe path.
