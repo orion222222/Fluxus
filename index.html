@@ -1974,6 +1974,18 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
         ]
       },
       {
+        version: 'v1.8.1 \u2014 ports that start',
+        date: '2027 \u00b7 ports',
+        items: [
+          ['fix', 'Ports that carry their own base address start again: 20 Minutes Till Dawn, Bendy, Bloons TD 6 and Digital Logic Simulator stopped with \u201cInvalid URL\u201d. The player now repairs the page address for every port, not only for those without a base.'],
+          ['fix', 'Files over jsDelivr\u2019s 20 MB limit come from a second host, which brings back Arco, Pawshot, Shrimpio, TCG Card Shop Simulator, Bat to Bed and Bat to the Heavens.'],
+          ['fix', 'Clover Pit, Rounds, Windowkill, Block Blast and Super Meat Boy each had a fault in their own page. The player patches it on the way in.'],
+          ['fix', 'Psychopomp, Portal and Super Mario Galaxy need shared memory, so they open in a tab of their own that is served with the isolation headers a browser asks for.'],
+          ['fix', 'Balatro is now a build that plays as it is, in place of one that asked for your copy of the game. GTA Vice City moved to a live copy, because its old host deleted the game data. Five Nights at Wario\u2019s is gone: its repo holds a converter, not a game.'],
+          ['fix', 'The thin strip with a stray \u201c>\u201d above the desktop is gone.']
+        ]
+      },
+      {
         version: 'v1.8.0 \u2014 welcome',
         date: '2027 \u00b7 welcome',
         items: [
@@ -2898,7 +2910,7 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
         name: 'Community ports',
         art: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/content-warning.jpg',
         tag: 'github \u00b7 single file',
-        desc: 'Ninety-four ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the stash by porter or re-sort it.',
+        desc: 'Ninety-three ports off the web-port catalog, every one a single HTML file, each credited to the person who ported it. Cut the stash by porter or re-sort it.',
         loader: 'list',
         games: [
 {
@@ -2962,7 +2974,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'A turn-based western where every shot is a decision.',
             url: 'https://cdn.jsdelivr.net/gh/degloved-net/arco@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/arco.jpg',
-            size: '100.1 MB'
+            size: '100.1 MB',
+            big: ['game.love']
           },
 {
             id: 'bad-piggies',
@@ -2976,11 +2989,11 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
 {
             id: 'balatro',
             name: 'Balatro',
-            author: 'W0W53R',
+            author: 'daknux',
             desc: 'Poker roguelike: build a deck that breaks the rules.',
-            url: 'https://cdn.jsdelivr.net/gh/W0W53R/web-balatro@main/index.html',
+            url: 'https://cdn.jsdelivr.net/gh/daknux/html@main/165-fx.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/balatro.jpg',
-            size: '4.3 MB'
+            size: '12 MB'
           },
 {
             id: 'baldi-balds-the-universe',
@@ -2998,7 +3011,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'A little bat with a little list of things to do before dawn.',
             url: 'https://cdn.jsdelivr.net/gh/gays-studio/BatToBed-DEMO-webport@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/bat-to-bed.jpg',
-            size: '49.5 MB'
+            size: '49.5 MB',
+            big: ['index.side.wasm'], lfs: ['index.pck']
           },
 {
             id: 'bat-to-the-heavens',
@@ -3007,7 +3021,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'A bat, a climb, and a lot of gravity.',
             url: 'https://cdn.jsdelivr.net/gh/gays-studio/bat-to-the-heavens@master/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/bat-to-the-heavens.jpg',
-            size: '5 KB'
+            size: '5 KB',
+            big: ['index.wasm'], lfs: ['index.pck']
           },
 {
             id: 'before-close',
@@ -3044,7 +3059,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'Drag blocks into a grid until the lines clear.',
             url: 'https://cdn.jsdelivr.net/gh/dudeluther/bb-port@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/block-blast.jpg',
-            size: '74.9 MB'
+            size: '74.9 MB',
+            patch: [['target.origin !== location.origin', 'target.origin !== self.origin']]
           },
 {
             id: 'bloons-td-6',
@@ -3098,7 +3114,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'Pull the lever, stack the debt, keep the cat alive.',
             url: 'https://cdn.jsdelivr.net/gh/web-ports/clover-pit@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/clover-pit.jpg',
-            size: '91.7 MB'
+            size: '91.7 MB',
+            patch: [[/\}\);\s*document\.body\.appendChild\(script\);/, 'document.body.appendChild(script); loadingText.remove(); })();']]
           },
 {
             id: 'content-warning',
@@ -3220,15 +3237,6 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             size: '164.4 MB'
           },
 {
-            id: 'five-nights-at-warios',
-            name: 'Five Nights at Wario\'s',
-            author: 'thatmilkdude',
-            desc: 'Wario takes the night shift.',
-            url: 'https://cdn.jsdelivr.net/gh/IordBeerus/Five-Nights-at-Wario-s-Port@main/src/shell.html',
-            cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/five-nights-at-warios.jpg',
-            size: '2 KB'
-          },
-{
             id: 'fnash2',
             name: 'Five Nights at Shrek’s Hotel 2',
             author: 'Eric Larpman',
@@ -3304,11 +3312,11 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
 {
             id: 'gta-vice-city',
             name: 'GTA Vice City',
-            author: 'Lolendor',
+            author: 'breadbb and 98corbins',
             desc: 'The 2002 city recompiled from its own executable, so it runs in a tab.',
-            url: 'https://cdn.jsdelivr.net/gh/Lolendor/reVCDOS@main/dist/index.html',
+            url: 'https://truffled.lol/games/vicecity/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/gta-vice-city.jpg',
-            size: '9.6 MB'
+            size: '808 MB'
           },
 {
             id: 'hayai',
@@ -3436,7 +3444,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'The cat-led FNAF fangame, in a tab.',
             url: 'https://cdn.jsdelivr.net/gh/IordBeerus/Pawshot-mod-port@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/pawshot.jpg',
-            size: '9 KB'
+            size: '9 KB',
+            big: ['WebGL Build.data.unityweb']
           },
 {
             id: 'peaks-of-yore',
@@ -3481,7 +3490,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'Test chamber after test chamber.',
             url: 'https://cdn.jsdelivr.net/gh/AlexBoops/portal-1-port@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/portal.jpg',
-            size: '27 KB'
+            size: '27 KB',
+            threads: true, isolate: true
           },
 {
             id: 'psychopomp',
@@ -3490,7 +3500,9 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'Walk a black-and-white nightmare and draw the monsters yourself.',
             url: 'https://cdn.jsdelivr.net/gh/z4laxis/PsychopompWebport@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/psychopomp.jpg',
-            size: '236 MB'
+            size: '236 MB',
+            threads: true, isolate: true,
+            big: ['index.wasm']
           },
 {
             id: 'pvz-fusion',
@@ -3526,7 +3538,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'Two players, one gun, one card that breaks it.',
             url: 'https://cdn.jsdelivr.net/gh/Nawsif/host@main/ROUNDS/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/rounds.jpg',
-            size: '8 KB'
+            size: '8 KB',
+            patch: [['nawsif/host@main/rounds/', 'Nawsif/host@main/ROUNDS/']]
           },
 {
             id: 'schedule-1',
@@ -3553,7 +3566,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'The abyss, one shrimp, and things with too many teeth.',
             url: 'https://cdn.jsdelivr.net/gh/goodmeals/shrimpio@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/shrimpio.jpg',
-            size: '60.3 MB'
+            size: '60.3 MB',
+            big: ['shrimpiobog.wasm', 'shrimpiobog.data']
           },
 {
             id: 'slay-the-spire',
@@ -3625,7 +3639,9 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'Gravity-bending platforming in the browser.',
             url: 'https://cdn.jsdelivr.net/gh/T4ctica1YT/SMGwebport@main/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/super-mario-galaxy.jpg',
-            size: '9 KB'
+            size: '9 KB',
+            threads: true, isolate: true,
+            big: ['movies-000.data']
           },
 {
             id: 'super-meat-boy',
@@ -3652,7 +3668,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'Stock the shelves, crack the packs.',
             url: 'https://cdn.jsdelivr.net/gh/IordBeerus/TGC-CARD-GAME@main/docs/index.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/tcg-card-shop-simulator.jpg',
-            size: '14 KB'
+            size: '14 KB',
+            big: ['WebGLBuild.wasm.unityweb']
           },
 {
             id: 'the-binding-of-isaac-repentance',
@@ -3724,7 +3741,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
             desc: 'A shooter that lives in its own window.',
             url: 'https://cdn.jsdelivr.net/gh/spawndotenter/windowkill-webport@main/SinglefileWindowkill.html',
             cover: 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/covers/gameports/windowkill.jpg',
-            size: '6 KB'
+            size: '6 KB',
+            patch: [['https://spawndotenter.github.io/windowkill-webport/', 'https://cdn.jsdelivr.net/gh/spawndotenter/windowkill-webport@main/']]
           },
 {
             id: 'wobbledogs',
@@ -4225,7 +4243,7 @@ function ingest(stash, games) {
     }
     if (!entry.cover && g.cover) entry.cover = g.cover;
     if (entry.stashIds.indexOf(stash.id) < 0) entry.stashIds.push(stash.id);
-    entry.sources.push({ stash: stash.id, stashName: stash.name, id: g.id, url: g.url, alt: g.alt || '', cover: g.cover || '', desc: g.desc || '', author: g.author || '', threads: !!g.threads });
+    entry.sources.push({ stash: stash.id, stashName: stash.name, id: g.id, url: g.url, alt: g.alt || '', cover: g.cover || '', desc: g.desc || '', author: g.author || '', threads: !!g.threads, isolate: !!g.isolate });
     CAT.sources += 1;
   }
   CAT.total = CAT.list.length;
@@ -4321,15 +4339,87 @@ async function readCapped(res, cap) {
   return new Blob(parts).text();
 }
 
-function injectBase(html, url) {
-  const dir = url.replace(/[^/]*$/, '');
+/* runs inside the port's own document before any of its scripts. It is injected
+   as source text, so it can only use its arguments and the page it lands in.
+   big: files in this port that jsDelivr refuses because they are over 20 MB
+   lfs: files the port keeps in Git LFS, where the CDNs only see a pointer */
+function portShim(addr, big, lfs) {
   /* a srcdoc document reports about:srcdoc as its address, which makes
-     new URL(relative, document.URL) throw — unity's loader does exactly that,
-     so the real port address is put back before any port script runs */
-  const tag = '<base href="' + dir + '">'
-    + '<script>try{var _u=' + JSON.stringify(url) + ';'
-    + 'Object.defineProperty(document,"URL",{get:function(){return _u},configurable:true});'
-    + 'Object.defineProperty(document,"documentURI",{get:function(){return _u},configurable:true})}catch(e){}<\/script>';
+     new URL(relative, document.URL) throw — unity's loader does exactly that */
+  for (const k of ['URL', 'documentURI']) {
+    try { Object.defineProperty(document, k, { get: () => addr, configurable: true }); } catch (e) { /* keep the real one */ }
+  }
+  /* location cannot be replaced, so new URL(relative, location.href) needs its
+     base swapped instead */
+  const NativeURL = window.URL;
+  window.URL = new Proxy(NativeURL, {
+    construct(T, args, self) {
+      if (args.length > 1 && /^about:/.test(String(args[1]))) args = [args[0], document.baseURI];
+      return Reflect.construct(T, args, self);
+    }
+  });
+  /* the same file on raw.githack.com, which has no 20 MB limit */
+  const among = (u, list) => list.some((f) => decodeURI(u.split(/[?#]/)[0]).endsWith('/' + f));
+  const twin = (u) => {
+    const m = /^https:\/\/(?:cdn|fastly)\.jsdelivr\.net\/gh\/([^/]+)\/([^/@]+)(?:@([^/]+))?\/(.+)$/i.exec(u);
+    return m ? (among(u, lfs) ? 'https://media.githubusercontent.com/media/' : 'https://raw.githack.com/') + m[1] + '/' + m[2] + '/' + (m[3] && m[3] !== 'latest' ? m[3] : 'HEAD') + '/' + m[4] : '';
+  };
+  const full = (u) => { try { return new URL(String(u), document.baseURI).href; } catch (e) { return ''; } };
+  const refused = new Set();
+  const isBig = (u) => among(u, big) || among(u, lfs) || refused.has(u);
+  const nativeFetch = window.fetch;
+  window.fetch = async function (input, init) {
+    const isUrl = typeof input === 'string' || input instanceof URL;
+    const u = full(isUrl ? input : input && input.url);
+    const other = twin(u);
+    if (isUrl && other && isBig(u)) return nativeFetch.call(window, other, init);
+    const res = await nativeFetch.call(window, input, init);
+    if (!isUrl || !other || res.status !== 403) return res;
+    refused.add(u);
+    return nativeFetch.call(window, other, init).catch(() => res);
+  };
+  const nativeOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+    const u = full(url);
+    return nativeOpen.call(this, method, isBig(u) && twin(u) || url, ...rest);
+  };
+  /* ports cache their download before they start; a cache that is full or fails
+     must not stop the game it was caching */
+  if (window.Cache) {
+    const nativePut = Cache.prototype.put;
+    Cache.prototype.put = function (...args) {
+      return nativePut.apply(this, args).catch((e) => {
+        console.warn('Not cached: ' + (e && e.message));
+      });
+    };
+  }
+  /* a worker script has to be same-origin, and a port's never is */
+  if (window.Worker) {
+    const NativeWorker = window.Worker;
+    window.Worker = class extends NativeWorker {
+      constructor(url, opt) {
+        const u = full(url);
+        if (/^https?:/.test(u) && new URL(u).origin !== location.origin) {
+          const src = opt && opt.type === 'module' ? 'import ' + JSON.stringify(u) : 'importScripts(' + JSON.stringify(u) + ')';
+          super(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })), opt);
+        } else super(url, opt);
+      }
+    };
+  }
+}
+
+/* catalogue entries whose page needs a repair: url -> { big, lfs, patch } */
+const PORT_FIX = new Map(CONFIG.stashes.flatMap((s) => s.games || [])
+  .filter((g) => g.big || g.lfs || g.patch).map((g) => [g.url, g]));
+
+function injectBase(html, url, keepGoodBase) {
+  const fix = PORT_FIX.get(url) || {};
+  /* a patch whose text is gone was repaired upstream, and then does nothing */
+  (fix.patch || []).forEach(([from, to]) => { html = html.replace(from, () => to); });
+  const dir = url.replace(/[^/]*$/, '');
+  const js = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
+  const shim = (addr) => '<script>(' + portShim + ')(' + js(addr) + ',' + js(fix.big || []) + ',' + js(fix.lfs || []) + ')<\/script>';
+  const tag = '<base href="' + dir + '">' + shim(url);
   const have = /<base\s[^>]*href\s*=\s*["']([^"']*)["'][^>]*>/i.exec(html);
   if (have) {
     const href = have[1].trim();
@@ -4338,11 +4428,34 @@ function injectBase(html, url) {
     /* a relative base resolves against the app, not the port, in a srcdoc
        document; a jsDelivr base is dead once the file comes from a mirror */
     const stale = !abs || (/(^|\.)jsdelivr\.net$/i.test(abs.host) && abs.host !== new URL(url).host);
-    return stale ? html.replace(have[0], tag) : html;
+    if (!stale && keepGoodBase && !PORT_FIX.has(url)) return html;
+    /* a port that names its own base still needs the shim */
+    return html.replace(have[0], () => stale ? tag : '<base href="' + abs.href + '">' + shim(new URL(url.split('/').pop(), abs).href));
   }
   if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, (m) => m + tag);
   if (/<html[^>]*>/i.test(html)) return html.replace(/<html[^>]*>/i, (m) => m + tag);
   return tag + html;
+}
+
+/* A shared-memory port that no host serves with isolation headers opens in
+   port.html, our own page that has them (see _headers). Isolation cuts that page
+   off from this one, so the prepared document is passed through the cache. */
+const ISO_CACHE = 'oxp-port';
+function openIsolated(src) {
+  const id = String(Date.now());
+  const w = window.open('port.html#' + id, '_blank', 'noopener');
+  (async () => {
+    let html = '';
+    try {
+      const res = await fetch(src.url, { mode: 'cors' });
+      if (res.ok) html = injectBase(await res.text(), src.url);
+    } catch (e) { /* port.html says so */ }
+    try {
+      await caches.delete(ISO_CACHE);
+      await (await caches.open(ISO_CACHE)).put('port-doc-' + id, new Response(html));
+    } catch (e) { balloon('Steam', 'This port needs browser storage, which is blocked here.'); }
+  })();
+  return w;
 }
 
 async function mountFrame(frame, url) {
@@ -4371,8 +4484,9 @@ async function mountFrame(frame, url) {
     const body = await readCapped(res, SHELL_MAX);
     if (!body) return direct(false);
     if (!/<(html|body|script|div)/i.test(body)) return direct(false);
-    const fixed = injectBase(body, url);
-    if (ct.indexOf('text/html') === 0 && fixed === body) return direct(false);
+    const framable = ct.indexOf('text/html') === 0;
+    const fixed = injectBase(body, url, framable);
+    if (framable && fixed === body) return direct(false);
     frame.srcdoc = fixed;
     return 'shell';
   } catch (e) {
@@ -5677,6 +5791,7 @@ function blankTab() {
    source. The tab gets the same frame shell the player window uses instead. */
 async function openGameTab(src, title) {
   /* shared memory needs the game itself at top level, never in a frame */
+  if (src.isolate) { openIsolated(src); return; }
   if (src.threads) { window.open(src.url, '_blank', 'noopener'); return; }
   const tab = blankTab();
   if (!tab) return;
@@ -5755,6 +5870,7 @@ function openGame(src, title, entry) {
   /* a shared-memory build only gets crossOriginIsolated in a top-level window,
      so those ports are handed to their own window instead of being framed */
   const popOut = (s) => {
+    if (s.isolate) { openIsolated(s); return true; }
     let w = null;
     try { w = window.open(s.url, 'port-' + slug(hostOf(s.url) + s.url), 'popup=1,width=1280,height=800,left=60,top=40'); } catch (e) { w = null; }
     if (w) { try { w.opener = null; } catch (e) { /* severed by COOP */ } }
@@ -5766,7 +5882,7 @@ function openGame(src, title, entry) {
     hand.innerHTML = `<div class="hand-in">
       <span class="hand-i">${ico('run')}</span>
       <h3>This port runs threaded</h3>
-      <p>It is a WebAssembly build that asks for shared memory, and a browser only grants that to a page in its own top-level window — never to a frame inside an app. The game is opening in a window of its own, where ${esc(hostOf(s.url))} serves it with the isolation headers it needs.</p>
+      <p>It is a WebAssembly build that asks for shared memory, and a browser only grants that to a page in its own top-level window — never to a frame inside an app. The game is opening in a window of its own, where ${s.isolate ? 'it gets' : esc(hostOf(s.url)) + ' serves it with'} the isolation headers it needs.</p>
       <div class="hand-a">
         <button class="btn primary" data-hand-open>${ico('play')} Open the game</button>
         <button class="btn" data-hand-tab>${ico('globe')} Open in a tab</button>
@@ -5774,7 +5890,7 @@ function openGame(src, title, entry) {
       <p class="hand-n">If your browser blocked the window, use either button above.</p>
     </div>`;
     $('[data-hand-open]', hand).onclick = () => popOut(s);
-    $('[data-hand-tab]', hand).onclick = () => { window.open(s.url, '_blank', 'noopener'); };
+    $('[data-hand-tab]', hand).onclick = () => openGameTab(s, title);
     if (state) {
       state.textContent = 'threads';
       state.className = 'badge acc';
