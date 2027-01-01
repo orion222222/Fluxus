@@ -30,3 +30,11 @@
 
 ## Media hosts (m0vies)
 - Host contract for the Movies tab: `/tmdb/3/*`, `/timg/t/p/w342/*`, `/anilist` (GraphQL), `/acover*`, `/m.html`, `/movies.html`. `MV_HOSTS` = zaka.xx.kg, itcode.vip, itcode.fyi; requests walk the list until one answers. Player routes: `/m.html?type=movie&id=`, `type=tv&s=&e=`, `type=anime&ep=`.
+
+## Obsidian XP (branch `obsidian-xp`, PR #2)
+- `index.html` (~6.5k lines) is a Windows XP shell in an obsidian palette: boot splash, desktop icons, `WM` window manager, taskbar + Start + tray, and apps `steam`/`files`/`store`/`bin`/`cp`/`notepad`, plus `openMedia`, `openWiki`, `openBrowserWin`, `openGameEntry`.
+- Version + changelog live in `CONFIG.version` / `CONFIG.changelog` at the top of the file; every release adds an entry there and the Control Panel *What's new* section renders the array.
+- Shell contract that must not regress: `html,body{height:100dvh}`, body flex column, `#desk` grows, `#taskbar` fixed size. Window max stops above the taskbar.
+- Data: `CONFIG.stashes` (11), `CAT` (folded catalogue: 13,151 listings -> 6,365 titles), `PREF` (prefs, `savePref`), `ST` (device state), `NOTES`, `ST.collections`.
+- Catalogue folding is keyed on `normKey(name)`; `PREF.dupMode==='raw'` gives each listing its own key. Stash entries carry `.name`, folded entries `.title` — always use both when sorting.
+- QA: serve on port 12000, drive with `/tmp/qa/*.py` (playwright + `/usr/bin/chromium --no-sandbox --enable-unsafe-swiftshader`).
