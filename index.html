@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050507">
-<meta name="description" content="Obsidian XP — a Windows XP desktop in an obsidian palette, holding every Fluxus game stash, tool, proxy, the FMHY wiki, music and film. One HTML file.">
-<title>Obsidian XP — Fluxus</title>
+<meta name="description" content="FluxusXP — a Windows XP desktop in an obsidian palette, holding every Fluxus game stash, tool, proxy, the FMHY wiki, music and film. One HTML file.">
+<title>FluxusXP</title>
 <link id="favicon" rel="icon" href="https://cdn.jsdelivr.net/gh/orion222222/Themes4Fluxus@main/favicons-logos/FluxusXP%20Logo%20&amp;%20favicon.png">
 <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/orion222222/Themes4Fluxus@main/favicons-logos/FluxusXP%20Logo%20&amp;%20favicon.png">>
 <style>
 /* ============================================================
-   OBSIDIAN XP — design tokens
+   FLUXUSXP — design tokens
    Luna geometry, obsidian palette. Nothing here is rounded
    for its own sake: every bevel is a 1px specular line on
    top/left and a 1px void on bottom/right, like the real thing.
@@ -1345,7 +1345,7 @@ body[data-wall="wp"] #scrim{opacity:1;
 <div id="boot" aria-hidden="true">
   <div class="boot-in">
     <div class="boot-flag" id="bootFlag"></div>
-    <div class="boot-name">Obsidian<span>XP</span></div>
+    <div class="boot-name">Fluxus<span>XP</span></div>
     <div class="boot-bar"><i></i></div>
     <div class="boot-sub">reading the stashes</div>
   </div>
@@ -1506,7 +1506,7 @@ body[data-wall="wp"] #scrim{opacity:1;
         ]
       },
       {
-        version: 'v1.0.0 — Obsidian XP',
+        version: 'v1.0.0 — FluxusXP',
         date: '2026 · shell',
         items: [
           ['new', 'The whole site is rebuilt as a Windows XP desktop in an obsidian palette: draggable, resizable windows, a taskbar with a two-column Start menu, a system tray and balloon tips.'],
@@ -4235,7 +4235,7 @@ function renderStart() {
   $('#start').innerHTML = `
     <div class="hd">
       <div class="av">${ST.logoUrl ? `<img src="${esc(ST.logoUrl)}" alt="" onerror="this.remove()">` : 'S'}</div>
-      <div class="un">St4tue<small>Obsidian XP · ${fmt(CAT.total || 0)} games indexed</small></div>
+      <div class="un">St4tue<small>FluxusXP · ${fmt(CAT.total || 0)} games indexed</small></div>
     </div>
     <div class="cols">
       <div class="l">
@@ -4432,7 +4432,7 @@ function openCmd(pre) {
   const input = $('#cmdIn', win.el);
   const say = (t) => { out.innerHTML += t + '\n'; out.scrollTop = out.scrollHeight; };
   const banner = () => {
-    say('Obsidian XP [Version ' + CONFIG.version + ']');
+    say('FluxusXP [Version ' + CONFIG.version + ']');
     say('(c) 2026 St4tue. ' + fmt(CAT.total) + ' games indexed from ' + CONFIG.stashes.length + ' stashes.');
     say('Type <b>help</b> for the command list.\n');
   };
@@ -4488,7 +4488,7 @@ function openCmd(pre) {
         if (!ST.recent.length) say('  nothing played yet');
         ST.recent.slice(0, 10).forEach((k) => { const g = CAT.map.get(k); if (g) say('  ' + g.title); });
         break;
-      case 'ver': say('  Obsidian XP ' + CONFIG.version + ' · ' + CONFIG.stashes.length + ' stashes'); break;
+      case 'ver': say('  FluxusXP ' + CONFIG.version + ' · ' + CONFIG.stashes.length + ' stashes'); break;
       case 'cls': out.innerHTML = ''; break;
       case 'exit': WM.close('cmd'); break;
       default: say('  "' + esc(cmd) + '" is not recognised. Type help.');
@@ -4501,15 +4501,15 @@ function openCmd(pre) {
 function openAbout() {
   const rows = (list) => list.map(([a, b]) => `<div style="display:flex;gap:10px;padding:2px 0"><span style="width:120px;color:#8E8EA2">${esc(a)}</span><span>${esc(b)}</span></div>`).join('');
   WM.open({
-    id: 'about', title: 'About Obsidian XP', icon: 'doc', w: 560, h: 470,
+    id: 'about', title: 'About FluxusXP', icon: 'doc', w: 560, h: 470,
     body: `<div style="padding:16px 18px;overflow-y:auto;height:100%">
-      <h2 style="margin:0 0 2px;font:normal 20px var(--ui)">Obsidian XP</h2>
+      <h2 style="margin:0 0 2px;font:normal 20px var(--ui)">FluxusXP</h2>
       <p style="margin:0 0 12px;color:#8E8EA2">Version ${CONFIG.version} · a dark Windows XP shell over the Fluxus shelves. One HTML file, no build step, no dependencies.</p>
       <div class="cp-sec">Shelves</div>${rows(CONFIG.stashes.map((s) => [s.name, `${fmt((CAT.byStash[s.id] || []).length || 0)} games`]))}
       <div class="cp-sec">Credits</div>
       ${rows([['Owner / build', 'St4tue'], ['Stash hosts', 'freebuisness, daknux, bubbls, NoahsAmazingTutoringHelp, lauraevan, carbonicality, strongdoggames, learningapi, a456pur, scratch authors, web-port porters'], ['Proxies', 'Refract, Solara, InvsiBrowser, Aether'], ['Wiki', 'FMHY'], ['Movies', 'm0vies'], ['Music', 'Audius']])}
       <div class="cp-sec">Build</div>
-      ${rows([['Delivery', 'jsDelivr'], ['Storage', 'localStorage, this device'], ['Framework', 'none — vanilla js'], ['Shell', 'Obsidian XP']])}
+      ${rows([['Delivery', 'jsDelivr'], ['Storage', 'localStorage, this device'], ['Framework', 'none — vanilla js'], ['Shell', 'FluxusXP']])}
     </div>`
   });
 }
@@ -7323,7 +7323,7 @@ function buildCP(body, win, arg) {
   function credits(m) {
     const names = CONFIG.stashes.map((st) => st.name).join(', ');
     m.innerHTML = `<h2>Credits</h2><p class="sub">Built by St4tue. One HTML file, nothing installed.</p>
-      <div class="cp-box"><b>The build</b><div class="hint">Fluxus — Obsidian XP ${esc(CONFIG.version)}. Shell and window manager written here; XP geometry follows ShizukuIchi/winXP and botoxparty/XP.css, and the game framing idea follows steam-classic-vgui.</div></div>
+      <div class="cp-box"><b>The build</b><div class="hint">FluxusXP ${esc(CONFIG.version)}. Shell and window manager written here; XP geometry follows ShizukuIchi/winXP and botoxparty/XP.css, and the game framing idea follows steam-classic-vgui.</div></div>
       <div class="cp-box"><b>Shelves</b><div class="hint">${esc(names)} — ${CONFIG.stashes.length} stashes, ${fmt(CAT.total)} titles, ${fmt(CAT.sources)} raw entries. Every port stays with the person who ported it; the author is printed on the card.</div></div>
       <div class="cp-box"><b>Everything else</b><div class="hint">FMHY for the wiki mirror, Audius for the music, the m0vies app for film and TV, TMDB and AniList for the metadata, Seraph for the tool stash.</div></div>
       <div class="cp-box"><b>Links</b><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
@@ -7623,7 +7623,7 @@ function buildCP(body, win, arg) {
       const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'obsidian-xp-profile.json';
+      a.download = 'fluxusxp-profile.json';
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     };
@@ -7728,7 +7728,7 @@ function buildCP(body, win, arg) {
   /* one JSON file with everything this device keeps */
   function backupDump() {
     return {
-      kind: 'obsidian-xp-backup', version: CONFIG.version, at: new Date().toISOString(),
+      kind: 'fluxusxp-backup', version: CONFIG.version, at: new Date().toISOString(),
       pinned: ST.pinned, deleted: ST.deleted, favs: ST.favs, recent: ST.recent, plays: ST.plays, dead: ST.dead,
       accent: ST.accent, wall: ST.wall, logo: ST.logo, sound: ST.sound, collections: ST.collections,
       notes: NOTES, pref: PREF, geo: GEO
@@ -7738,7 +7738,7 @@ function buildCP(body, win, arg) {
     const blob = new Blob([JSON.stringify(backupDump(), null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'obsidian-xp-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.download = 'fluxusxp-backup-' + new Date().toISOString().slice(0, 10) + '.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     balloon('System', 'Backup downloaded.');
@@ -7779,7 +7779,7 @@ function buildCP(body, win, arg) {
 
   function about(m) {
     setTimeout(() => $$('[data-goto]', m).forEach((b) => b.onclick = () => { S.sec = b.dataset.goto; paint(); }), 0);
-    m.innerHTML = `<h2>About this build</h2><p class="sub">Obsidian XP ${esc(CONFIG.version)} — one HTML file, no dependencies, no build step.</p>
+    m.innerHTML = `<h2>About this build</h2><p class="sub">FluxusXP ${esc(CONFIG.version)} — one HTML file, no dependencies, no build step.</p>
       <div class="cp-box"><b>Design</b><div class="hint">Windows XP geometry (bevels, title bars, taskbar, two-column start menu) repainted in an obsidian palette. Layout patterns after ShizukuIchi/winXP, control styling after botoxparty/XP.css, library framing after steam-classic-vgui.</div></div>
       <div class="cp-box"><b>Content</b><div class="hint">${CONFIG.stashes.length} game stashes (${fmt(CAT.sources)} raw entries), ${CONFIG.browsers.length} proxies, ${CONFIG.fmhy.pages.length} FMHY pages, Audius for music, m0vies for film.</div></div>
       <div class="cp-box"><b>Keys</b><div class="hint"><b>Win+R</b> or <b>Ctrl+K</b> — Run · <b>Esc</b> — close menus · double-click a title bar to maximise · right-click a desktop icon for its menu.</div></div>`;
@@ -7940,7 +7940,7 @@ function setSound(on) {
    13. Music — Audius
    ============================================================ */
 const AUDIUS = {
-  app: 'ObsidianXP',
+  app: 'FluxusXP',
   hosts: ['https://api.audius.co', 'https://discoveryprovider.audius.co', 'https://discoveryprovider2.audius.co', 'https://discoveryprovider3.audius.co'],
   host: ''
 };
@@ -8771,7 +8771,7 @@ function boot() {
 
   if (!ST.seen) {
     store.set('seen', 1);
-    setTimeout(() => balloon('Welcome to Obsidian XP', (PREF.openClick === 'single' ? 'Click' : 'Double-click') + ' Steam to open the library. Ctrl+K runs anything, and the Start menu has the rest.'), 1100);
+    setTimeout(() => balloon('Welcome to FluxusXP', (PREF.openClick === 'single' ? 'Click' : 'Double-click') + ' Steam to open the library. Ctrl+K runs anything, and the Start menu has the rest.'), 1100);
   }
 }
 

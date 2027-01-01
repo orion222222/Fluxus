@@ -1,12 +1,12 @@
 # Project memory
 
 ## Repo (2026-12-31)
-- `index.html` — the app: **v1.1.0 "Obsidian XP"**, a Windows XP desktop in an obsidian palette. ~875 KB, single file, unminified, no build step; edit it directly.
+- `index.html` — the app: **v1.1.0 "FluxusXP"**, a Windows XP desktop in an obsidian palette. ~875 KB, single file, unminified, no build step; edit it directly.
 - The modular sources live only in `/tmp/xp` and are ephemeral: `b.css`, `c1_icons.html`, `c2_body.html`, `config.js`, `e_core.js`, `f_shell.js`, `k_prefs.js`, `g_apps.js`, `h_store.js`, `i_media.js`, `j_boot.js`, `fmhy.b64`, `build.py` (`python3 build.py` writes the repo file). If the dir is gone, edit the HTML.
 - `build.py` injects the version and prepends the changelog entry by string replacement, so `config.js` still says `0.14.0` on disk — change both when releasing.
 - `site.html`, `typetype.html`, `covers/` are untouched extras.
 
-## Obsidian XP shell (v1.1.0, PR #2, branch `obsidian-xp`)
+## FluxusXP shell (v1.1.0, PR #2, branch `obsidian-xp`)
 - `WM` over `.win[data-id]`; `openApp(id, arg)` (arg = CP section or media tab), `openGame(src,title,entry)`, `openGameEntry`. `balloon()`, `ctxMenu()`, `askBox()` (`dialog:true` hides min/max/grip). Apps: `steam`, `files`, `store`, `bin`, `cp`, `media`, `fmhy`.
 - Taskbar mirrors `WM.wins`; grouping key is `appKeyOf` — `app:steam`→`steam`, `play:…`→`play`, `bw:…`→`bw`. `play` groups label themselves "Games (n)".
 - Catalogue: `CAT.list/map/byStash`, 6,360 folded titles from 13,145 raw entries over 11 stashes; `entry.idx` is the ingest order and drives the "recently added" sort.
@@ -31,7 +31,7 @@
 ## Media hosts (m0vies)
 - Host contract for the Movies tab: `/tmdb/3/*`, `/timg/t/p/w342/*`, `/anilist` (GraphQL), `/acover*`, `/m.html`, `/movies.html`. `MV_HOSTS` = zaka.xx.kg, itcode.vip, itcode.fyi; requests walk the list until one answers. Player routes: `/m.html?type=movie&id=`, `type=tv&s=&e=`, `type=anime&ep=`.
 
-## Obsidian XP (branch `obsidian-xp`, PR #2)
+## FluxusXP (branch `obsidian-xp`, PR #2)
 - `index.html` (~6.5k lines) is a Windows XP shell in an obsidian palette: boot splash, desktop icons, `WM` window manager, taskbar + Start + tray, and apps `steam`/`files`/`store`/`bin`/`cp`/`notepad`, plus `openMedia`, `openWiki`, `openBrowserWin`, `openGameEntry`.
 - Version + changelog live in `CONFIG.version` / `CONFIG.changelog` at the top of the file; every release adds an entry there and the Control Panel *What's new* section renders the array.
 - Shell contract that must not regress: `html,body{height:100dvh}`, body flex column, `#desk` grows, `#taskbar` fixed size. Window max stops above the taskbar.
@@ -41,7 +41,7 @@
 - Photo walls need `body[data-wall="theme"]` to hide `#desk::before`/`::after` (the glows and the horizon SVG) and show `<div id="scrim">`; the Start menu rebuilds on open, so the logo avatar lives in `renderStart()`'s markup, not only `paintLogo()`.
 - QA: serve on port 12000, drive with `/tmp/qa/*.py` (playwright + `/usr/bin/chromium --no-sandbox --enable-unsafe-swiftshader`).
 
-## Obsidian XP (this repo, `index.html`, branch `obsidian-xp`, PR #2)
+## FluxusXP (this repo, `index.html`, branch `obsidian-xp`, PR #2)
 - One file, no build. Storage prefix `oxp.` via `store` (get/set/del/wipe). Serve `python3 -m http.server 12000`; QA with `/usr/bin/chromium --no-sandbox --enable-unsafe-swiftshader`.
 - Deep links: `#/app:<id>|<arg>` and `#/play:<key>`. `syncHash()` uses `replaceState` (no history entries), so routing needs an explicit `hashchange` listener — added in 1.3.1 along with a `play:` retry while `CAT.list` is empty.
 - `?safe=1` must wipe `oxp.*` **before** `const ST` reads storage, otherwise boot restores the old settings. It now sits at the top of the script.
