@@ -2,7 +2,7 @@
 
 FluxusXP is one file, `index.html`. You can paste it into an online HTML editor, put it on any web host, or open it straight from your computer. This page lists what can go wrong when you do that and how to get around it.
 
-[Get the file here](https://raw.githubusercontent.com/orion222222/Fluxus/obsidian-xp/index.html). Save it, or select everything and copy it.
+[Get the file here](https://raw.githubusercontent.com/orion222222/Fluxus/main/index.html). Save it, or select everything and copy it.
 
 ## Which way should I use?
 
@@ -88,7 +88,7 @@ These parts still need files that are not inside `index.html`:
 | Wallpaper Engine's Collection tab | the `walls` folder |
 | The FluxusXP logo | `fluxusxp-logo.png` (a plain flag is shown without it) |
 
-To get them all, [download the whole project](https://github.com/orion222222/Fluxus/archive/refs/heads/obsidian-xp.zip), unzip it, and keep the files together. Put them on a web host: the Collection tab and the three games don't work from your own computer.
+To get them all, [download the whole project](https://github.com/orion222222/Fluxus/archive/refs/heads/main.zip), unzip it, and keep the files together. Put them on a web host: the Collection tab and the three games don't work from your own computer.
 
 You can always add your own wallpapers with **Add wall**.
 

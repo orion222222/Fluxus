@@ -10305,7 +10305,7 @@ function findOwnPage(file, name) {
       try {
         const res = await fetch(host + file);
         const html = res.ok ? await res.text() : '';
-        if (html.indexOf(mark) >= 0) return { html: html.split('href="LICENSE-AGPL-3.0.txt"').join('href="https://github.com/orion222222/Fluxus/blob/obsidian-xp/LICENSE-AGPL-3.0.txt"') };
+        if (html.indexOf(mark) >= 0) return { html: html.split('href="LICENSE-AGPL-3.0.txt"').join('href="https://github.com/orion222222/Fluxus/blob/main/LICENSE-AGPL-3.0.txt"') };
       } catch (e) { /* blocked here, try the next one */ }
     }
     /* a page on disk cannot be read, only framed */
