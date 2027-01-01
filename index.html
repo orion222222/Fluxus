@@ -1388,8 +1388,7 @@ body[data-wall="wp"] #scrim{opacity:1;
   const CONFIG = {
     version: '1.5.1',
     links: {
-      // TODO: swap in your permanent invite
-      discord: 'https://discord.gg/',
+      discord: 'https://discord.gg/WVRkbfg2uk',
       yappin: 'https://yappin.gg',
       doc: 'https://docs.google.com/document/d/1Phy3yXJga_sseVZSqFjUtFWwfiJ-JigqXANz4k2mjf8/edit?usp=sharing'
     },
@@ -1524,7 +1523,7 @@ body[data-wall="wp"] #scrim{opacity:1;
           ['new', 'The whole site is rebuilt as a Windows XP desktop in an obsidian palette: draggable, resizable windows, a taskbar with a two-column Start menu, a system tray and balloon tips.'],
           ['new', 'Steam became the game launcher: a storefront with the stashes as collections, and a library that folds every duplicate title into one card with its mirrors behind it.'],
           ['new', 'My Files is an XP Explorer over the same shelves — address bar, tiles and details, A–Z jump, right-click to send anything to the desktop.'],
-          ['new', 'The Obsidian Store carries the tools, the browser proxies, the FMHY reader and the media player; music keeps playing from a floating mini player when the window is closed.'],
+          ['new', 'The Fluxus Store carries the tools, the browser proxies, the FMHY reader and the media player; music keeps playing from a floating mini player when the window is closed.'],
           ['new', 'Control Panel holds What’s new and Credits: the whole changelog, the shelf list and the links, next to the accent, wallpaper and sound switches.'],
           ['fix', 'Games and tools load through a frame shell that fetches the HTML, re-bases it and renders it — jsDelivr serves .html as text/plain, so a plain iframe showed the source instead of the game.'],
           ['fix', 'Shortcuts, favourites, recently played and the Recycle Bin all persist in localStorage, and Control Panel can reset the desktop, empty the bin or clear the stash cache.']
@@ -3279,7 +3278,7 @@ const store = (() => {
 const DESK_DEFAULT = [
   { id: 'app:steam', name: 'Steam', icon: 'steam', kind: 'app', app: 'steam' },
   { id: 'app:files', name: 'My Files', icon: 'files', kind: 'app', app: 'files' },
-  { id: 'app:store', name: 'Obsidian Store', icon: 'store', kind: 'app', app: 'store' },
+  { id: 'app:store', name: 'Fluxus Store', icon: 'store', kind: 'app', app: 'store' },
   { id: 'app:bin', name: 'Recycle Bin', icon: 'bin', kind: 'app', app: 'bin' },
   { id: 'app:wall', name: 'Wallpaper Engine', icon: 'palette', kind: 'app', app: 'wall' },
   { id: 'app:youtube', name: 'FluxTube', icon: 'play', kind: 'app', app: 'youtube' }
@@ -3308,8 +3307,12 @@ if (!Array.isArray(ST.recent)) ST.recent = [];
 if (!Array.isArray(ST.dead)) ST.dead = [];
 if (!ST.plays || typeof ST.plays !== 'object') ST.plays = {};
 
-const savePinned = () => store.set('pinned', ST.pinned);
-const saveDeleted = () => store.set('deleted', ST.deleted);
+/* shortcuts saved before the store was renamed, on this device or in an old backup, still carry its old name */
+const freshNames = (list) => (Array.isArray(list) ? list : []).map((it) =>
+  it && it.id === 'app:store' && it.name === 'Obsidian Store' ? Object.assign({}, it, { name: 'Fluxus Store' }) : it);
+ST.pinned = freshNames(ST.pinned); ST.deleted = freshNames(ST.deleted);
+const savePinned = () => { ST.pinned = freshNames(ST.pinned); store.set('pinned', ST.pinned); };
+const saveDeleted = () => { ST.deleted = freshNames(ST.deleted); store.set('deleted', ST.deleted); };
 const saveFavs = () => store.set('favs', ST.favs);
 const saveRecent = () => store.set('recent', ST.recent);
 const saveDead = () => store.set('dead', ST.dead);
@@ -4207,7 +4210,7 @@ function setIconSort(kind) {
 /* ---- new shortcut: pin a game, stash or app to the desktop ---- */
 const SHORTCUT_TARGETS = () => [
   ['steam', 'app'], ['files', 'app'], ['store', 'app'], ['bin', 'app'], ['cp', 'app'], ['media', 'app'], ['fmhy', 'app'], ['wall', 'app'], ['youtube', 'app']
-].map(([k]) => ({ app: k, name: { steam: 'Steam', files: 'My Files', store: 'Obsidian Store', bin: 'Recycle Bin', cp: 'Control Panel', media: 'Media Player', fmhy: 'FMHY', wall: 'Wallpaper Engine', youtube: 'FluxTube' }[k], kind: 'app', id: 'app:' + k }));
+].map(([k]) => ({ app: k, name: { steam: 'Steam', files: 'My Files', store: 'Fluxus Store', bin: 'Recycle Bin', cp: 'Control Panel', media: 'Media Player', fmhy: 'FMHY', wall: 'Wallpaper Engine', youtube: 'FluxTube' }[k], kind: 'app', id: 'app:' + k }));
 
 function newShortcut() {
   const win = WM.open({
@@ -4355,7 +4358,7 @@ function renderStart() {
     <div class="cols">
       <div class="l">
         ${startItem('Steam', 'library · store · mirrors', 'steam', () => openApp('steam'), true)}
-        ${startItem('Obsidian Store', 'tools, browsers, wiki, media', 'store', () => openApp('store'), true)}
+        ${startItem('Fluxus Store', 'tools, browsers, wiki, media', 'store', () => openApp('store'), true)}
         ${startItem('My Files', CONFIG.stashes.length + ' stashes', 'files', () => openApp('files'), true)}
         <div class="sep"></div>
         ${recent.length ? recent.map((g) => startItem(g.title, g.stashIds.map(stashName).slice(0, 2).join(' · '), 'game', () => openGameEntry(g))).join('')
@@ -4407,7 +4410,7 @@ function renderStart() {
       // recent games and pinned apps carry a data-run label
       const label = b.dataset.run;
       if (label === 'Steam') return openApp('steam');
-      if (label === 'Obsidian Store') return openApp('store');
+      if (label === 'Fluxus Store') return openApp('store');
       if (label === 'My Files') return openApp('files');
       const g = CAT.map.get(ST.recent[ST.recent.findIndex((k) => CAT.map.get(k) && CAT.map.get(k).title === label)]);
       if (g) return openGameEntry(g);
@@ -4467,7 +4470,7 @@ function runSuggestions(q) {
   const k = normKey(q);
   if (!k) return [];
   const out = [];
-  const apps = [['steam', 'Steam', 'steam'], ['files', 'My Files', 'files'], ['store', 'Obsidian Store', 'store'],
+  const apps = [['steam', 'Steam', 'steam'], ['files', 'My Files', 'files'], ['store', 'Fluxus Store', 'store'],
     ['notepad', 'Notepad', 'doc'], ['media', 'Media Player', 'music'], ['youtube', 'FluxTube', 'play'], ['fmhy', 'FMHY', 'wiki'],
     ['wall', 'Wallpaper Engine', 'palette'], ['cp', 'Control Panel', 'cp'], ['bin', 'Recycle Bin', 'bin'], ['cmd', 'Command Prompt', 'run']];
   apps.filter(([id, n]) => normKey(n).indexOf(k) > -1 || normKey(id).indexOf(k) === 0)
@@ -4745,7 +4748,7 @@ function paintClock() {
 const QUICK_ITEMS = [
   ['Steam', 'steam', () => openApp('steam')],
   ['My Files', 'files', () => openApp('files')],
-  ['Obsidian Store', 'store', () => openApp('store')],
+  ['Fluxus Store', 'store', () => openApp('store')],
   ['Media Player', 'music', () => openApp('media')],
   ['Search', 'search', () => openRun()]
 ];
@@ -4929,7 +4932,7 @@ function openApp(id, arg) {
   const def = {
     steam: { title: 'Steam', icon: 'steam', w: 1000, h: 640, build: buildSteam },
     files: { title: 'My Files', icon: 'files', w: 940, h: 600, build: buildFiles },
-    store: { title: 'Obsidian Store', icon: 'store', w: 920, h: 600, build: buildStore },
+    store: { title: 'Fluxus Store', icon: 'store', w: 920, h: 600, build: buildStore },
     bin: { title: 'Recycle Bin', icon: 'bin', w: 620, h: 440, build: buildBin },
     cp: { title: 'Control Panel', icon: 'cp', w: 780, h: 560, build: buildCP },
     notepad: { title: 'Notepad', icon: 'doc', w: 720, h: 480, build: buildNotepad },
@@ -6821,7 +6824,7 @@ function buildFiles(body, win, arg) {
           <button class="lnk" data-task="steam">Open Steam</button>
           <button class="lnk" data-task="root">All stashes</button>
           <div class="hd" style="margin-top:10px">Other Places</div>
-          <button class="lnk" data-task="store">Obsidian Store</button>
+          <button class="lnk" data-task="store">Fluxus Store</button>
           <button class="lnk" data-task="bin">Recycle Bin</button>
           <button class="lnk" data-task="az">${ico('game')} All games A–Z</button>
           <button class="lnk" data-task="offline">${PREF.filesHideOffline ? '✓ ' : ''}Hide offline stashes</button>
@@ -7052,7 +7055,7 @@ function buildFiles(body, win, arg) {
 }
 
 /* ============================================================
-   10. Obsidian Store
+   10. Fluxus Store
    ============================================================ */
 const TOOLS = { list: [], state: 'idle' };
 
@@ -7126,7 +7129,7 @@ function buildStore(body, win, arg) {
       ['FMHY Directory', plural(CONFIG.fmhy.pages.length, 'page') + ' · 18k links', 'fmhy', 'wiki'],
       ['Music & Movies', 'Audius + m0vies', 'media', 'music']
     ];
-    main.innerHTML = `<h2>Obsidian Store</h2>
+    main.innerHTML = `<h2>Fluxus Store</h2>
       <p class="sub">Everything that is not a game: tools, proxies, the wiki, music and film. Installed instantly — they are all just links.</p>
       <div class="sto-hero">
         <div class="txt">
@@ -7451,7 +7454,7 @@ function buildCP(body, win, arg) {
   }
 
 
-  const APPS = [['steam', 'Steam'], ['files', 'My Files'], ['store', 'Obsidian Store'], ['media', 'Media Player'], ['youtube', 'FluxTube'],
+  const APPS = [['steam', 'Steam'], ['files', 'My Files'], ['store', 'Fluxus Store'], ['media', 'Media Player'], ['youtube', 'FluxTube'],
     ['fmhy', 'FMHY'], ['play', 'Game player'], ['bw', 'Browser'], ['cp', 'Control Panel'], ['bin', 'Recycle Bin'], ['cmd', 'Command Prompt']];
 
   const T = (k, label, hint) => `<label class="chk chk-row" data-tp="${k}" aria-checked="${!!PREF[k]}"><i></i><span>${label}${hint ? `<em>${hint}</em>` : ''}</span></label>`;
@@ -7789,7 +7792,7 @@ function buildCP(body, win, arg) {
       <div class="cp-box"><b>Open on boot</b>
         <div class="hint">The window that opens by itself once the desktop is ready.</div>
         <select class="txt" id="cpStartup" style="margin-top:6px">
-          ${[['', 'Nothing — just the desktop'], ['steam', 'Steam'], ['files', 'My Files'], ['store', 'Obsidian Store'], ['notepad', 'Notepad'], ['media', 'Media Player'], ['youtube', 'FluxTube'], ['cp', 'Control Panel']]
+          ${[['', 'Nothing — just the desktop'], ['steam', 'Steam'], ['files', 'My Files'], ['store', 'Fluxus Store'], ['notepad', 'Notepad'], ['media', 'Media Player'], ['youtube', 'FluxTube'], ['cp', 'Control Panel']]
             .map(([v, l]) => `<option value="${v}"${PREF.startup === v ? ' selected' : ''}>${l}</option>`).join('')}
         </select></div>
 
