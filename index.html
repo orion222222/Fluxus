@@ -4359,14 +4359,13 @@ function portShim(addr, big, lfs) {
     const u = full(url);
     return nativeOpen.call(this, method, isBig(u) && twin(u) || url, ...rest);
   };
-  /* ports cache their download before they start; one that does not fit in the
-     browser's quota must not stop the game it was caching */
+  /* ports cache their download before they start; a cache that is full or fails
+     must not stop the game it was caching */
   if (window.Cache) {
     const nativePut = Cache.prototype.put;
     Cache.prototype.put = function (...args) {
       return nativePut.apply(this, args).catch((e) => {
-        if (!e || e.name !== 'QuotaExceededError') throw e;
-        console.warn('Not cached, the browser is out of space for this site');
+        console.warn('Not cached: ' + (e && e.message));
       });
     };
   }
