@@ -65,3 +65,10 @@
 - `portShim()` in `index.html` is injected as source text into every port by `injectBase()`. It fixes the `about:srcdoc` address, retries files jsDelivr refuses (over 20 MB) on `raw.githack.com`, and wraps cross-origin workers.
 - Catalogue entries can carry `big: [files over 20 MB]`, `lfs: [files in Git LFS]`, `patch: [[from, to]]` and `threads: true, isolate: true`. This replaces the older notes that fat files and threaded jsDelivr ports cannot run.
 - `isolate` ports open in `port.html`; `_headers` gives it COOP/COEP on Cloudflare. A plain `python3 -m http.server` does not send those headers.
+
+## Installed games and the desktop (v1.10.0)
+- A game counts as installed while a `kind:'game'` shortcut for it is in `ST.pinned` (`installedGame(key)`). `openGame()` is the gate: installed goes to `playGame()`, anything else to `getGame()` (checkout, download, finish). Never call `playGame()` from a list; only the desktop icon and the finish screen do.
+- `ST.owned` holds keys that went through the checkout once; they reinstall without it. Price and size are derived from the key, for show.
+- `ST.pinned` is flat. `it.in` names the folder (`fold:…`), `it.c`/`it.r` the grid cell, used only when `PREF.iconSort` is `free`. A shortcut whose folder is missing shows on the desktop.
+- Icon size in the stylesheet and `GRID.w`/`GRID.h` in `layoutDesktop()` must agree.
+- Keep `pointer-events:none` on `.ico .g`: a picture that takes the press starts the browser's image drag and cancels ours.
