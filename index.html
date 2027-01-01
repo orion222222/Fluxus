@@ -7,7 +7,8 @@
 <meta name="theme-color" content="#050507">
 <meta name="description" content="Obsidian XP — a Windows XP desktop in an obsidian palette, holding every Fluxus game stash, tool, proxy, the FMHY wiki, music and film. One HTML file.">
 <title>Obsidian XP — Fluxus</title>
-<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230B0B0F'/%3E%3Cpath d='M4 6.6 10.6 5v12.2L4 18.8z' fill='%234FB07C'/%3E%3Cpath d='M11.6 4.8 18.2 3.2v12.2l-6.6 1.6z' fill='%232E8F63'/%3E%3C/svg%3E">
+<link id="favicon" rel="icon" href="https://cdn.jsdelivr.net/gh/orion222222/Themes4Fluxus@main/favicons-logos/FluxusXP%20Logo%20&amp;%20favicon.png">
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/orion222222/Themes4Fluxus@main/favicons-logos/FluxusXP%20Logo%20&amp;%20favicon.png">>
 <style>
 /* ============================================================
    OBSIDIAN XP — design tokens
@@ -114,7 +115,7 @@ body[data-wall="theme"] #desk::after{display:none}
 body[data-wall="theme"] #desk::before{display:none}
 #scrim{position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .18s linear}
 body[data-wall="theme"] #scrim{opacity:1;
-  background:linear-gradient(180deg, rgba(5,5,7,.34) 0%, rgba(5,5,7,.58) 52%, rgba(5,5,7,.80) 100%)}
+  background:linear-gradient(180deg, rgba(5,5,7,.16) 0%, rgba(5,5,7,.30) 52%, rgba(5,5,7,.58) 100%)}
 #icons{position:absolute; inset:8px 8px 10px 8px; display:flex; flex-direction:column;
   flex-wrap:wrap; align-content:flex-start; gap:2px; pointer-events:none}
 .ico{
@@ -123,6 +124,8 @@ body[data-wall="theme"] #scrim{opacity:1;
   display:flex; flex-direction:column; align-items:center; gap:4px; cursor:default;
   text-align:center; color:#FFF;
 }
+body[data-wall="theme"] .ico{text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.7)}
+body[data-wall="theme"] .ico svg{filter:drop-shadow(0 2px 4px rgba(0,0,0,.8))}
 .ico:hover{border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.06)}
 .ico[aria-selected="true"]{
   background:rgba(255,255,255,.09); border-color:var(--acc);
@@ -1079,6 +1082,7 @@ select.txt{padding-right:20px; text-overflow:ellipsis}
         items: [
           ['new', 'Wallpapers and logos now come from github.com/orion222222/Themes4Fluxus, read live. The app asks jsDelivr for the folder listing each time it starts and whenever you open Appearance, so a picture you add, replace or rename in the repo shows up on its own — no build, no release.'],
           ['new', 'Appearance has a Themes section: every picture in backgrounds/ as a thumbnail, every logo in favicons-logos/ beside it. Pick a wall and the logo with the same name is applied too.'],
+          ['new', 'First boot lands on FluxusXP: the monochrome Bliss wall with the Fluxus XP crest, and the matching logo as tab icon, boot mark and Start menu avatar. Classic mark is still in the picker.'],
           ['new', 'The chosen logo becomes the favicon, the mark on the boot screen and the avatar in the Start menu.'],
           ['new', 'Photo walls drop a dark scrim over the desk so icons and labels stay readable, and the built-in Obsidian horizon steps aside while one is on.'],
           ['fix', 'Every theme image URL carries the file content hash, so replacing a file in the repo busts the CDN cache by itself. Reload from GitHub re-reads the listing on demand.'],
@@ -2821,6 +2825,9 @@ const DESK_DEFAULT = [
   { id: 'app:bin', name: 'Recycle Bin', icon: 'bin', kind: 'app', app: 'bin' }
 ];
 
+/* the first-visit wallpaper and logo, both read from Themes4Fluxus */
+const THEME_DEFAULT = { wall: '/backgrounds/FluxusXP.png', logo: '/favicons-logos/FluxusXP Logo & favicon.png' };
+const DEFAULT_WALL_KEY = 'theme:' + THEME_DEFAULT.wall;
 const ST = {
   pinned: store.get('pinned', null),
   deleted: store.get('deleted', []),
@@ -2828,7 +2835,7 @@ const ST = {
   recent: store.get('recent', []),
   accent: store.get('accent', 'fluxus'),
   sound: !!store.get('sound', false),
-  wall: (() => { const w = store.get('wall', 0); return typeof w === 'string' && w ? w : (Number(w) || 0); })(),
+  wall: (() => { const w = store.get('wall', DEFAULT_WALL_KEY); return typeof w === 'string' && w ? w : (Number(w) || 0); })(),
   cache: store.get('cache', true) !== false,
   seen: store.get('seen', 0),
   plays: store.get('plays', {}) || {},
@@ -2849,7 +2856,7 @@ const saveDead = () => store.set('dead', ST.dead);
 const savePlays = () => store.set('plays', ST.plays);
 ST.wallUrl = store.get('wallUrl', '') || '';
 ST.logoUrl = store.get('logoUrl', '') || '';
-ST.logo = store.get('logo', '') || '';
+ST.logo = store.get('logo', THEME_DEFAULT.logo) || '';
 ST.collections = Array.isArray(store.get('collections', [])) ? store.get('collections', []) : [];
 if (!ST.collections.every((c) => c && c.id && Array.isArray(c.keys))) ST.collections = [];
 const saveCollections = () => store.set('collections', ST.collections);
@@ -3930,7 +3937,7 @@ function openCmd(pre) {
   const input = $('#cmdIn', win.el);
   const say = (t) => { out.innerHTML += t + '\n'; out.scrollTop = out.scrollHeight; };
   const banner = () => {
-    say('Obsidian XP [Version 1.1.0]');
+    say('Obsidian XP [Version ' + CONFIG.version + ']');
     say('(c) 2026 St4tue. ' + fmt(CAT.total) + ' games indexed from ' + CONFIG.stashes.length + ' stashes.');
     say('Type <b>help</b> for the command list.\n');
   };
@@ -4002,7 +4009,7 @@ function openAbout() {
     id: 'about', title: 'About Obsidian XP', icon: 'doc', w: 560, h: 470,
     body: `<div style="padding:16px 18px;overflow-y:auto;height:100%">
       <h2 style="margin:0 0 2px;font:normal 20px Tahoma">Obsidian XP</h2>
-      <p style="margin:0 0 12px;color:#8E8EA2">Version 1.1.0 · a dark Windows XP shell over the Fluxus shelves. One HTML file, no build step, no dependencies.</p>
+      <p style="margin:0 0 12px;color:#8E8EA2">Version ${CONFIG.version} · a dark Windows XP shell over the Fluxus shelves. One HTML file, no build step, no dependencies.</p>
       <div class="cp-sec">Shelves</div>${rows(CONFIG.stashes.map((s) => [s.name, `${fmt((CAT.byStash[s.id] || []).length || 0)} games`]))}
       <div class="cp-sec">Credits</div>
       ${rows([['Owner / build', 'St4tue'], ['Stash hosts', 'freebuisness, daknux, bubbls, NoahsAmazingTutoringHelp, lauraevan, carbonicality, strongdoggames, learningapi, a456pur, scratch authors, web-port porters'], ['Proxies', 'Refract, Solara, InvsiBrowser, Aether'], ['Wiki', 'FMHY'], ['Movies', 'm0vies'], ['Music', 'Audius']])}
@@ -4101,7 +4108,7 @@ function bossToggle() {
 function applyTitle() {
   document.title = (PREF.cloakTitle || '').trim() || BASE_TITLE;
   const link = $('link[rel="icon"]');
-  if (link) link.href = PREF.cloakIcon ? BLANK_ICON : (ST.logoUrl || BASE_ICON);
+  if (link) link.href = PREF.cloakIcon ? BLANK_ICON : currentIcon();
 }
 
 /* ---------- clock ---------- */
@@ -5346,7 +5353,7 @@ function buildCP(body, win, arg) {
           : `<div class="ph-note tiny">${THEMES.error ? esc(THEMES.error) : 'Reading the theme folder…'}</div>`}
         ${THEMES.logos.length ? `<div class="cp-sec" style="margin:12px 0 6px">Logos &amp; favicons</div>
           <div class="tw-grid logos">
-            <button class="tw${!ST.logo ? ' on' : ''}" data-tl=""><span class="ph">${ico('flag')}</span><b>Obsidian (built in)</b></button>
+            <button class="tw${!ST.logo ? ' on' : ''}" data-tl=""><span class="ph">${ico('flag')}</span><b>Classic mark</b></button>
             ${THEMES.logos.map((l) => `<button class="tw${ST.logo === l.path ? ' on' : ''}" data-tl="${esc(l.path)}" title="${esc(l.name)}">
               <img src="${esc(l.url)}" loading="lazy" alt=""><b>${esc(l.name)}</b></button>`).join('')}
           </div>` : ''}
@@ -5863,6 +5870,8 @@ const THEME_CDN = 'https://cdn.jsdelivr.net/gh/' + THEME_REPO.user + '/' + THEME
 const THEME_LIST = 'https://data.jsdelivr.com/v1/packages/gh/' + THEME_REPO.user + '/' + THEME_REPO.repo + '@' + THEME_REPO.branch + '?structure=flat';
 const THEME_CACHE = 'themes.v3';
 const THEMES = { walls: [], logos: [], state: 'idle', at: 0, error: '' };
+const BUILTIN_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230B0B0F'/%3E%3Cpath d='M4 6.6 10.6 5v12.2L4 18.8z' fill='%234FB07C'/%3E%3Cpath d='M11.6 4.8 18.2 3.2v12.2l-6.6 1.6z' fill='%232E8F63'/%3E%3C/svg%3E";
+const currentIcon = () => (ST.logo ? (ST.logoUrl || themeUrl(ST.logo)) : BUILTIN_ICON);
 
 const themeUrl = (path, hash) => THEME_CDN + path + (hash ? '?v=' + String(hash).slice(0, 10) : '');
 const themeNiceName = (path) => {
@@ -5878,8 +5887,15 @@ const logoForWall = (wall) => {
 };
 
 function applyThemeLists(d) {
-  THEMES.walls = (d && d.walls) || [];
-  THEMES.logos = (d && d.logos) || [];
+  THEMES.walls = ((d && d.walls) || []).slice();
+  THEMES.logos = ((d && d.logos) || []).slice();
+  /* the defaults must never vanish because the API listing lags behind a push */
+  if (!THEMES.walls.some((w) => w.path === THEME_DEFAULT.wall)) {
+    THEMES.walls.unshift({ path: THEME_DEFAULT.wall, name: themeNiceName(THEME_DEFAULT.wall), url: themeUrl(THEME_DEFAULT.wall), size: 0, isDefault: true });
+  }
+  if (!THEMES.logos.some((l) => l.path === THEME_DEFAULT.logo)) {
+    THEMES.logos.unshift({ path: THEME_DEFAULT.logo, name: themeNiceName(THEME_DEFAULT.logo), url: themeUrl(THEME_DEFAULT.logo), size: 0, isDefault: true });
+  }
 }
 
 async function loadThemes(force) {
@@ -5954,7 +5970,7 @@ function setLogo(path) {
 function paintLogo() {
   const url = ST.logo ? (ST.logoUrl || '') : '';
   const link = $('#favicon');
-  if (link) link.href = url || BASE_ICON;
+  if (link) link.href = url || BUILTIN_ICON;
   const flag = $('#bootFlag');
   if (flag) flag.innerHTML = url ? `<img class="boot-logo" src="${esc(url)}" alt="" onerror="this.remove()">` : ico('flag');
   const av = $('#start .av');
