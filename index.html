@@ -70,7 +70,7 @@ body{
 svg{width:16px; height:16px; flex:none}
 .ico-img{width:16px; height:16px; flex:none; object-fit:cover; border-radius:2px}
 :is(.win-bar .wi,.task .ti,#start .mi .g,.ico .g,#althud .g)>.ico-img{width:100%; height:100%}
-.ico .g>.ico-img{width:38px; height:38px}
+.ico .g>.ico-img{width:44px; height:44px}
 #sprite{position:absolute!important; width:0!important; height:0!important; overflow:hidden}
 .btn svg{width:13px; height:13px}
 .badge svg{width:11px; height:11px}
@@ -638,7 +638,7 @@ select.txt{padding-right:20px; text-overflow:ellipsis}
 .sto-card:hover{border-color:#3E3E52; background:linear-gradient(180deg,#191922,#12121A)}
 .sto-card .g{width:34px; height:34px; flex:none; display:grid; place-items:center; border:1px solid #2A2A36; border-radius:3px;
   background:linear-gradient(145deg,#20202C,#12121A)}
-.sto-card .g svg{width:20px; height:20px}
+.sto-card .g svg{width:26px; height:26px}
 .sto-card b{display:block; font:bold 13px var(--ui); color:#E7E7F0}
 .sto-card p{margin:2px 0 0; color:#8C8CA0; font-size:12px; line-height:1.45}
 .sto-card .go{margin-top:7px; font-size:12px; color:var(--acc-ink); letter-spacing:.06em; text-transform:uppercase}
@@ -682,6 +682,7 @@ select.txt{padding-right:20px; text-overflow:ellipsis}
 .run-hit:last-child{border-bottom:0}
 .run-hit:hover{background:rgba(255,255,255,.05)}
 .run-hit[aria-selected="true"]{background:var(--acc-soft); box-shadow:inset 2px 0 0 var(--acc); color:#FFF}
+.run .ic svg{width:32px; height:32px}
 .run-hit .g{width:14px; height:14px; flex:none; display:grid; place-items:center}
 .run-hit .g svg{width:14px; height:14px}
 .run-hit .t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
@@ -1421,7 +1422,7 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
 #icons{z-index:1}
 #ctx button{min-height:28px}
 .ico{width:96px}
-.ico .g,.ico .g svg{width:38px; height:38px}
+.ico .g,.ico .g svg{width:44px; height:44px}
 .ex-nav{width:28px; height:28px}
 .ex-search,.ex-addr,.ex-sort{height:28px}
 .ex-search input.txt{height:24px; box-shadow:none}
@@ -1460,6 +1461,7 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
   #quick{gap:0; padding:0 2px}
   #tray{gap:0; padding:0 5px; margin-left:auto}
   .ico{width:88px}
+  .ico .g,.ico .g svg,.ico .g>.ico-img{width:38px; height:38px}
   .sto-nav,.wk-side{width:52px}
   .ex-task,.cp-nav{width:auto}
   .cp-nav{width:100%}
@@ -1868,23 +1870,50 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
 </defs>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M2.6 6.2 10.6 4.2v7H2.6z" fill="#7ED9A8"/><path d="M12 3.8 21.4 1.8v9.4H12z" fill="#4FB07C"/><path d="M2.6 12.2h8v7l-8-1.8z" fill="#2E8F63"/><path d="M12 12.2h9.4v8l-9.4-1.8z" fill="#1E7B58"/><path d="M2.6 6.2 10.6 4.2v1.6L2.6 7.8z" fill="#B6F0D2" opacity=".7"/><path d="M12 3.8 21.4 1.8v1.8L12 5.4z" fill="#B6F0D2" opacity=".55"/></symbol>
 <symbol id="i-flagxp" viewBox="0 0 24 24"><path d="M2.6 6.2 10.6 4.2v7H2.6z" fill="#F0562B"/><path d="M12 3.8 21.4 1.8v9.4H12z" fill="#7CBB2B"/><path d="M2.6 12.2h8v7l-8-1.8z" fill="#2F86E0"/><path d="M12 12.2h9.4v8l-9.4-1.8z" fill="#F9BE1C"/><path d="M2.6 6.2 10.6 4.2v1.6L2.6 7.8z" fill="#B6F0D2" opacity=".7"/><path d="M12 3.8 21.4 1.8v1.8L12 5.4z" fill="#B6F0D2" opacity=".55"/></symbol>
-<symbol id="i-steam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#gm)" stroke="#8C93A8" stroke-width=".8"/><circle cx="15" cy="9.6" r="2.6" fill="none" stroke="#DDE3EE" stroke-width="1.2"/><circle cx="15" cy="9.6" r=".8" fill="#DDE3EE"/><path d="M6.2 14.2l3.6 1.5" stroke="#DDE3EE" stroke-width="1.1" stroke-linecap="round"/><circle cx="10.6" cy="16.2" r="1.9" fill="none" stroke="#DDE3EE" stroke-width="1.1"/></symbol>
-<symbol id="i-folder" viewBox="0 0 24 24"><path d="M2.5 6.2a1.4 1.4 0 0 1 1.4-1.4h5l1.8 2h9.4a1.4 1.4 0 0 1 1.4 1.4v9.6a1.4 1.4 0 0 1-1.4 1.4H3.9a1.4 1.4 0 0 1-1.4-1.4z" fill="url(#gy)" stroke="#8A5C0B" stroke-width=".7"/><path d="M2.5 8.4h19v8.8a1.4 1.4 0 0 1-1.4 1.4H3.9a1.4 1.4 0 0 1-1.4-1.4z" fill="#E0A64A"/><path d="M2.5 8.4h19v2.2h-19z" fill="#FFD98A" opacity=".55"/></symbol>
-<symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M2.5 6.2a1.4 1.4 0 0 1 1.4-1.4h5l1.8 2h9.4a1.4 1.4 0 0 1 1.4 1.4v2H2.5z" fill="#C98F2E" stroke="#8A5C0B" stroke-width=".7"/><path d="M4 9.6h18.4l-2.2 9.2a1.4 1.4 0 0 1-1.4 1.1H3.2a1.2 1.2 0 0 1-1.2-1.5z" fill="url(#gy)" stroke="#8A5C0B" stroke-width=".7"/><path d="M4.6 10.6h16.8l-.5 2H4.1z" fill="#FFE3A8" opacity=".5"/></symbol>
-<symbol id="i-files" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.4" fill="url(#gb)" stroke="#1B4A80" stroke-width=".7"/><rect x="4.4" y="5.4" width="15.2" height="9.6" fill="#0B1220"/><path d="M4.4 5.4h15.2v2.2H4.4z" fill="#9FC8F5" opacity=".35"/><rect x="2" y="17.6" width="20" height="2.6" rx="1" fill="#2C5E9E"/><circle cx="12" cy="10.2" r="2.4" fill="none" stroke="#7FB6F0" stroke-width="1.1"/></symbol>
-<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 8h16l-1.6 11.2a1.6 1.6 0 0 1-1.6 1.4H7.2a1.6 1.6 0 0 1-1.6-1.4z" fill="url(#gv)" stroke="#3A328F" stroke-width=".7"/><path d="M8.4 9.2V7a3.6 3.6 0 0 1 7.2 0v2.2" fill="none" stroke="#C9C2FF" stroke-width="1.3"/><path d="M4.6 9.4h14.8l-.3 2H4.9z" fill="#B8AEFF" opacity=".4"/><circle cx="9.4" cy="13" r=".9" fill="#EDEAFF"/><circle cx="14.6" cy="13" r=".9" fill="#EDEAFF"/><path d="M9.4 16.4c1.6 1.3 3.6 1.3 5.2 0" stroke="#EDEAFF" stroke-width="1.1" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="i-bin" viewBox="0 0 24 24"><path d="M6 8h12l-1.2 12.2a1.6 1.6 0 0 1-1.6 1.4H8.8a1.6 1.6 0 0 1-1.6-1.4z" fill="#2E3B44" opacity=".85" stroke="#7E93A0" stroke-width=".7"/><path d="M5 6.6h14l-.6 2.2H5.6z" fill="#9FB2BE"/><path d="M9.4 6.6V5.2a1.2 1.2 0 0 1 1.2-1.2h2.8a1.2 1.2 0 0 1 1.2 1.2v1.4" fill="none" stroke="#9FB2BE" stroke-width="1.1"/><path d="M9.6 10.4v8M12 10.4v8M14.4 10.4v8" stroke="#7E93A0" stroke-width=".9" opacity=".8"/></symbol>
-<symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.6 3.2a5 5 0 0 0-4.3 7.4L3.6 17.3a1.6 1.6 0 0 0 2.3 2.3l6.7-6.7a5 5 0 0 0 6.6-6.1l-2.8 2.8-2.5-.7-.7-2.5z" fill="url(#gs)" stroke="#6E6E86" stroke-width=".7"/><circle cx="5.1" cy="18.4" r="1.1" fill="#2A2A36"/></symbol>
-<symbol id="i-ai" viewBox="0 0 24 24"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5A1.5 1.5 0 0 1 20 17h-8.2L7 21v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z" fill="#F4652A" stroke="#8E3E17" stroke-width=".7"/><path d="M12 6.4l1.2 3.1 3.1 1.2-3.1 1.2L12 15l-1.2-3.1-3.1-1.2 3.1-1.2z" fill="#fff"/></symbol>
-<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="url(#gb)" stroke="#1B4A80" stroke-width=".7"/><path d="M3.4 9.6h17.2M3.4 14.4h17.2" stroke="#CFE4FF" stroke-width=".9" opacity=".7"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="#CFE4FF" stroke-width=".9" opacity=".7"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#9FC8F5" opacity=".25"/></symbol>
-<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.4V6.2l9-1.8v10.8" fill="none" stroke="#B7A6FF" stroke-width="1.6"/><ellipse cx="6.8" cy="17.8" rx="2.6" ry="2" fill="#8E86FF"/><ellipse cx="15.8" cy="15.6" rx="2.6" ry="2" fill="#8E86FF"/><path d="M9 8.6l9-1.8" stroke="#DCD6FF" stroke-width="1.6"/></symbol>
 <symbol id="i-film" viewBox="0 0 24 24"><rect x="2.6" y="5" width="18.8" height="14" rx="1.6" fill="#2A2A36" stroke="#8C93A8" stroke-width=".8"/><path d="M2.6 8.4h18.8M2.6 15.6h18.8" stroke="#8C93A8" stroke-width=".8"/><path d="M6 5v3.4M10 5v3.4M14 5v3.4M18 5v3.4M6 15.6V19M10 15.6V19M14 15.6V19M18 15.6V19" stroke="#8C93A8" stroke-width=".8"/><path d="M9.8 10.4v3.2l3.2-1.6z" fill="#E4E4EC"/></symbol>
 <symbol id="i-vinyl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="#15151C" stroke="#3A3A48" stroke-width=".8"/><circle cx="12" cy="12" r="7.2" fill="none" stroke="#2C2C38" stroke-width=".7"/><circle cx="12" cy="12" r="5.4" fill="none" stroke="#26262F" stroke-width=".7"/><circle cx="12" cy="12" r="2.6" fill="url(#gv)" stroke="#0B0B10" stroke-width=".6"/><circle cx="12" cy="12" r=".7" fill="#0B0B10"/><path d="M12 2.6a9.4 9.4 0 0 1 6.6 2.7" stroke="#6E6E86" stroke-width="1.1" fill="none" opacity=".5"/></symbol>
-<symbol id="i-wiki" viewBox="0 0 24 24"><path d="M4 4.6h7.4a2.6 2.6 0 0 1 2.6 2.6v12.2a2 2 0 0 0-2-2H4z" fill="#3E8F6E" stroke="#1E5B45" stroke-width=".7"/><path d="M20 4.6h-7.4a2.6 2.6 0 0 0-2.6 2.6v12.2a2 2 0 0 1 2-2H20z" fill="#2E7A5C" stroke="#1E5B45" stroke-width=".7"/><path d="M5.4 7.4h4.6M5.4 10h4.6M14 7.4h4.6M14 10h4.6" stroke="#BFE8D6" stroke-width=".9" opacity=".8"/></symbol>
-<symbol id="i-cp" viewBox="0 0 24 24"><rect x="3" y="4.4" width="18" height="15.2" rx="1.6" fill="url(#gm)" stroke="#8C93A8" stroke-width=".8"/><path d="M6 8.4h12M6 12h12M6 15.6h12" stroke="#2A2A36" stroke-width="1.4"/><circle cx="9" cy="8.4" r="1.7" fill="#DDE3EE"/><circle cx="15" cy="12" r="1.7" fill="#DDE3EE"/><circle cx="10.4" cy="15.6" r="1.7" fill="#DDE3EE"/></symbol>
-<symbol id="i-run" viewBox="0 0 24 24"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="1.4" fill="#0E1420" stroke="#8C93A8" stroke-width=".8"/><path d="M2.6 8h18.8" stroke="#8C93A8" stroke-width=".8"/><path d="M7 11.4l3 2.6-3 2.6" fill="none" stroke="#7FE3B4" stroke-width="1.4" stroke-linecap="round"/><path d="M12.6 16.6h4.6" stroke="#7FE3B4" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<!-- app logos: Windows XP style, 48px grid, light from the top left. They live in this file so a pasted copy keeps them. -->
+<linearGradient id="xSteam" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#15181F"/><stop offset=".5" stop-color="#1D3350"/><stop offset="1" stop-color="#3F92D2"/></linearGradient>
+<linearGradient id="xChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF"/><stop offset=".45" stop-color="#C3C8D1"/><stop offset=".75" stop-color="#868D9A"/><stop offset="1" stop-color="#C9CED6"/></linearGradient>
+<linearGradient id="xCase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F8FA"/><stop offset=".5" stop-color="#C9CDD5"/><stop offset="1" stop-color="#8E95A2"/></linearGradient>
+<linearGradient id="xGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".75"/><stop offset="1" stop-color="#FFF" stop-opacity=".06"/></linearGradient>
+<linearGradient id="xFold" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#FFF6BE"/><stop offset=".45" stop-color="#FBD768"/><stop offset="1" stop-color="#E5A02A"/></linearGradient>
+<linearGradient id="xFoldB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7CE61"/><stop offset="1" stop-color="#BE801C"/></linearGradient>
+<linearGradient id="xPage" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF"/><stop offset="1" stop-color="#CFD8E8"/></linearGradient>
+<linearGradient id="xSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D74DA"/><stop offset="1" stop-color="#B9DDFB"/></linearGradient>
+<linearGradient id="xHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AD24A"/><stop offset="1" stop-color="#3B8A22"/></linearGradient>
+<linearGradient id="xBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DB6FF"/><stop offset=".5" stop-color="#2C6FE0"/><stop offset="1" stop-color="#1544A6"/></linearGradient>
+<linearGradient id="xViolet" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#B9ACFF"/><stop offset=".5" stop-color="#7260E8"/><stop offset="1" stop-color="#3D2FA6"/></linearGradient>
+<linearGradient id="xRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A72"/><stop offset=".5" stop-color="#E0301E"/><stop offset="1" stop-color="#9C1209"/></linearGradient>
+<linearGradient id="xOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC07A"/><stop offset=".5" stop-color="#F7702A"/><stop offset="1" stop-color="#C4420E"/></linearGradient>
+<linearGradient id="xGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A5E86C"/><stop offset=".5" stop-color="#43AE2E"/><stop offset="1" stop-color="#1F7414"/></linearGradient>
+<linearGradient id="xBook" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63C79A"/><stop offset=".5" stop-color="#23835A"/><stop offset="1" stop-color="#0E4E34"/></linearGradient>
+<linearGradient id="xGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4F8FC"/><stop offset=".3" stop-color="#B9C6D2"/><stop offset=".65" stop-color="#DDE6EE"/><stop offset="1" stop-color="#8496A6"/></linearGradient>
+<linearGradient id="xDisc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF"/><stop offset=".25" stop-color="#BFD6F5"/><stop offset=".45" stop-color="#F3E9C6"/><stop offset=".6" stop-color="#D9C4EE"/><stop offset=".8" stop-color="#AFC0D6"/><stop offset="1" stop-color="#F2F5F9"/></linearGradient>
+<linearGradient id="xInk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3F4A"/><stop offset="1" stop-color="#07080B"/></linearGradient>
+<radialGradient id="xOrb" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#BFE2FF"/><stop offset=".45" stop-color="#3C87E4"/><stop offset="1" stop-color="#0E3A8C"/></radialGradient>
+<symbol id="i-steam" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.6" fill="url(#xSteam)" stroke="url(#xChrome)" stroke-width="2.4"/><path d="M3.9 22.6 15.3 27.4a7 7 0 0 1 3.8-1.2l5.1-7.5a9.3 9.3 0 1 1 9.3 9.2l-7.3 5.2a7 7 0 0 1-13.8 1.6L4.6 31.5a21 21 0 0 1-.7-8.9z" fill="#F6F9FD"/><circle cx="33.5" cy="18.6" r="6.9" fill="#1B2D46"/><circle cx="33.5" cy="18.6" r="4.9" fill="#F6F9FD"/><path d="M15.9 37.4a5.3 5.3 0 1 0 1-9.2" fill="none" stroke="#1E3A5C" stroke-width="1.9"/><path d="M24 4.2c9 0 16 5 18.6 11.6C36 11 29 13.6 22 14.8 14 16 8.4 15.6 5.8 15.8 8.8 8.8 15.6 4.2 24 4.2z" fill="url(#xGloss)" opacity=".5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 48 48"><path d="M4 12.5a3 3 0 0 1 3-3h10.5l4.5 4.5h18.5a3 3 0 0 1 3 3V37a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="url(#xFoldB)" stroke="#8F5F0E" stroke-width="1.4"/><path d="M4 20a2.5 2.5 0 0 1 2.5-2.5h34.5a2.5 2.5 0 0 1 2.5 2.5v17.5a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 37.5z" fill="url(#xFold)" stroke="#9A6812" stroke-width="1.4"/><path d="M5.6 20.2a1.2 1.2 0 0 1 1.2-1.2h33.9a1.2 1.2 0 0 1 1.2 1.2" fill="none" stroke="#FFFDEB" stroke-width="1.4"/></symbol>
+<symbol id="i-folder-open" viewBox="0 0 48 48"><path d="M3 12.5a3 3 0 0 1 3-3h10.5l4.5 4.5h15.5a3 3 0 0 1 3 3V39H6a3 3 0 0 1-3-3z" fill="url(#xFoldB)" stroke="#8F5F0E" stroke-width="1.4"/><path d="M11.3 21.6a2.4 2.4 0 0 1 2.3-1.7h30.2a1.8 1.8 0 0 1 1.7 2.3l-4.8 15.9a2.6 2.6 0 0 1-2.5 1.9H5.6a1.7 1.7 0 0 1-1.6-2.2z" fill="url(#xFold)" stroke="#9A6812" stroke-width="1.4"/><path d="M12.6 22.4a1.2 1.2 0 0 1 1.1-.9h29.5" fill="none" stroke="#FFFDEB" stroke-width="1.4"/></symbol>
+<symbol id="i-files" viewBox="0 0 48 48"><path d="M4 14a3 3 0 0 1 3-3h9.5l4 4h20a3 3 0 0 1 3 3v20H4z" fill="url(#xFoldB)" stroke="#8F5F0E" stroke-width="1.4"/><g transform="rotate(-7 17 18)"><path d="M9 5.5h17V32H9z" fill="url(#xPage)" stroke="#6B7A94" stroke-width="1.2"/><path d="M12 10.5h11M12 14h11M12 17.5h11" stroke="#6F93D2" stroke-width="1.5"/></g><g transform="rotate(8 32 17)"><path d="M23 8h17.5v20H23z" fill="#FFF" stroke="#6B7A94" stroke-width="1.2"/><path d="M25 10h13.5v13H25z" fill="url(#xSky)"/><path d="M25 19.5c4-4 8-1.5 13.5-3V23H25z" fill="url(#xHill)"/></g><path d="M3.4 25.5A2.5 2.5 0 0 1 5.9 23h36.2a2.5 2.5 0 0 1 2.5 2.5L43.4 39a3 3 0 0 1-3 2.7H7.6a3 3 0 0 1-3-2.7z" fill="url(#xFold)" stroke="#9A6812" stroke-width="1.4"/><path d="M5 25.7a1.2 1.2 0 0 1 1.2-1.2h35.6a1.2 1.2 0 0 1 1.2 1.2" fill="none" stroke="#FFFDEB" stroke-width="1.4"/></symbol>
+<symbol id="i-store" viewBox="0 0 48 48"><path d="M15.5 18v-5.5a8.5 8.5 0 0 1 17 0V18" fill="none" stroke="#2B2178" stroke-width="4.6"/><path d="M15.5 18v-5.5a8.5 8.5 0 0 1 17 0V18" fill="none" stroke="url(#xChrome)" stroke-width="2.6"/><path d="M6.5 15h35l2.6 26.3a2.6 2.6 0 0 1-2.6 2.9h-35a2.6 2.6 0 0 1-2.6-2.9z" fill="url(#xViolet)" stroke="#2B2178" stroke-width="1.4"/><path d="M7.7 16.4h32.6l1 9.6c-9 4.5-22.5 1.5-34.8 3z" fill="url(#xGloss)" opacity=".55"/><g fill="#FFF"><path d="M14.4 24.6c3-1.7 5.7-1.7 8.5-.5l-1 6.7c-2.8-1.2-5.5-1.2-8.5.5z"/><path d="M24.7 24.8c2.8 1.2 5.5 1.2 8.5-.5l-1 6.7c-3 1.7-5.7 1.7-8.5.5z"/><path d="M13.1 33c3-1.7 5.7-1.7 8.5-.5l-1 6.7c-2.8-1.2-5.5-1.2-8.5.5z"/><path d="M23.4 33.2c2.8 1.2 5.5 1.2 8.5-.5l-1 6.7c-3 1.7-5.7 1.7-8.5.5z"/></g></symbol>
+<symbol id="i-bin" viewBox="0 0 48 48"><ellipse cx="24" cy="10.5" rx="16.5" ry="5" fill="#4E5D6B" stroke="#5D6E7D" stroke-width="1.4"/><path d="M7.5 10.5 11.4 40c.4 2.8 6 4.6 12.6 4.6S36.2 42.8 36.6 40l3.9-29.5c-1 2.9-8 5-16.5 5s-15.5-2.1-16.5-5z" fill="url(#xGlass)" fill-opacity=".93" stroke="#5D6E7D" stroke-width="1.4"/><ellipse cx="24" cy="10.5" rx="16.5" ry="5" fill="none" stroke="#FFF" stroke-width="1.3"/><g id="xArrows" fill="none" stroke="#2E9A2B" stroke-width="3.4"><path d="M16.5 28.2A7.7 7.7 0 0 1 24.8 22.3"/><path d="M24.7 18.2l6.6 5.2-7 3.2z" fill="#2E9A2B" stroke="none"/><g transform="rotate(120 24 30)"><path d="M16.5 28.2A7.7 7.7 0 0 1 24.8 22.3"/><path d="M24.7 18.2l6.6 5.2-7 3.2z" fill="#2E9A2B" stroke="none"/></g><g transform="rotate(240 24 30)"><path d="M16.5 28.2A7.7 7.7 0 0 1 24.8 22.3"/><path d="M24.7 18.2l6.6 5.2-7 3.2z" fill="#2E9A2B" stroke="none"/></g></g><path d="M11.3 16.5 14 39" stroke="#FFF" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></symbol>
+<symbol id="i-bin-full" viewBox="0 0 48 48"><ellipse cx="24" cy="13.5" rx="16.5" ry="5" fill="#4E5D6B" stroke="#5D6E7D" stroke-width="1.4"/><g stroke="#7C8798" stroke-width="1.1" stroke-linejoin="round"><path d="M11 15 8.8 5.2 20.5 2l4 13z" fill="#FFF"/><path d="M12.3 7.5l6.8-1.9M13.1 10.8l7-1.9" stroke="#6F93D2" stroke-width="1.4"/><path d="M21 15.5l.8-6.3 4.3-4.7 6-.5 5.3 3.8 1.3 6-4 3.2z" fill="#E4EAF4"/><path d="M26.1 4.5l2 5 9.3-1.7M28.1 9.5l-6.3 1.5M28.1 9.5l3.4 6.5" fill="none"/></g><path d="M7.5 13.5 11.4 40c.4 2.8 6 4.6 12.6 4.6S36.2 42.8 36.6 40l3.9-26.5c-1 2.9-8 5-16.5 5s-15.5-2.1-16.5-5z" fill="url(#xGlass)" fill-opacity=".95" stroke="#5D6E7D" stroke-width="1.4"/><path d="M7.7 13.7c1.2 2.8 8 4.8 16.3 4.8s15.1-2 16.3-4.8" fill="none" stroke="#FFF" stroke-width="1.3"/><use href="#xArrows" transform="translate(0 1.5)"/><path d="M11.5 19.5 14 39" stroke="#FFF" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></symbol>
+<symbol id="i-wall" viewBox="0 0 48 48"><path d="M17 35h12l2 5.5H15z" fill="#9AA1AD" stroke="#5B6270" stroke-width="1.2"/><path d="M11 43.8c0-2.4 5.4-3.8 12-3.8s12 1.4 12 3.8z" fill="url(#xCase)" stroke="#5B6270" stroke-width="1.2"/><rect x="2.5" y="4" width="41" height="31.5" rx="3.2" fill="url(#xCase)" stroke="#5B6270" stroke-width="1.4"/><path d="M6.5 8h33v23h-33z" fill="url(#xSky)"/><path d="M6.5 25c8-7 15-5 20-2.5s9 1.5 13-.5v9h-33z" fill="url(#xHill)"/><path d="M12 16.5a2.8 2.8 0 0 1 3.5-3.7 4 4 0 0 1 7.2.5 2.3 2.3 0 0 1 .6 4.5H13.5a1.5 1.5 0 0 1-1.5-1.3z" fill="#FFF" opacity=".95"/><path d="M6.5 8h33v23h-33z" fill="none" stroke="#3A4150" stroke-width="1.2"/><path d="M43.4 15.6a2.2 2.2 0 0 1 3.2 2.9L34.8 33.4l-4-3.3z" fill="#F4B23C" stroke="#7F4E0B" stroke-width="1.2"/><path d="M30.8 30.1l4 3.3-2 2.6-4.1-3.5z" fill="url(#xCase)" stroke="#5B6270" stroke-width="1"/><path d="M28.7 32.5l4.1 3.5c.3 4.3-4.6 7.3-10.3 6.3 3-1.8 1.8-7.8 6.2-9.8z" fill="url(#xRed)" stroke="#7A0F08" stroke-width="1.1"/></symbol>
+<symbol id="i-tube" viewBox="0 0 48 48"><path d="M15 3.5 24 12 34.5 2.5" fill="none" stroke="#4A505C" stroke-width="3.6" stroke-linecap="round"/><path d="M15 3.5 24 12 34.5 2.5" fill="none" stroke="#DDE1E8" stroke-width="1.7" stroke-linecap="round"/><path d="M11 40h6l-1.5 5h-4zM31 40h6l-.5 5h-4z" fill="#5B6270"/><rect x="2.5" y="11" width="43" height="30.5" rx="5.5" fill="url(#xCase)" stroke="#5B6270" stroke-width="1.4"/><rect x="6" y="14.5" width="36" height="23.5" rx="4" fill="url(#xRed)" stroke="#6E0D06" stroke-width="1.3"/><path d="M10 15.5h28a3 3 0 0 1 3 3v5c-10 4.5-22 1-34 3.5v-8.5a3 3 0 0 1 3-3z" fill="url(#xGloss)" opacity=".6"/><path d="M19 19.3v14a.9.9 0 0 0 1.4.8L31.8 27a.9.9 0 0 0 0-1.5l-11.4-7a.9.9 0 0 0-1.4.8z" fill="#FFF" stroke="#8A140B" stroke-width=".9"/></symbol>
+<symbol id="i-ai" viewBox="0 0 48 48"><path d="M8.5 5h31A5.5 5.5 0 0 1 45 10.5v19a5.5 5.5 0 0 1-5.5 5.5H24l-10.5 9.5V35h-5A5.5 5.5 0 0 1 3 29.5v-19A5.5 5.5 0 0 1 8.5 5z" fill="url(#xOrange)" stroke="#8A2E08" stroke-width="1.5"/><path d="M8.8 6.6h30.4a4 4 0 0 1 4 4v6c-12 5.5-25 1-38.4 4v-10a4 4 0 0 1 4-4z" fill="url(#xGloss)" opacity=".6"/><path d="M21.5 8.8c1.3 7.3 3.9 9.9 11.2 11.2-7.3 1.3-9.9 3.9-11.2 11.2-1.3-7.3-3.9-9.9-11.2-11.2 7.3-1.3 9.9-3.9 11.2-11.2z" fill="#FFF" stroke="#B8420F" stroke-width=".8"/><path d="M35 21.5c.7 3.7 2 5 5.7 5.7-3.7.7-5 2-5.7 5.7-.7-3.7-2-5-5.7-5.7 3.7-.7 5-2 5.7-5.7z" fill="#FFF" stroke="#B8420F" stroke-width=".7"/></symbol>
+<symbol id="i-globe" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20.5" fill="url(#xOrb)" stroke="#0C2F70" stroke-width="1.5"/><path d="M9 12.5c4-5 9.5-7 14-7.3l3 2.8-4 3 1.5 3.5-5 2-1 4.5-4.5.5 1 4 5 1 3.5 4-2.5 5-1 6.5c-4-2-6-7-6.5-11.5L7.5 27 4.8 20c.7-3 2.2-5.5 4.2-7.5zM31 13l5-3.5c4 3.5 6.5 8 7 13l-3 6.5-2 6-5 2.5-2-7.5-4.5-2-1-6 3.5-4z" fill="url(#xGreen)" stroke="#1D5E17" stroke-width=".8" stroke-linejoin="round"/><path d="M24 4.8c8.5 0 14.5 4.4 17 10.2-9.5-2.5-22.5 4-34.3 1.5C9.3 9.5 16 4.8 24 4.8z" fill="url(#xGloss)" opacity=".7"/></symbol>
+<symbol id="i-music" viewBox="0 0 48 48"><circle cx="21" cy="26" r="18.5" fill="url(#xDisc)" stroke="#5C6678" stroke-width="1.4"/><circle cx="21" cy="26" r="6.2" fill="#E9EDF3" stroke="#8D97A8" stroke-width="1.2"/><circle cx="21" cy="26" r="2.3" fill="#3B424E"/><path d="M24 37V10.5L44 5v25.5a5.6 4.6 0 1 1-4-4.3V14.5l-12 3.3V37a5.6 4.6 0 1 1-4-4.3z" fill="url(#xViolet)" stroke="#251B70" stroke-width="1.4" stroke-linejoin="round"/><path d="M25.6 11.8 42.4 7.2" stroke="#E3DDFF" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="i-wiki" viewBox="0 0 48 48"><path d="M10 38.5 38 35v6.5L12 45c-3 .3-5-1.5-5-4z" fill="url(#xPage)" stroke="#47705D" stroke-width="1.2"/><path d="M12.5 41.8 38 38.6" stroke="#8C9BB0" stroke-width="1"/><path d="M12 6.5 38.5 3a2 2 0 0 1 2.3 2v29a2 2 0 0 1-1.8 2L12 39.3c-3 .4-5 1-5 3.2V12c0-3 2-5.1 5-5.5z" fill="url(#xBook)" stroke="#083A25" stroke-width="1.4"/><path d="M13 7.8v30" stroke="#0A4A30" stroke-width="1.5" opacity=".7"/><path d="M14.8 7.7 38.3 4.6" stroke="#C6F2DD" stroke-width="1.3" opacity=".8"/><path d="M27 10.5l2.6 5.7 6.1.2-4.7 4.2 1.6 6-5.4-2.9-5.1 3.9 1.1-6.3-5-3.3 6-1z" fill="url(#xFold)" stroke="#8F5F0E" stroke-width="1" stroke-linejoin="round"/></symbol>
+<symbol id="i-cp" viewBox="0 0 48 48"><rect x="3" y="5" width="37" height="32" rx="3" fill="url(#xPage)" stroke="#46536B" stroke-width="1.4"/><path d="M3.7 8a2.3 2.3 0 0 1 2.3-2.3h31A2.3 2.3 0 0 1 39.3 8v4.5H3.7z" fill="url(#xBlue)"/><path d="M8.5 19h22M8.5 25.5h22M8.5 32h12" stroke="#8D99AE" stroke-width="2.2" stroke-linecap="round"/><rect x="12" y="15.8" width="5" height="6.4" rx="1.2" fill="url(#xGreen)" stroke="#1C5A13"/><rect x="18.5" y="22.3" width="5" height="6.4" rx="1.2" fill="url(#xOrange)" stroke="#8A2E08"/><path d="M32.6 21.5h4.8l.8 3.5 2.3 1 3-1.9 3.4 3.4-1.9 3 1 2.3.0 0 1 .3v4.6l-1 .3-1 2.3 1.9 3-3.4 3.4-3-1.9-2.3 1-.3 1h-4.8l-.3-1-2.3-1-3 1.9-3.4-3.4 1.9-3-1-2.3-1-.3v-4.6l1-.3 1-2.3-1.9-3 3.4-3.4 3 1.9 2.3-1z" transform="translate(-1 -1.5)" fill="url(#xChrome)" stroke="#4A5261" stroke-width="1.3" stroke-linejoin="round"/><circle cx="34" cy="33.7" r="4.7" fill="#39414F" stroke="#F5F7FA" stroke-width="1.3"/></symbol>
+<symbol id="i-run" viewBox="0 0 48 48"><path d="M2 20h9M4.5 27h6.5M1.5 34h9.5" stroke="#7DB6FF" stroke-width="2.6" stroke-linecap="round"/><rect x="13" y="7" width="32" height="34" rx="3" fill="url(#xPage)" stroke="#46536B" stroke-width="1.4"/><path d="M13.7 10A2.3 2.3 0 0 1 16 7.7h26a2.3 2.3 0 0 1 2.3 2.3v5H13.7z" fill="url(#xBlue)"/><path d="M36.5 9.5h5v3.5h-5z" fill="url(#xRed)"/><path d="M18 24.5h10v-6L41 28.5 28 38.5v-6H18z" fill="url(#xGreen)" stroke="#1C5A13" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="i-cmd" viewBox="0 0 48 48"><rect x="2.5" y="6" width="43" height="36" rx="3" fill="url(#xCase)" stroke="#464D5A" stroke-width="1.4"/><path d="M3.2 9a2.3 2.3 0 0 1 2.3-2.3h37A2.3 2.3 0 0 1 44.8 9v5H3.2z" fill="url(#xBlue)"/><path d="M37.5 8.5h5V12h-5z" fill="url(#xRed)"/><path d="M5.5 15.5h37v23.5h-37z" fill="url(#xInk)"/><path d="M17.3 22.3a4.8 4.8 0 1 0 0 7.4M22.5 23.3v.2M22.5 29.2v.2M27 20l5 12M34 33h6" fill="none" stroke="#F2F4F7" stroke-width="2.7" stroke-linecap="round"/></symbol>
+<symbol id="i-game" viewBox="0 0 48 48"><path d="M24 14c0-5 5-3.5 5-8" fill="none" stroke="#4A505C" stroke-width="2.6" stroke-linecap="round"/><path d="M14 12.5h20c6.5 0 9.7 4.5 10.8 10.5l1.7 11c.9 7-6.3 9-10 4.5L32 33H16l-4.5 5.5c-3.7 4.5-10.9 2.5-10-4.5l1.7-11C4.3 17 7.5 12.5 14 12.5z" fill="url(#xCase)" stroke="#4A5261" stroke-width="1.5"/><path d="M14 14h20c5 0 7.7 3 9 7.5-12 3.5-26-1-38 0C6.3 17 9 14 14 14z" fill="url(#xGloss)"/><path d="M12 18.5h4v3.7h3.7v4H16V30h-4v-3.8H8.3v-4H12z" fill="url(#xInk)"/><circle cx="34" cy="19" r="2.5" fill="url(#xGreen)" stroke="#1C5A13" stroke-width=".8"/><circle cx="39" cy="23.8" r="2.5" fill="url(#xRed)" stroke="#7A0F08" stroke-width=".8"/><circle cx="29" cy="23.8" r="2.5" fill="url(#xBlue)" stroke="#123A8A" stroke-width=".8"/><circle cx="34" cy="28.5" r="2.5" fill="url(#xFold)" stroke="#8F5F0E" stroke-width=".8"/></symbol>
+<symbol id="i-notepad" viewBox="0 0 48 48"><path d="M7 8h30v36H7z" fill="#1C4C9C" stroke="#12326B" stroke-width="1.4"/><path d="M9 7h29.5v33.5H9z" fill="url(#xPage)" stroke="#5E6C86" stroke-width="1.2"/><path d="M9 7h29.5v6.5H9z" fill="url(#xBlue)"/><path d="M13.5 20h20M13.5 25.5h20M13.5 31h13" stroke="#7C9BD0" stroke-width="1.8"/><path d="M13 3.8v6.4M18.4 3.8v6.4M23.8 3.8v6.4M29.2 3.8v6.4M34.6 3.8v6.4" stroke="#3E4654" stroke-width="3.2" stroke-linecap="round"/><path d="M13 3.8v6.4M18.4 3.8v6.4M23.8 3.8v6.4M29.2 3.8v6.4M34.6 3.8v6.4" stroke="#E8EBF0" stroke-width="1.5" stroke-linecap="round"/><path d="M41.5 17.5l4.5 3.8L31 39l-6 3 1.7-6.6z" fill="url(#xFold)" stroke="#8F5F0E" stroke-width="1.2" stroke-linejoin="round"/><path d="M41.5 17.5l1.6-1.9c1.8-1.8 6 1.7 4.5 3.8L46 21.3z" fill="url(#xRed)" stroke="#7A0F08" stroke-width="1"/><path d="M25.8 39 25 42l2.8-1.4z" fill="#22262E"/></symbol>
+<symbol id="i-doc" viewBox="0 0 48 48"><path d="M9 3.5h20.5L40 14v28.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-37a2 2 0 0 1 2-2z" fill="url(#xPage)" stroke="#5E6C86" stroke-width="1.5"/><path d="M29.5 3.5V12a2 2 0 0 0 2 2H40z" fill="#B4C4DE" stroke="#5E6C86" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 14h11M13 21h21M13 28h21M13 35h14" stroke="#5F87CC" stroke-width="2.2"/></symbol>
+<symbol id="i-tools" viewBox="0 0 48 48"><g transform="rotate(45 24 24)"><path d="M21.5 1.5h5l-.8 5v17h-3.4v-17z" fill="url(#xChrome)" stroke="#4A5261" stroke-width="1.2"/><path d="M19.5 24.5h9l1 3.5-.8 15.5a3 3 0 0 1-3 2.8h-3.4a3 3 0 0 1-3-2.8L18.5 28z" fill="url(#xRed)" stroke="#7A0F08" stroke-width="1.3"/><path d="M22 28.5v14" stroke="#FFC4B8" stroke-width="1.6" stroke-linecap="round"/></g><g transform="rotate(-45 24 24)"><path d="M20 2a8.5 8.5 0 0 0-.8 15.5l1.3 22.5a3.6 3.6 0 0 0 7 0l1.3-22.5A8.5 8.5 0 0 0 28 2v8.5l-4 2.5-4-2.5z" fill="url(#xChrome)" stroke="#4A5261" stroke-width="1.4" stroke-linejoin="round"/><circle cx="24" cy="39.5" r="1.7" fill="#39414F"/></g></symbol>
+<symbol id="i-help" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20.5" fill="url(#xOrb)" stroke="#F4F7FB" stroke-width="2.6"/><circle cx="24" cy="24" r="22" fill="none" stroke="#0C2F70" stroke-width="1.2"/><path d="M17 18.5c0-9.5 14.5-9 14.5-.5 0 5.5-7 5.5-7 11.5" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round"/><circle cx="24.5" cy="36.8" r="3.1" fill="#FFF"/><path d="M24 5.8c7.5 0 13.5 4 16 9.7-9-2-21 3-32 1C10.5 10 16.5 5.8 24 5.8z" fill="url(#xGloss)" opacity=".6"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.4 15.4 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-game" viewBox="0 0 24 24"><path d="M7.4 7.6h9.2a5 5 0 0 1 4.9 4l.5 4.2a2.6 2.6 0 0 1-4.6 2l-1.6-1.8H8.2l-1.6 1.8a2.6 2.6 0 0 1-4.6-2l.5-4.2a5 5 0 0 1 4.9-4z" fill="url(#gv)" stroke="#3A328F" stroke-width=".8"/><path d="M7.6 11v3.2M6 12.6h3.2" stroke="#EDEAFF" stroke-width="1.2" stroke-linecap="round"/><circle cx="15.4" cy="11.6" r="1" fill="#EDEAFF"/><circle cx="17.6" cy="13.6" r="1" fill="#EDEAFF"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.4l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.4l-5.4 2.9 1-6.1L3.2 9.9l6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
 <symbol id="i-star-on" viewBox="0 0 24 24"><path d="M12 3.4l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.4l-5.4 2.9 1-6.1L3.2 9.9l6.1-.9z" fill="url(#gy)" stroke="#B47A16" stroke-width="1.1"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M14.6 3.4 20 8.8l-2.6 1.2-4 4 .4 3-1.4 1.4-6.8-6.8 1.4-1.4 3 .4 4-4z" fill="url(#gr)" stroke="#7A1F1F" stroke-width=".7"/><path d="M8.6 15.4 4 20" stroke="#C9C9D8" stroke-width="1.4" stroke-linecap="round"/></symbol>
@@ -1902,7 +1931,6 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
 <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M9.4 5.4 16.6 12l-7.2 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M5.4 14.6 12 7.4l6.6 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-disk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.6" fill="url(#gm)" stroke="#8C93A8" stroke-width=".8"/><rect x="6" y="4" width="12" height="7" fill="#0E1420" stroke="#8C93A8" stroke-width=".7"/><rect x="14.4" y="5.2" width="2.2" height="4.6" fill="#7FE3B4"/><rect x="6.6" y="13.4" width="10.8" height="5" fill="#1A2432" stroke="#8C93A8" stroke-width=".7"/></symbol>
-<symbol id="i-doc" viewBox="0 0 24 24"><path d="M5.4 3.4h8.4l5 5v12.2a1 1 0 0 1-1 1H5.4a1 1 0 0 1-1-1V4.4a1 1 0 0 1 1-1z" fill="#E4E4EC" stroke="#8C93A8" stroke-width=".8"/><path d="M13.8 3.4v5h5" fill="#B9B9C8" stroke="#8C93A8" stroke-width=".8"/><path d="M7.4 12h9M7.4 15h9M7.4 18h5.6" stroke="#8C93A8" stroke-width="1"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M7 7.4h10l-1 12.4a1.4 1.4 0 0 1-1.4 1.2h-5.2a1.4 1.4 0 0 1-1.4-1.2z" fill="#3A3A48" stroke="#9FB2BE" stroke-width=".8"/><path d="M5.6 5.6h12.8l-.5 2H6.1z" fill="#9FB2BE"/></symbol>
 <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0 0 17.6c1.4 0 2-1 1.5-2-.6-1.4.3-2.4 1.8-2.4h1.9A3.6 3.6 0 0 0 20.8 13 9 9 0 0 0 12 3.2z" fill="url(#gm)" stroke="#8C93A8" stroke-width=".8"/><circle cx="9" cy="8.4" r="1.4" fill="#F08A7E"/><circle cx="14.6" cy="7.6" r="1.4" fill="#7FB6F0"/><circle cx="7.4" cy="13" r="1.4" fill="#7ED9A8"/><circle cx="12.6" cy="11.8" r="1.4" fill="#F5C86A"/></symbol>
 <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.4h3.6L12 5.6v12.8L7.6 14.6H4z" fill="currentColor"/><path d="M15 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
@@ -1964,6 +1992,15 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v1.9.1 \u2014 new app logos',
+        date: '2027 \u00b7 logos',
+        items: [
+          ['new', 'Every built-in app has a new logo in the Windows XP style, and the desktop shows them larger. FluxTube, Wallpaper Engine, Notepad, Command Prompt and the tour each have their own now, where they used to borrow a general one.'],
+          ['new', 'The Recycle Bin fills with paper when something is in it and goes back to empty when you clear it.'],
+          ['fix', 'The Fluxus Browser logo is part of the page, so it also shows when FluxusXP is pasted into an HTML editor.']
+        ]
+      },
       {
         version: 'v1.9.0 \u2014 1,653 wallpapers',
         date: '2027 \u00b7 wallpapers',
@@ -3848,7 +3885,8 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 const ico = (id, cls = '') => (/[./:]/.test(id)
   ? `<img class="ico-img ${cls}" src="${esc(id)}" alt="" onerror="this.outerHTML=ico('game')">`
   : `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`);
-const XP_LOGO = 'fluxusxp-logo.png';
+/* fluxusxp-logo.png, written into the page so a pasted copy still has it */
+const XP_LOGO = 'data:image/png;base64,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';
 /* a game's own logo, by entry or by title; the gamepad only when no stash has a picture */
 const gameLogo = (g) => {
   const e = g && typeof g === 'object' ? g : CAT.map.get(normKey(g || ''));
@@ -3892,8 +3930,8 @@ const DESK_DEFAULT = [
   { id: 'app:files', name: 'My Files', icon: 'files', kind: 'app', app: 'files' },
   { id: 'app:store', name: 'Fluxus Store', icon: 'store', kind: 'app', app: 'store' },
   { id: 'app:bin', name: 'Recycle Bin', icon: 'bin', kind: 'app', app: 'bin' },
-  { id: 'app:wall', name: 'Wallpaper Engine', icon: 'palette', kind: 'app', app: 'wall' },
-  { id: 'app:youtube', name: 'FluxTube', icon: 'play', kind: 'app', app: 'youtube' },
+  { id: 'app:wall', name: 'Wallpaper Engine', icon: 'wall', kind: 'app', app: 'wall' },
+  { id: 'app:youtube', name: 'FluxTube', icon: 'tube', kind: 'app', app: 'youtube' },
   { id: 'app:browser', name: 'Fluxus Browser', icon: 'globe', kind: 'app', app: 'browser' },
   { id: 'app:ai', name: 'Fluxus AI', icon: 'ai', kind: 'app', app: 'ai' }
 ];
@@ -3926,7 +3964,13 @@ const freshNames = (list) => (Array.isArray(list) ? list : []).map((it) =>
   it && it.id === 'app:store' && it.name === 'Obsidian Store' ? Object.assign({}, it, { name: 'Fluxus Store' }) : it);
 ST.pinned = freshNames(ST.pinned); ST.deleted = freshNames(ST.deleted);
 const savePinned = () => { ST.pinned = freshNames(ST.pinned); store.set('pinned', ST.pinned); };
-const saveDeleted = () => { ST.deleted = freshNames(ST.deleted); store.set('deleted', ST.deleted); };
+/* the bin on the desktop shows paper while something is in it */
+const binIcon = () => (ST.deleted.length ? 'bin-full' : 'bin');
+const saveDeleted = () => {
+  ST.deleted = freshNames(ST.deleted); store.set('deleted', ST.deleted);
+  const g = $('#icons .ico[data-id="app:bin"] .g');
+  if (g) g.innerHTML = ico(binIcon());
+};
 /* a desktop saved before the browser existed gets its two icons once; deleting them sticks */
 if (!store.get('pinnedBrowser', false)) {
   const have = ST.pinned.concat(ST.deleted).map((x) => x && x.id);
@@ -4817,11 +4861,12 @@ document.addEventListener('keydown', (e) => {
    ============================================================ */
 const APP_ICON = {
   steam: 'steam', files: 'files', store: 'store', bin: 'bin', cp: 'cp',
-  media: 'music', fmhy: 'wiki', tools: 'tools', browser: XP_LOGO, run: 'run', cmd: 'run', game: 'game', stash: 'folder',
-  wall: 'palette', notepad: 'doc', youtube: 'play', ai: 'ai'
+  media: 'music', fmhy: 'wiki', tools: 'tools', browser: XP_LOGO, run: 'run', cmd: 'cmd', game: 'game', stash: 'folder',
+  wall: 'wall', notepad: 'notepad', youtube: 'tube', ai: 'ai'
 };
 
 function iconOf(it) {
+  if (it.app === 'bin') return binIcon();
   if (it.kind === 'app') return APP_ICON[it.app] || 'doc';
   if (it.kind === 'stash') return 'folder';
   if (it.kind === 'game') return gameLogo(it.cover ? it : it.name);
@@ -5000,12 +5045,12 @@ function renderStart() {
     ['Browsers', 'globe', () => openApp('store', 'browsers')],
     ['FMHY', 'wiki', () => openApp('fmhy')],
     ['Random game', 'game', () => luckyGame()],
-    ['Notepad', 'doc', () => openApp('notepad')],
+    ['Notepad', 'notepad', () => openApp('notepad')],
     ['Media Player', 'music', () => openApp('media')],
-    ['FluxTube', 'play', () => openApp('youtube')],
-    ['Wallpaper Engine', 'palette', () => openApp('wall')],
+    ['FluxTube', 'tube', () => openApp('youtube')],
+    ['Wallpaper Engine', 'wall', () => openApp('wall')],
     ['Control Panel', 'cp', () => openApp('cp')],
-    ['Tour FluxusXP', 'wiki', () => startTour()],
+    ['Tour FluxusXP', 'help', () => startTour()],
     ['Run…', 'run', () => openRun()]
   ];
   $('#start').innerHTML = `
@@ -5025,8 +5070,8 @@ function renderStart() {
       <div class="r">
         ${right.map(([l, i, fn]) => `<button class="mi" data-r="${l}"><span class="g">${ico(i)}</span><span class="t">${l}</span></button>`).join('')}
         <div class="sep"></div>
-        <button class="mi" data-r="cmd"><span class="g">${ico('run')}</span><span class="t">Command Prompt</span></button>
-        <button class="mi" data-r="recycle"><span class="g">${ico('bin')}</span><span class="t">Recycle Bin</span></button>
+        <button class="mi" data-r="cmd"><span class="g">${ico('cmd')}</span><span class="t">Command Prompt</span></button>
+        <button class="mi" data-r="recycle"><span class="g">${ico(binIcon())}</span><span class="t">Recycle Bin</span></button>
       </div>
     </div>
     <div class="ft-search">
@@ -5134,15 +5179,15 @@ function runSuggestions(q) {
   if (!k) return [];
   const out = [];
   const apps = [['steam', 'Steam', 'steam'], ['files', 'My Files', 'files'], ['store', 'Fluxus Store', 'store'],
-    ['notepad', 'Notepad', 'doc'], ['media', 'Media Player', 'music'], ['youtube', 'FluxTube', 'play'], ['fmhy', 'FMHY', 'wiki'],
+    ['notepad', 'Notepad', 'notepad'], ['media', 'Media Player', 'music'], ['youtube', 'FluxTube', 'tube'], ['fmhy', 'FMHY', 'wiki'],
     ['browser', 'Fluxus Browser', XP_LOGO], ['ai', 'Fluxus AI', 'ai'],
-    ['wall', 'Wallpaper Engine', 'palette'], ['cp', 'Control Panel', 'cp'], ['bin', 'Recycle Bin', 'bin'], ['cmd', 'Command Prompt', 'run']];
+    ['wall', 'Wallpaper Engine', 'wall'], ['cp', 'Control Panel', 'cp'], ['bin', 'Recycle Bin', binIcon()], ['cmd', 'Command Prompt', 'cmd']];
   apps.filter(([id, n]) => normKey(n).indexOf(k) > -1 || normKey(id).indexOf(k) === 0)
     .forEach(([id, n, icon]) => out.push({
       label: n, hint: 'app', icon,
       run: () => (id === 'cmd' ? openCmd() : id === 'fmhy' ? openWiki() : openApp(id))
     }));
-  if ('tourfluxusxp tutorial'.indexOf(k) > -1) out.push({ label: 'Tour FluxusXP', hint: 'app', icon: 'wiki', run: startTour });
+  if ('tourfluxusxp tutorial'.indexOf(k) > -1) out.push({ label: 'Tour FluxusXP', hint: 'app', icon: 'help', run: startTour });
   CONFIG.stashes.filter((x) => normKey(x.name).indexOf(k) > -1).slice(0, 3)
     .forEach((x) => out.push({ label: x.name, hint: 'stash', icon: 'folder', run: () => openApp('files', x.id) }));
   CAT.list.filter((g) => normKey(g.title).indexOf(k) > -1).slice(0, 7)
@@ -5216,7 +5261,7 @@ function openCmd(pre) {
   };
   if (WM.wins.has('cmd')) { WM.focus('cmd'); if (pre) run(pre); return; }
   const win = WM.open({
-    id: 'cmd', title: 'C:\\WINDOWS\\system32\\cmd.exe', icon: 'run', w: 660, h: 400,
+    id: 'cmd', title: 'C:\\WINDOWS\\system32\\cmd.exe', icon: 'cmd', w: 660, h: 400,
     body: `<div class="cmd"><div class="cmd-out" id="cmdOut"></div>
       <div class="cmd-in"><span>C:\\Games&gt;</span><input id="cmdIn" autocomplete="off" spellcheck="false"></div></div>`
   });
@@ -5631,9 +5676,9 @@ function openApp(id, arg) {
     store: { title: 'Fluxus Store', icon: 'store', w: 920, h: 600, build: buildStore },
     bin: { title: 'Recycle Bin', icon: 'bin', w: 620, h: 440, build: buildBin },
     cp: { title: 'Control Panel', icon: 'cp', w: 780, h: 560, build: buildCP },
-    notepad: { title: 'Notepad', icon: 'doc', w: 720, h: 480, build: buildNotepad },
-    wall: { title: 'Wallpaper Engine', icon: 'palette', w: 1000, h: 620, build: buildWall },
-    youtube: { title: 'FluxTube', icon: 'play', w: Math.min(1100, innerWidth - 60), h: Math.min(720, innerHeight - 80), build: buildYouTube },
+    notepad: { title: 'Notepad', icon: 'notepad', w: 720, h: 480, build: buildNotepad },
+    wall: { title: 'Wallpaper Engine', icon: 'wall', w: 1000, h: 620, build: buildWall },
+    youtube: { title: 'FluxTube', icon: 'tube', w: Math.min(1100, innerWidth - 60), h: Math.min(720, innerHeight - 80), build: buildYouTube },
     browser: { title: 'Fluxus Browser', icon: XP_LOGO, w: Math.min(1100, innerWidth - 60), h: Math.min(720, innerHeight - 80), build: buildBrowser },
     ai: { title: 'Fluxus AI', icon: 'ai', w: Math.min(560, innerWidth - 40), h: Math.min(660, innerHeight - 80), build: buildAI }
   }[id];
@@ -8021,7 +8066,7 @@ const TOOLS = { list: [], state: 'idle' };
 const FM_ICON = {
   home: 'files', adblock: 'x', artificialintelligence: 'cp', streaming: 'film', music: 'music',
   gaming: 'game', reading: 'doc', downloading: 'disk', torrenting: 'globe', educational: 'star',
-  mobile: 'tools', linux: 'run', noneng: 'globe', misc: 'folder', storage: 'files',
+  mobile: 'tools', linux: 'cmd', noneng: 'globe', misc: 'folder', storage: 'files',
   streamsitegrading: 'search', backups: 'disk', fmhydiscord: 'wiki'
 };
 
@@ -8055,8 +8100,8 @@ function buildStore(body, win, arg) {
         <div class="hd" style="margin-top:12px">Shortcuts</div>
         <button data-sec="steam"><span class="g">${ico('steam')}</span><span>Steam</span></button>
         <button data-sec="files"><span class="g">${ico('files')}</span><span>My Files</span></button>
-        <button data-sec="bin"><span class="g">${ico('bin')}</span><span>Recycle Bin</span></button>
-        <button data-sec="wall"><span class="g">${ico('palette')}</span><span>Wallpaper Engine</span></button>
+        <button data-sec="bin"><span class="g">${ico(binIcon())}</span><span>Recycle Bin</span></button>
+        <button data-sec="wall"><span class="g">${ico('wall')}</span><span>Wallpaper Engine</span></button>
         <button data-sec="cp"><span class="g">${ico('cp')}</span><span>Control Panel</span></button>
       </aside>
       <div class="sto-main" id="stoMain"></div>
@@ -8172,7 +8217,7 @@ function buildStore(body, win, arg) {
       <div class="sto-cards">
         <button class="sto-card" data-md="music"><span class="g">${ico('music')}</span><span><b>Music</b><p>Search Audius, build a queue, keep it playing while you browse.</p><span class="go">Open player →</span></span></button>
         <button class="sto-card" data-md="movies"><span class="g">${ico('film')}</span><span><b>Movies &amp; TV</b><p>The m0vies app framed in a window, resolved from its own host list.</p><span class="go">Open player →</span></span></button>
-        <button class="sto-card" data-yt><span class="g">${ico('play')}</span><span><b>FluxTube</b><p>Search and watch YouTube in a window, through a TypeType server.</p><span class="go">Open window →</span></span></button>
+        <button class="sto-card" data-yt><span class="g">${ico('tube')}</span><span><b>FluxTube</b><p>Search and watch YouTube in a window, through a TypeType server.</p><span class="go">Open window →</span></span></button>
       </div>
       <div class="sto-sec"><h3>How it stays playing</h3><span class="ln"></span></div>
       <p class="sub">The audio element lives on the page, not in the window, so minimising or closing the player keeps the track running. The tray speaker only switches the interface sounds.</p>`;
@@ -8315,7 +8360,7 @@ function buildCP(body, win, arg) {
           <button class="btn" data-wp-add>${ico('film')} Add a picture, GIF or video</button>
           <button class="btn" data-wp-conv>${ico('tools')} Convert a video</button>
           <button class="btn" data-wp-col>${ico('search')} Browse the collection</button>
-          <button class="btn" data-wp-open>${ico('palette')} Wallpaper engine</button>
+          <button class="btn" data-wp-open>${ico('wall')} Wallpaper engine</button>
           <button class="btn" data-wp-pause>${ico(PREF.wpPause ? 'play' : 'pause')} ${PREF.wpPause ? 'Resume' : 'Pause'} moving walls</button>
         </div>
         <input type="file" id="cpWpFile" accept="image/*,video/*,.gif" hidden>
@@ -8771,7 +8816,7 @@ function buildCP(body, win, arg) {
         </select></div>
       <div class="cp-box"><b>Welcome</b>
         ${T('tabAsk', 'Ask how to open FluxusXP', 'The first screen, with the about:blank and blob: tabs. Off means it always opens in the tab you are in.')}
-        <div style="margin-top:8px"><button class="btn" data-tour>${ico('wiki')} Take the tour</button></div></div>
+        <div style="margin-top:8px"><button class="btn" data-tour>${ico('help')} Take the tour</button></div></div>
 
       <div class="cp-sec">Duplicates &amp; mirrors</div>
       <div class="cp-box"><b>Duplicate listings</b>
@@ -9863,7 +9908,7 @@ function welcomeGate(start) {
 function welcomeAsk() {
   if (store.get('newcomer', null) !== null) return;
   const el = welcomeScreen('Welcome', 'Are you new to Windows XP?', [
-    { id: 'yes', icon: 'wiki', name: 'Yes, show me how it works', hint: 'A short tour. You try each thing yourself, and it takes about two minutes.' },
+    { id: 'yes', icon: 'help', name: 'Yes, show me how it works', hint: 'A short tour. You try each thing yourself, and it takes about two minutes.' },
     { id: 'no', icon: 'flag', name: 'No, take me to the desktop', hint: 'You already know your way around.' }
   ], '<span>You can take the tour at any time from the Start menu.</span>');
   $$('[data-go]', el).forEach((b) => b.onclick = () => {
@@ -10094,7 +10139,7 @@ function boot() {
   setSound(ST.sound);
 
   $('#accBtn').innerHTML = ico('palette');
-  $('#wallBtn').innerHTML = ico('files');
+  $('#wallBtn').innerHTML = ico('wall');
   $('#sndBtn').innerHTML = ico(ST.sound ? 'vol' : 'mute');
 
   applyTitle();
@@ -10143,7 +10188,7 @@ function boot() {
       { label: 'New Shortcut…', icon: 'run', run: newShortcut },
       '-',
       { label: 'Reset Desktop', icon: 'disk', run: resetDesktop },
-      { label: 'Display Properties', icon: 'palette', run: () => openApp('cp', 'appearance') },
+      { label: 'Display Properties', icon: 'wall', run: () => openApp('cp', 'appearance') },
       { label: 'Run…', icon: 'run', run: openRun }
     ]);
   });
