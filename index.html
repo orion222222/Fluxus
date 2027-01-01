@@ -985,6 +985,301 @@ select.txt{padding-right:20px; text-overflow:ellipsis}
 .win[data-dialog="true"] .win-bar{cursor:default}
 .win[data-dialog="true"] .win-body{overflow:hidden}
 
+/* ============================================================
+   Steam · classic skins (2013 geometry, Fluxus tint)
+   ============================================================ */
+.st[data-skin="classic"]{
+  --s-bg:#141414; --s-panel:#1f1f1f; --s-panel2:#272727; --s-line:#333; --s-line2:#474747;
+  --s-text:#c3c3c3; --s-dim:#8b8b8b; --s-sel:#2c2c2c; --s-acc:var(--acc); --s-acc-ink:#0a0a0a;
+}
+.st[data-skin="classic"][data-tone="steam2013"]{
+  --s-bg:#1b1b1b; --s-panel:#232323; --s-panel2:#2c2c2c; --s-acc:#a4d007; --s-acc-ink:#101605;
+}
+.st[data-skin="classic"][data-tone="steam2015"]{
+  --s-bg:#1b2838; --s-panel:#22303f; --s-panel2:#2a475e; --s-line:#33475b; --s-line2:#4a6b85;
+  --s-text:#c7d5e0; --s-dim:#7f98ab; --s-sel:#2a475e; --s-acc:#67c1f5; --s-acc-ink:#0b1a26;
+}
+.st[data-skin="classic"]{background:var(--s-bg); color:var(--s-text)}
+.st[data-skin="classic"] .st-top{
+  background:linear-gradient(180deg,#2a2a2a,#1c1c1c); border-bottom:1px solid var(--s-line); padding:5px 8px; gap:8px;
+}
+.st[data-skin="classic"][data-tone="steam2015"] .st-top{background:linear-gradient(180deg,#22303f,#17222e)}
+.st[data-skin="classic"] .st-top .mark{color:#eaeaea; font-size:12px}
+.st[data-skin="classic"] .st-top .mark span{color:var(--s-acc)}
+.st[data-skin="classic"] .st-tab{
+  border-radius:0; border:1px solid transparent; padding:4px 13px; font:11px Tahoma; color:var(--s-dim);
+  letter-spacing:.04em; background:transparent;
+}
+.st[data-skin="classic"] .st-tab:hover{color:#fff; background:#2e2e2e}
+.st[data-skin="classic"] .st-tab[aria-selected="true"]{
+  color:#fff; background:var(--s-panel2); border-color:var(--s-line2); box-shadow:inset 0 2px 0 var(--s-acc);
+}
+.st[data-skin="classic"] .badge{background:#262626; border-color:#3d3d3d; color:#b9b9b9; border-radius:0}
+
+.lc{flex:1; display:flex; min-height:0; min-width:0; background:var(--s-bg); font:11px Tahoma,Verdana,sans-serif}
+.lc-rail{
+  width:238px; flex:none; display:flex; flex-direction:column; min-height:0;
+  background:linear-gradient(180deg,#1d1d1d,#171717); border-right:1px solid var(--s-line);
+}
+.st[data-skin="classic"][data-tone="steam2015"] .lc-rail{background:linear-gradient(180deg,#1e2c3a,#17222e)}
+.lc-rail-h{padding:7px 8px 6px; display:flex; flex-direction:column; gap:6px; border-bottom:1px solid var(--s-line)}
+.lc-rail-h .txt{height:22px; border-radius:0; font:11px Tahoma}
+.lc-seg{display:flex; gap:1px}
+.lc-seg button{
+  flex:1; padding:3px 0; font:10px Tahoma; letter-spacing:.06em; text-transform:uppercase; color:var(--s-dim);
+  background:#1a1a1a; border:1px solid var(--s-line); cursor:pointer;
+}
+.lc-seg button:hover{color:#fff; background:#2b2b2b}
+.lc-seg button[aria-selected="true"]{color:var(--s-acc-ink); background:var(--s-acc); border-color:var(--s-acc); font-weight:bold}
+.lc-list{flex:1; overflow-y:auto; padding:4px 0}
+.lc-row{
+  width:100%; display:flex; align-items:center; gap:7px; padding:3px 8px 3px 6px; text-align:left;
+  background:none; border:0; border-left:2px solid transparent; color:var(--s-text); cursor:pointer; font:11px Tahoma;
+}
+.lc-row:hover{background:#262626; color:#fff}
+.st[data-skin="classic"][data-tone="steam2015"] .lc-row:hover{background:#22303f}
+.lc-row[aria-selected="true"]{background:var(--s-sel); color:#fff; border-left-color:var(--s-acc)}
+.lc-row img,.lc-row .ph{width:32px; height:18px; flex:none; object-fit:cover; background:#000; border:1px solid #2f2f2f}
+.lc-row .ph{display:grid; place-items:center; font:9px Tahoma; color:#4d4d4d}
+.lc-row .nm{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.lc-row .fv{color:var(--s-acc); font-size:9px}
+.lc-foot{
+  border-top:1px solid var(--s-line); padding:5px 8px; display:flex; align-items:center; gap:6px;
+  font:10px Tahoma; color:var(--s-dim); background:#141414;
+}
+.lc-foot .grow{flex:1}
+.lc-foot button{
+  font:10px Tahoma; color:var(--s-text); background:#242424; border:1px solid var(--s-line2); padding:2px 7px; cursor:pointer;
+}
+.lc-foot button:hover{color:#fff; background:#333; border-color:var(--s-acc)}
+
+.lc-main{flex:1; min-width:0; overflow:auto; position:relative}
+
+.lc-home{padding:12px 16px 22px}
+.lc-banner{
+  position:relative; border:1px solid var(--s-line); background:#101010; min-height:118px;
+  display:flex; align-items:stretch; overflow:hidden; margin-bottom:16px;
+}
+.lc-banner .bg{position:absolute; inset:0; background:center/cover no-repeat; filter:grayscale(.5) brightness(.42); transform:scale(1.04)}
+.lc-banner .in{position:relative; display:flex; gap:14px; padding:12px 14px; align-items:center; width:100%}
+.lc-banner .art{width:196px; height:110px; flex:none; border:1px solid #000; background:#0a0a0a; box-shadow:0 0 0 1px #3a3a3a; object-fit:cover}
+.lc-banner .txt{flex:1; min-width:0}
+.lc-banner h2{margin:0 0 3px; font:bold 19px Tahoma; color:#f2f2f2; letter-spacing:.01em; text-shadow:0 1px 2px #000}
+.lc-banner p{margin:0 0 8px; color:#a8a8a8; font-size:11px; max-width:62ch}
+.lc-shelf{margin:0 0 16px}
+.lc-shelf-h{display:flex; align-items:center; gap:8px; margin-bottom:6px}
+.lc-shelf-h b{font:bold 10px Tahoma; letter-spacing:.16em; text-transform:uppercase; color:#dcdcdc}
+.lc-shelf-h .n{font:10px Tahoma; color:var(--s-dim)}
+.lc-shelf-h .ln{flex:1; height:1px; background:var(--s-line)}
+.lc-shelf-h .arw{display:flex; gap:2px}
+.lc-shelf-h .arw button{
+  width:18px; height:16px; display:grid; place-items:center; background:#242424; border:1px solid var(--s-line2);
+  color:#c9c9c9; cursor:pointer; font:10px/1 Tahoma;
+}
+.lc-shelf-h .arw button:hover{background:var(--s-acc); color:var(--s-acc-ink); border-color:var(--s-acc)}
+.lc-scroller{display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; scroll-behavior:smooth}
+.lc-cv{
+  flex:none; width:var(--cvw,148px); border:1px solid #000; background:#0b0b0b; cursor:pointer; padding:0;
+  position:relative; box-shadow:0 0 0 1px #2b2b2b; text-align:left;
+}
+.lc-cv .art{display:block; width:100%; aspect-ratio:var(--cva,16/9); object-fit:cover; background:#111}
+.lc-cv .art.ph{display:grid; place-items:center; color:#444; font:bold 18px Tahoma}
+.lc-cv .cap{
+  display:block; padding:2px 4px; font:10px Tahoma; color:#bdbdbd; background:#1c1c1c;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.lc-cv:hover{box-shadow:0 0 0 1px var(--s-acc)}
+.lc-cv:hover .cap{background:#262626; color:#fff}
+.lc-cv[aria-selected="true"]{box-shadow:0 0 0 2px var(--s-acc)}
+.lc-cv .mdots{position:absolute; right:4px; top:4px; left:auto; bottom:auto; background:rgba(0,0,0,.55); padding:1px 3px}
+
+.lc-hero{position:relative; border-bottom:1px solid var(--s-line); overflow:hidden; min-height:150px}
+.lc-hero .bg{position:absolute; inset:0; background:center/cover no-repeat; filter:brightness(.34) grayscale(.35); transform:scale(1.06)}
+.lc-hero .in{position:relative; display:flex; gap:14px; padding:12px 16px; align-items:flex-end}
+.lc-hero .art{width:184px; height:104px; flex:none; border:1px solid #000; background:#0a0a0a; box-shadow:0 0 0 1px #454545; object-fit:cover}
+.lc-hero .t{flex:1; min-width:0; padding-bottom:2px}
+.lc-hero h1{margin:0 0 4px; font:bold 22px Tahoma; color:#f4f4f4; text-shadow:0 2px 4px #000; letter-spacing:.01em}
+.lc-hero .sub{color:#a5a5a5; font-size:11px; margin-bottom:8px}
+.lc-hero .sub b{color:#dcdcdc}
+.lc-nav{display:flex; gap:2px; flex-wrap:wrap}
+.lc-nav button{
+  padding:4px 11px; font:11px Tahoma; color:#b4b4b4; background:rgba(0,0,0,.45); border:1px solid #3a3a3a;
+  border-bottom:0; cursor:pointer;
+}
+.lc-nav button:hover{color:#fff; background:rgba(0,0,0,.7)}
+.lc-nav button[aria-selected="true"]{color:#fff; background:var(--s-panel2); border-color:var(--s-line2); box-shadow:inset 0 -2px 0 var(--s-acc)}
+.lc-hero .act{display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex:none}
+.lc-play{
+  display:flex; align-items:stretch; border:1px solid var(--s-acc); background:var(--s-acc); color:var(--s-acc-ink);
+  font:bold 13px Tahoma; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; height:34px; padding:0;
+}
+.lc-play .lbl{padding:0 20px; display:flex; align-items:center; gap:7px; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; cursor:pointer}
+.lc-play .lbl svg{width:12px; height:12px}
+.lc-play .lbl:hover{filter:brightness(1.12)}
+.lc-play .car{width:24px; display:grid; place-items:center; border-left:1px solid rgba(0,0,0,.35); background:rgba(0,0,0,.12); font-size:10px; border-top:0; border-right:0; border-bottom:0; color:inherit; cursor:pointer}
+.lc-play .car:hover{background:rgba(0,0,0,.28)}
+.lc-play[disabled]{opacity:.5; cursor:default}
+.lc-mirror-sel{
+  width:184px; font:10px Tahoma; background:#141414; color:#c0c0c0; border:1px solid var(--s-line2); padding:2px;
+}
+
+.lc-body{display:grid; grid-template-columns:minmax(0,1fr) 296px; gap:14px; padding:14px 16px 24px}
+.lc-panel{border:1px solid var(--s-line); background:var(--s-panel); margin-bottom:12px}
+.lc-panel h4{
+  margin:0; padding:5px 9px; font:bold 10px Tahoma; letter-spacing:.16em; text-transform:uppercase; color:#d8d8d8;
+  background:linear-gradient(180deg,#2e2e2e,#242424); border-bottom:1px solid var(--s-line);
+}
+.st[data-skin="classic"][data-tone="steam2015"] .lc-panel h4{background:linear-gradient(180deg,#2a475e,#22303f); color:#cfe6f5}
+.lc-panel .pad{padding:9px 10px}
+.lc-panel p{margin:0 0 8px; line-height:1.6; color:#b2b2b2; font-size:11px}
+.lc-panel p:last-child{margin-bottom:0}
+.lc-kv{display:flex; justify-content:space-between; gap:10px; padding:3px 0; border-bottom:1px dotted #333; font-size:11px}
+.lc-kv:last-child{border-bottom:0}
+.lc-kv span{color:var(--s-dim)}
+.lc-kv b{color:#dcdcdc; font-weight:normal; text-align:right}
+.lc-mirror{display:flex; align-items:center; gap:7px; padding:4px 0; border-bottom:1px dotted #333; font-size:11px}
+.lc-mirror:last-child{border-bottom:0}
+.lc-mirror .dot{width:6px; height:6px; flex:none; border-radius:50%; background:#4FB07C; box-shadow:0 0 4px rgba(79,176,124,.6)}
+.lc-mirror .dot.bad{background:#C2433B; box-shadow:0 0 4px rgba(194,67,59,.6)}
+.lc-mirror .nm{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.lc-mirror .go{
+  font:9px Tahoma; text-transform:uppercase; letter-spacing:.08em; color:#cfcfcf; background:#2b2b2b;
+  border:1px solid var(--s-line2); padding:1px 6px; cursor:pointer;
+}
+.lc-mirror .go:hover{background:var(--s-acc); color:var(--s-acc-ink); border-color:var(--s-acc)}
+.lc-media{display:flex; gap:6px; flex-wrap:wrap}
+.lc-media img{width:150px; aspect-ratio:16/9; object-fit:cover; border:1px solid #000; box-shadow:0 0 0 1px #3a3a3a}
+.lc-ach{display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:6px}
+.lc-ach .a{display:flex; gap:7px; align-items:center; padding:6px; background:#191919; border:1px solid #303030}
+.lc-ach .a.on{border-color:var(--s-line2); background:#20262a}
+.lc-ach .i{width:26px; height:26px; flex:none; display:grid; place-items:center; border:1px solid #3a3a3a; color:#5a5a5a; background:#111}
+.lc-ach .a.on .i{color:var(--s-acc); border-color:var(--s-acc)}
+.lc-ach .t b{display:block; font:11px Tahoma; color:#cfcfcf}
+.lc-ach .a:not(.on) .t b{color:#6f6f6f}
+.lc-ach .t span{display:block; font:9px Tahoma; color:#7d7d7d}
+
+.lc-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(calc(var(--cvw,148px) + 4px),1fr)); gap:8px; padding:14px 16px}
+.lc-grid .lc-cv{width:auto}
+.lc-rows{border:1px solid var(--s-line); background:var(--s-panel); margin:14px 16px}
+.lc-rows .hd,.lc-rows .r{display:grid; grid-template-columns:76px minmax(0,1fr) 150px 74px 52px; gap:8px; align-items:center; padding:3px 8px}
+.lc-rows .hd{
+  font:9px Tahoma; letter-spacing:.14em; text-transform:uppercase; color:#9a9a9a; background:#262626;
+  border-bottom:1px solid var(--s-line); padding:4px 8px;
+}
+.lc-rows .r{border-bottom:1px solid #262626; cursor:pointer; text-align:left; width:100%; background:none; border-left:0; border-right:0; border-top:0; color:var(--s-text); font:11px Tahoma}
+.lc-rows .r:hover{background:#262626; color:#fff}
+.lc-rows .r[aria-selected="true"]{background:var(--s-sel); color:#fff}
+.lc-rows .r img,.lc-rows .r .ph{width:68px; height:38px; object-fit:cover; background:#000; border:1px solid #303030}
+.lc-rows .r .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.lc-rows .r .dim{color:var(--s-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.lc-empty{padding:40px 16px; text-align:center; color:#777; font:11px Tahoma}
+.lc-toolbar{display:flex; align-items:center; gap:8px; padding:8px 16px; border-bottom:1px solid var(--s-line); background:#1a1a1a}
+.lc-toolbar .cnt{margin-left:auto; color:var(--s-dim); font:10px Tahoma}
+.lc-toolbar .pg{display:flex; gap:2px}
+.lc-toolbar .pg button{min-width:20px; height:18px; font:10px Tahoma; background:#242424; border:1px solid var(--s-line2); color:#c9c9c9; cursor:pointer}
+.lc-toolbar .pg button[aria-current="true"]{background:var(--s-acc); color:var(--s-acc-ink); border-color:var(--s-acc); font-weight:bold}
+@media (max-width: 820px){
+  .lc-body{grid-template-columns:minmax(0,1fr); gap:10px}
+  .lc-rail{width:196px}
+  .lc-hero .art{width:132px; height:74px}
+  .lc-hero h1{font-size:18px}
+  .lc-rows .hd,.lc-rows .r{grid-template-columns:58px minmax(0,1fr) 96px 54px}
+  .lc-rows .hd span:last-child,.lc-rows .r span:last-child{display:none}
+}
+@media (max-width: 620px){
+  .lc-rail{display:none}
+  .lc-home{padding:10px}
+  .lc-cv{width:112px}
+  .lc-banner .in{flex-direction:column; align-items:stretch; gap:8px; padding:10px}
+  .lc-banner .art{width:100%; height:auto; aspect-ratio:16/9}
+  .lc-banner h2{font-size:16px}
+  .lc-banner p{display:none}
+  .lc-hero .in{flex-wrap:wrap; align-items:flex-start; padding:10px}
+  .lc-hero .art{width:100%; height:auto; aspect-ratio:16/9}
+  .lc-hero h1{font-size:17px}
+  .lc-hero .act{align-items:flex-start; width:100%}
+  .lc-play{width:100%}
+  .lc-play .lbl{flex:1; justify-content:center}
+  .lc-mirror-sel{width:100%}
+  .lc-body{padding:10px 10px 20px}
+}
+
+/* ============================================================
+   Wallpaper engine
+   ============================================================ */
+#wp{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; background:#000}
+#wp:empty{background:transparent}
+#wp .wp-media{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+body[data-wall="wp"] #desk::before,body[data-wall="wp"] #desk::after{display:none}
+body[data-wall="wp"] #scrim{opacity:1;
+  background:linear-gradient(180deg, rgba(5,5,7,.10) 0%, rgba(5,5,7,.24) 55%, rgba(5,5,7,.52) 100%)}
+.wpx{flex:1; display:flex; min-height:0; background:#0d0d11}
+.wpx-side{
+  width:246px; flex:none; display:flex; flex-direction:column; min-height:0;
+  border-right:1px solid #23232c; background:linear-gradient(180deg,#131319,#0e0e13);
+}
+.wpx-side .hd{padding:8px; display:flex; flex-direction:column; gap:5px; border-bottom:1px solid #20202a}
+.wpx-side .hd .row{display:flex; gap:4px}
+.wpx-list{flex:1; overflow-y:auto; padding:4px}
+.wpx-item{
+  width:100%; display:flex; gap:7px; align-items:center; padding:4px; background:none; border:1px solid transparent;
+  color:#b9b9c8; cursor:pointer; text-align:left; font:11px Tahoma;
+}
+.wpx-item:hover{background:#17171f; border-color:#262633}
+.wpx-item[aria-selected="true"]{background:#1d1d27; border-color:var(--acc-line); color:#fff}
+.wpx-item .th{width:54px; height:32px; flex:none; background:#000 center/cover no-repeat; border:1px solid #2a2a36; display:grid; place-items:center; color:#3a3a48}
+.wpx-item .th svg{width:12px; height:12px}
+.wpx-item .tx{min-width:0; flex:1}
+.wpx-item b{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:normal; color:#e2e2ee}
+.wpx-item span{display:block; color:#6f6f82; font-size:9px}
+.wpx-main{flex:1; min-width:0; display:flex; flex-direction:column; min-height:0}
+.wpx-tabs{display:flex; gap:2px; padding:6px 8px; border-bottom:1px solid #20202a; background:#101016}
+.wpx-tab{font:11px Tahoma; padding:3px 12px; color:#8f8fa2; background:transparent; border:1px solid transparent; cursor:pointer}
+.wpx-tab[aria-selected="true"]{color:#fff; background:#1d1d27; border-color:#33333f; box-shadow:inset 0 -2px 0 var(--acc)}
+.wpx-stage{
+  position:relative; margin:10px 12px; border:1px solid #2a2a36; background:#000; aspect-ratio:16/9;
+  max-height:46vh; overflow:hidden; display:grid; place-items:center;
+}
+.wpx-stage .wp-media{position:absolute; inset:0; width:100%; height:100%; object-fit:contain}
+.wpx-stage .nope{color:#4a4a5a; font:11px Tahoma}
+.wpx-meta{display:flex; flex-wrap:wrap; gap:3px 14px; padding:0 14px 8px; font:10px Tahoma; color:#8a8a9c}
+.wpx-meta b{color:#d9d9e6; font-weight:normal}
+.wpx-acts{display:flex; flex-wrap:wrap; gap:6px; padding:0 14px 12px; align-items:center}
+.wpx-form{padding:12px 14px; overflow-y:auto}
+.wpx-form h3{margin:0 0 4px; font:bold 12px Tahoma; color:#e6e6f0; letter-spacing:.06em}
+.wpx-form p.sub{margin:0 0 10px; color:#8a8a9c; font-size:11px; max-width:70ch}
+.wpx-field{display:flex; align-items:center; gap:8px; margin-bottom:7px; font-size:11px; color:#b9b9c8}
+.wpx-field label{width:120px; flex:none; color:#8f8fa2}
+.wpx-field select,.wpx-field input[type=number]{height:22px; background:#14141b; color:#dcdce8; border:1px solid #2e2e3b; font:11px Tahoma; padding:0 4px}
+.wpx-prog{height:8px; background:#14141b; border:1px solid #2b2b38; margin:8px 0 4px}
+.wpx-prog i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--acc),#7ED9A8); transition:width .15s linear}
+.wpx-note{font:10px Tahoma; color:#8a8a9c}
+.wpx-drop{
+  border:1px dashed #33333f; padding:16px; text-align:center; color:#8a8a9c; font:11px Tahoma; margin-bottom:10px;
+}
+.wpx-drop.on{border-color:var(--acc); color:#dcdce8; background:rgba(79,176,124,.06)}
+.wpx-chip{font:9px Tahoma; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; border:1px solid #34343f; color:#a6a6b8}
+.wpx-chip.gif{border-color:rgba(79,176,124,.5); color:#8FE0B6}
+.wpx-chip.video{border-color:rgba(103,193,245,.45); color:#9ad4f7}
+.wpx-empty{padding:26px; text-align:center; color:#6f6f82; font:11px Tahoma}
+.cp-walls{display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:6px; margin-top:8px}
+.cp-wall{
+  border:1px solid #2c2c38; background:#0b0b10; padding:0; cursor:pointer; position:relative; aspect-ratio:16/9;
+  background-position:center; background-size:cover;
+}
+.cp-wall:hover{border-color:var(--acc-line)}
+.cp-wall[aria-selected="true"]{border-color:var(--acc); box-shadow:0 0 0 1px var(--acc)}
+.cp-wall .k{position:absolute; left:3px; bottom:3px; font:8px Tahoma; letter-spacing:.08em; text-transform:uppercase; padding:0 3px; background:rgba(0,0,0,.66); color:#cfcfe0}
+@media (max-width: 620px){
+  .wpx{flex-direction:column}
+  .wpx-side{width:auto; max-height:40%; border-right:0; border-bottom:1px solid #23232c}
+  .wpx-list{display:flex; flex-wrap:wrap; align-content:flex-start; gap:4px}
+  .wpx-item{width:calc(50% - 2px)}
+  .wpx-stage{margin:8px; max-height:none}
+  .wpx-acts .btn{flex:1 1 44%}
+  .wpx-tabs{padding:5px 6px}
+}
+
 </style>
 </head>
 <body>
@@ -1046,6 +1341,7 @@ select.txt{padding-right:20px; text-overflow:ellipsis}
   </div>
 </div>
 <div id="desk">
+  <div id="wp" aria-hidden="true"></div>
   <div id="scrim" aria-hidden="true"></div>
   <div id="icons" role="list" aria-label="Desktop"></div>
   <div id="wins"></div>
@@ -1075,11 +1371,12 @@ select.txt{padding-right:20px; text-overflow:ellipsis}
     if (new URLSearchParams(location.search).get('safe') === '1') {
       Object.keys(localStorage).filter((k) => k.indexOf('oxp.') === 0).forEach((k) => localStorage.removeItem(k));
       history.replaceState(null, '', location.pathname + location.hash);
+      setTimeout(() => { try { wpWipeAll(); } catch (e) {} }, 40);
     }
   } catch (e) { /* private mode, nothing to do */ }
 
   const CONFIG = {
-    version: '1.3.1',
+    version: '1.4.0',
     links: {
       // TODO: swap in your permanent invite
       discord: 'https://discord.gg/',
@@ -1092,6 +1389,23 @@ select.txt{padding-right:20px; text-overflow:ellipsis}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v1.4.0 — the rack',
+        date: '2026 · shelves',
+        items: [
+          ['new', 'A wallpaper engine of its own. Drop in a picture, a GIF or a video and it is painted behind the desktop, at its own speed; the file stays on this device.'],
+          ['new', 'Convert a clip to a GIF or a set of PNG frames inside the app. Width, frame rate, length and dithering are yours to pick, and every frame is read on this machine \u2014 nothing is uploaded.'],
+          ['new', 'The encoder behind that conversion is written for this app: it quantises to 256 colours with optional Floyd\u2013Steinberg dithering, packs the ordered frame set into one GIF with the timing you asked for.'],
+          ['new', 'Steam gets its 2013 rack back: a home page of shelves by stash, a wide cover banner with a Play split button and mirror picker, and a game page with Overview, Mirrors, Achievements and Notes.'],
+          ['new', 'Library view with a stash rail, A\u2013Z or name sorting, page numbers and a grid/list switch. Covers render landscape 16:9 or the old portrait 2:3, in the three sizes the client used.'],
+          ['new', 'Three tones for the rack \u2014 Fluxus accent, Steam 2013 and Steam 2015 \u2014 each one a real palette rather than a tint of the accent.'],
+          ['changed', 'The taskbar has a wallpaper button: it steps through the built-in walls, or hands the desk back to a wall you added.'],
+          ['changed', 'Appearance grows a Your walls strip with every picture you added, its resolution, a live badge for moving files and the same four actions the engine window offers.'],
+          ['changed', 'The rack and the engine fold away on a phone: shelves stack, the cover banner goes full width and the wallpaper list moves above the preview.'],
+          ['fix', 'A GIF written by the converter decodes everywhere. The code-width step in the encoder was one code early, so frames longer than a few hundred pixels came out as an unreadable stream.'],
+          ['fix', 'Wiping the device, and ?safe=1, now drop the wallpapers you added as well as the settings, so a recovery link cannot hand back the pictures it was meant to clear.']
+        ]
+      },
       {
         version: 'v1.3.1 — the sweep',
         date: '2026 · fixes',
@@ -2854,7 +3168,8 @@ const DESK_DEFAULT = [
   { id: 'app:steam', name: 'Steam', icon: 'steam', kind: 'app', app: 'steam' },
   { id: 'app:files', name: 'My Files', icon: 'files', kind: 'app', app: 'files' },
   { id: 'app:store', name: 'Obsidian Store', icon: 'store', kind: 'app', app: 'store' },
-  { id: 'app:bin', name: 'Recycle Bin', icon: 'bin', kind: 'app', app: 'bin' }
+  { id: 'app:bin', name: 'Recycle Bin', icon: 'bin', kind: 'app', app: 'bin' },
+  { id: 'app:wall', name: 'Wallpaper Engine', icon: 'palette', kind: 'app', app: 'wall' }
 ];
 
 /* the first-visit wallpaper and logo, both read from Themes4Fluxus */
@@ -2903,7 +3218,9 @@ const PREF_DEF = {
   groupTasks: true, clock24: true, clockSecs: false, clockDate: true, startRecent: 5, quickLaunch: true,
   steamDensity: 'roomy', filesHidden: false, filesHideOffline: false, fmhyOpen: 'tab', iconSort: 'name',
   mediaVol: 1, mediaAutoplay: true, mediaLoop: false, mediaShuffle: false, sfxVol: 0.7,
-  startup: '', dupMode: 'merged', mirrorOrder: []
+  startup: '', dupMode: 'merged', mirrorOrder: [],
+  steamSkin: 'classic', steamTone: 'fluxus', steamCovers: 'landscape', steamCoverSize: 148,
+  steamShelves: true, steamMirrors: true, steamStart: 'lib', wpPause: false
 };
 const PREF = Object.assign({}, PREF_DEF, store.get('pref', {}) || {});
 if (!Array.isArray(PREF.alwaysTop)) PREF.alwaysTop = [];
@@ -3604,7 +3921,8 @@ document.addEventListener('keydown', (e) => {
    ============================================================ */
 const APP_ICON = {
   steam: 'steam', files: 'files', store: 'store', bin: 'bin', cp: 'cp',
-  media: 'music', fmhy: 'wiki', tools: 'tools', browser: 'globe', run: 'run', cmd: 'run', game: 'game', stash: 'folder'
+  media: 'music', fmhy: 'wiki', tools: 'tools', browser: 'globe', run: 'run', cmd: 'run', game: 'game', stash: 'folder',
+  wall: 'palette', notepad: 'doc'
 };
 
 function iconOf(it) {
@@ -3634,8 +3952,8 @@ function setIconSort(kind) {
 
 /* ---- new shortcut: pin a game, stash or app to the desktop ---- */
 const SHORTCUT_TARGETS = () => [
-  ['steam', 'app'], ['files', 'app'], ['store', 'app'], ['bin', 'app'], ['cp', 'app'], ['media', 'app'], ['fmhy', 'app']
-].map(([k]) => ({ app: k, name: { steam: 'Steam', files: 'My Files', store: 'Obsidian Store', bin: 'Recycle Bin', cp: 'Control Panel', media: 'Media Player', fmhy: 'FMHY' }[k], kind: 'app', id: 'app:' + k }));
+  ['steam', 'app'], ['files', 'app'], ['store', 'app'], ['bin', 'app'], ['cp', 'app'], ['media', 'app'], ['fmhy', 'app'], ['wall', 'app']
+].map(([k]) => ({ app: k, name: { steam: 'Steam', files: 'My Files', store: 'Obsidian Store', bin: 'Recycle Bin', cp: 'Control Panel', media: 'Media Player', fmhy: 'FMHY', wall: 'Wallpaper Engine' }[k], kind: 'app', id: 'app:' + k }));
 
 function newShortcut() {
   const win = WM.open({
@@ -3770,6 +4088,7 @@ function renderStart() {
     ['Random game', 'game', () => luckyGame()],
     ['Notepad', 'doc', () => openApp('notepad')],
     ['Media Player', 'music', () => openApp('media')],
+    ['Wallpaper Engine', 'palette', () => openApp('wall')],
     ['Control Panel', 'cp', () => openApp('cp')],
     ['Run…', 'run', () => openRun()]
   ];
@@ -3894,7 +4213,7 @@ function runSuggestions(q) {
   const out = [];
   const apps = [['steam', 'Steam', 'steam'], ['files', 'My Files', 'files'], ['store', 'Obsidian Store', 'store'],
     ['notepad', 'Notepad', 'doc'], ['media', 'Media Player', 'music'], ['fmhy', 'FMHY', 'wiki'],
-    ['cp', 'Control Panel', 'cp'], ['bin', 'Recycle Bin', 'bin'], ['cmd', 'Command Prompt', 'run']];
+    ['wall', 'Wallpaper Engine', 'palette'], ['cp', 'Control Panel', 'cp'], ['bin', 'Recycle Bin', 'bin'], ['cmd', 'Command Prompt', 'run']];
   apps.filter(([id, n]) => normKey(n).indexOf(k) > -1 || normKey(id).indexOf(k) === 0)
     .forEach(([id, n, icon]) => out.push({
       label: n, hint: 'app', icon,
@@ -3919,6 +4238,8 @@ function runCommand(q) {
     fmhy: () => openApp('fmhy'), wiki: () => openApp('fmhy'), media: () => openApp('media'),
     music: () => openApp('media', 'music'), movies: () => openApp('media', 'movies'),
     bin: () => openApp('bin'), recycle: () => openApp('bin'), cp: () => openApp('cp'),
+    wall: () => openApp('wall'), wallpaper: () => openApp('wall'), walls: () => openApp('wall'),
+    convert: () => openApp('wall', 'convert'), gif: () => openApp('wall', 'convert'),
     control: () => openApp('cp'), settings: () => openApp('cp'), cmd: () => openCmd(),
     terminal: () => openCmd(), reset: () => resetDesktop(), about: () => openAbout(),
     credits: () => openAbout(), help: () => openCmd('help')
@@ -4354,7 +4675,8 @@ function openApp(id, arg) {
     store: { title: 'Obsidian Store', icon: 'store', w: 920, h: 600, build: buildStore },
     bin: { title: 'Recycle Bin', icon: 'bin', w: 620, h: 440, build: buildBin },
     cp: { title: 'Control Panel', icon: 'cp', w: 780, h: 560, build: buildCP },
-    notepad: { title: 'Notepad', icon: 'doc', w: 720, h: 480, build: buildNotepad }
+    notepad: { title: 'Notepad', icon: 'doc', w: 720, h: 480, build: buildNotepad },
+    wall: { title: 'Wallpaper Engine', icon: 'palette', w: 1000, h: 620, build: buildWall }
   }[id];
   if (!def) return;
   const wid = 'app:' + id;
@@ -4395,6 +4717,24 @@ function gameCtx(g, extra) {
 function renderSteamIfOpen() {
   const w = WM.wins.get('app:steam');
   if (w && typeof w.repaint === 'function') w.repaint();
+}
+
+/* Obsidian → classic/Fluxus → classic 2013 → classic 2015 → Obsidian */
+const STEAM_SKINS = [['obsidian', 'fluxus'], ['classic', 'fluxus'], ['classic', 'steam2013'], ['classic', 'steam2015']];
+function setSteamSkin(skin, tone) {
+  PREF.steamSkin = skin === 'classic' ? 'classic' : 'obsidian';
+  PREF.steamTone = tone || 'fluxus';
+  savePref();
+  applyPrefs();
+  renderSteamIfOpen();
+}
+function cycleSteamSkin() {
+  const i = STEAM_SKINS.findIndex(([a, b]) => a === PREF.steamSkin && b === (PREF.steamTone || 'fluxus'));
+  const next = STEAM_SKINS[(i + 1) % STEAM_SKINS.length];
+  setSteamSkin(next[0], next[1]);
+  balloon('Steam skin', next[0] === 'obsidian' ? 'Back to the Obsidian shell.' :
+    next[1] === 'steam2013' ? 'Classic library in Steam 2013 green.' :
+    next[1] === 'steam2015' ? 'Classic library in Steam 2015 blue.' : 'Classic library in the Fluxus accent.');
 }
 
 /* mark every mirror dead and tell the user, so Search › Hide broken can act on it */
@@ -4584,7 +4924,11 @@ function openBrowserWin(bid) {
    8. Steam
    ============================================================ */
 function buildSteam(body, win, arg) {
-  const S = { tab: arg === 'lib' ? 'lib' : 'store', q: '', filter: 'all', stash: '', coll: '', page: 1, per: 48, sel: '', view: 'grid' };
+  const S = {
+    tab: (arg === 'lib' || (!arg && PREF.steamStart === 'lib')) ? 'lib' : 'store',
+    q: '', filter: 'all', stash: '', coll: '', page: 1, per: 48, sel: '', view: 'grid',
+    lcView: 'home', lcTab: 'overview', lcQ: '', heroKey: ''
+  };
 
   body.innerHTML = `<div class="st">
     <div class="st-top">
@@ -4619,6 +4963,362 @@ function buildSteam(body, win, arg) {
     if (S.filter === 'recent') return ST.recent.map((k) => CAT.map.get(k)).filter(Boolean).filter((g) => list.indexOf(g) >= 0);
     return sortGames(list);
   };
+
+  /* ---------- classic skin: 2013 shelf-and-page library ---------- */
+  const skin = () => (PREF.steamSkin === 'classic' ? 'classic' : 'obsidian');
+  const LC_TABS = [['overview', 'Overview'], ['mirrors', 'Mirrors'], ['achievements', 'Achievements'], ['notes', 'Notes']];
+
+  let LC_INDEX = null;
+  const lcIndex = () => {
+    if (!LC_INDEX || LC_INDEX.n !== CAT.list.length) {
+      LC_INDEX = new Map();
+      LC_INDEX.n = CAT.list.length;
+      for (const g of CAT.list) {
+        const k = normKey(g.title);
+        if (!LC_INDEX.has(k)) LC_INDEX.set(k, g);
+      }
+    }
+    return LC_INDEX;
+  };
+  const byStashMerged = (id, cap) => {
+    const seen = new Set(), out = [], idx = lcIndex();
+    for (const raw of (CAT.byStash[id] || [])) {
+      const g = idx.get(normKey(raw.name));
+      if (!g || seen.has(g.key)) continue;
+      seen.add(g.key);
+      out.push(g);
+      if (cap && out.length >= cap) break;
+    }
+    return out;
+  };
+
+  function lcCover(g) {
+    const stashes = (g.stashIds || []).map(stashName).join(', ');
+    return `<button class="lc-cv" data-tile="${esc(g.key)}" aria-selected="${S.sel === g.key}" title="${esc(g.title)} — ${esc(stashes)}">
+      ${g.cover ? `<img class="art" src="${esc(g.cover)}" loading="lazy" alt="">` : `<span class="art ph">${esc((g.title[0] || '?').toUpperCase())}</span>`}
+      ${PREF.steamMirrors && g.sources && g.sources.length > 1 ? mirrorDots(g) : ''}
+      <span class="cap">${esc(g.title)}</span></button>`;
+  }
+
+  function lcShelf(title, list, note) {
+    if (!list.length) return '';
+    return `<div class="lc-shelf">
+      <div class="lc-shelf-h"><b>${esc(title)}</b><span class="n">${note || plural(list.length, 'game')}</span><span class="ln"></span>
+        <div class="arw"><button data-scroll="-1" aria-label="Scroll left">‹</button><button data-scroll="1" aria-label="Scroll right">›</button></div></div>
+      <div class="lc-scroller">${list.map(lcCover).join('')}</div></div>`;
+  }
+
+  function lcHeroPick() {
+    let hero = S.heroKey ? CAT.map.get(S.heroKey) : null;
+    if (!hero || !hero.cover) {
+      const pool = CAT.list.filter((g) => g.cover);
+      hero = pool.length ? pool[Math.floor(Math.random() * Math.min(pool.length, 240))] : null;
+      S.heroKey = hero ? hero.key : '';
+    }
+    return hero;
+  }
+
+  function lcBanner(hero, extra) {
+    if (!hero) return `<div class="lc-banner"><div class="in"><div class="txt"><h2>The stashes</h2><p>Reading ${CONFIG.stashes.length} stashes — ${fmt(CAT.total)} titles so far.</p></div></div></div>`;
+    return `<div class="lc-banner">
+      ${hero.cover ? `<div class="bg" style="background-image:url('${esc(hero.cover)}')"></div>` : ''}
+      <div class="in">
+        ${hero.cover ? `<img class="art" src="${esc(hero.cover)}" alt="">` : ''}
+        <div class="txt">
+          <h2>${esc(hero.title)}</h2>
+          <p>${esc(hero.stashIds.map(stashName).join(' · '))} — one of ${fmt(CAT.total)} titles across ${CONFIG.stashes.length} stashes, with ${fmt(CAT.sources)} mirrors folded behind one card.</p>
+          <div style="display:flex;gap:6px">
+            <button class="btn primary" data-hero-play>${ico('play')} Play</button>
+            <button class="btn" data-hero-open>Library entry</button>
+          </div>
+        </div>
+      </div></div>`;
+  }
+
+  function lcHome() {
+    const hero = lcHeroPick();
+    const recents = ST.recent.slice(0, 12).map((k) => CAT.map.get(k)).filter(Boolean);
+    const favs = ST.favs.slice(0, 12).map((k) => CAT.map.get(k)).filter(Boolean);
+    const shelves = !PREF.steamShelves ? '' : CONFIG.stashes
+      .map((st) => ({ st, n: (CAT.byStash[st.id] || []).length }))
+      .filter((x) => x.n)
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 6)
+      .map(({ st, n }) => lcShelf(st.name, byStashMerged(st.id, 18), plural(n, 'game')))
+      .join('');
+    return `<div class="lc-home">
+      ${lcBanner(hero)}
+      ${recents.length ? lcShelf('Recently played', recents) : ''}
+      ${favs.length ? lcShelf('Favourites', favs) : ''}
+      ${shelves}
+      <div class="lc-shelf-h" style="margin:6px 0 8px"><b>All games</b><span class="n">${fmt(CAT.total)}</span><span class="ln"></span>
+        <div class="arw"><button data-lcview="grid">Grid</button><button data-lcview="list">List</button></div></div>
+      <div class="lc-scroller">${CAT.list.slice(0, 18).map(lcCover).join('')}</div>
+    </div>`;
+  }
+
+  function lcStore() {
+    const hero = lcHeroPick();
+    const stashes = CONFIG.stashes.map((st, i) => {
+      const n = (CAT.byStash[st.id] || []).length;
+      return `<button class="lc-cv" data-stash="${st.id}" title="${esc(st.name)}">
+        ${st.art ? `<img class="art" src="${esc(st.art)}" alt="">` : `<span class="art ph">${esc(stashMonogram(st.name))}</span>`}
+        <span class="cap">${String(i + 1).padStart(2, '0')} · ${esc(st.name)} — ${n ? fmt(n) : '…'}</span></button>`;
+    }).join('');
+    return `<div class="lc-home">
+      ${lcBanner(hero)}
+      <div class="lc-shelf-h"><b>The stashes</b><span class="n">${CONFIG.stashes.length}</span><span class="ln"></span></div>
+      <div class="lc-scroller">${stashes}</div>
+      <div class="lc-shelf-h" style="margin-top:16px"><b>Recently played</b><span class="n">${ST.recent.length}</span><span class="ln"></span></div>
+      <div class="lc-scroller">${ST.recent.slice(0, 12).map((k) => CAT.map.get(k)).filter(Boolean).map(lcCover).join('') || `<div class="lc-empty">Launch something and it lands here.</div>`}</div>
+    </div>`;
+  }
+
+  function lcPlayRow(g) {
+    return `<div class="lc-play">
+        <button class="lbl" data-play>${ico('play')} Play</button>
+        <button class="car" data-mirror-menu aria-label="Choose a mirror">▾</button>
+      </div>
+      <select class="lc-mirror-sel" data-src2 aria-label="Mirror">${g.sources.map((s, i) => `<option value="${i}">${esc((s.stashName || stashName(s.stash)) + (i ? ' · mirror' : ''))}</option>`).join('')}</select>`;
+  }
+
+  function lcAch(g) {
+    const plays = ST.plays[g.key] || 0;
+    const note = NOTES['g:' + g.key];
+    const colls = ST.collections.filter((c) => c.keys.indexOf(g.key) >= 0);
+    return [
+      { on: plays > 0, icon: 'play', name: 'First launch', hint: plays ? plural(plays, 'launch', 'launches') : 'press Play once' },
+      { on: isFav(g.key), icon: 'star-on', name: 'Starred', hint: 'from any card menu' },
+      { on: colls.length > 0, icon: 'folder', name: 'Collected', hint: colls.length ? colls.map((c) => c.name).join(', ') : 'add it to a collection' },
+      { on: g.sources.length > 2, icon: 'disk', name: 'Mirror walker', hint: plural(g.sources.length, 'mirror') },
+      { on: !!(note && note.text), icon: 'doc', name: 'Note taker', hint: note && note.text ? 'a note is saved' : 'write it a note' }
+    ];
+  }
+
+  function lcGame(g) {
+    const plays = ST.plays[g.key] || 0;
+    const tab = S.lcTab || 'overview';
+    const note = NOTES['g:' + g.key];
+    const achs = lcAch(g);
+    const colls = ST.collections.filter((c) => c.keys.indexOf(g.key) >= 0);
+    const desc = g.sources.map((s) => s.desc).filter(Boolean)[0] || '';
+    const arts = [];
+    if (g.cover) arts.push(g.cover);
+    g.stashIds.forEach((id) => {
+      const st = CONFIG.stashes.find((x) => x.id === id);
+      if (st && st.art && arts.indexOf(st.art) === -1) arts.push(st.art);
+    });
+
+    const left = tab === 'achievements'
+      ? `<div class="lc-panel"><h4>Achievements · ${achs.filter((a) => a.on).length} of ${achs.length}</h4>
+          <div class="pad"><div class="lc-ach">${achs.map((a) => `<div class="a ${a.on ? 'on' : ''}">
+            <span class="i">${ico(a.icon)}</span><span class="t"><b>${esc(a.name)}</b><span>${esc(a.hint)}</span></span></div>`).join('')}</div></div></div>`
+      : tab === 'notes'
+        ? `<div class="lc-panel"><h4>Notes</h4><div class="pad">
+            ${note && note.text ? `<p style="white-space:pre-wrap">${esc(note.text)}</p>` : `<p style="color:#8a8a8a">No note for this title yet.</p>`}
+            <button class="btn" data-note>${ico('doc')} ${note && note.text ? 'Open in Notepad' : 'Write a note'}</button></div></div>`
+        : `<div class="lc-panel"><h4>About this title</h4><div class="pad">
+            <p>${esc(desc || (g.title + ' is listed by ' + g.stashIds.map(stashName).join(', ') + '. The mirror you pick above is the file the player opens.'))}</p>
+            <p style="color:#8a8a8a">Every stash that lists “${esc(g.title)}” is folded into this one entry, so a dead mirror never costs you the game.</p></div></div>
+          ${arts.length ? `<div class="lc-panel"><h4>Media</h4><div class="pad"><div class="lc-media">${arts.slice(0, 4).map((u) => `<img src="${esc(u)}" alt="">`).join('')}</div></div></div>` : ''}
+          <div class="lc-panel"><h4>Achievements · ${achs.filter((a) => a.on).length} of ${achs.length}</h4>
+            <div class="pad"><div class="lc-ach">${achs.map((a) => `<div class="a ${a.on ? 'on' : ''}">
+              <span class="i">${ico(a.icon)}</span><span class="t"><b>${esc(a.name)}</b><span>${esc(a.hint)}</span></span></div>`).join('')}</div></div></div>`;
+
+    const right = tab === 'mirrors'
+      ? `<div class="lc-panel"><h4>Every mirror of this title</h4><div class="pad">
+          ${g.sources.map((s2, i) => `<div class="lc-mirror">
+            <i class="dot ${isDeadUrl(s2.url) ? 'bad' : ''}"></i>
+            <span class="nm" title="${esc(s2.url)}">${esc(s2.stashName || stashName(s2.stash))}${i ? ' · mirror' : ' · primary'}</span>
+            <button class="go" data-mplay="${i}">Play</button>
+            <button class="go" data-copy="${i}">Copy</button></div>`).join('')}
+        </div></div>`
+      : `<div class="lc-panel"><h4>In this library</h4><div class="pad">
+          <div class="lc-kv"><span>Stashes</span><b>${esc(g.stashIds.map(stashName).join(', '))}</b></div>
+          <div class="lc-kv"><span>Mirrors</span><b>${g.sources.length}</b></div>
+          <div class="lc-kv"><span>Launches</span><b>${plays ? fmt(plays) : 'never'}</b></div>
+          <div class="lc-kv"><span>Listed in</span><b>${colls.length ? esc(colls.map((c) => c.name).join(', ')) : 'no collection'}</b></div>
+          <div class="lc-kv"><span>Starred</span><b>${isFav(g.key) ? 'yes' : 'no'}</b></div>
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+            <button class="btn" data-fav>${ico(isFav(g.key) ? 'star-on' : 'star')} ${isFav(g.key) ? 'Starred' : 'Star'}</button>
+            <button class="btn" data-coll>${ico('folder')} Collection…</button>
+            <button class="btn" data-pin>${ico('pin')} Shortcut</button>
+          </div></div></div>
+        <div class="lc-panel"><h4>Mirrors</h4><div class="pad">
+          ${g.sources.slice(0, 6).map((s2, i) => `<div class="lc-mirror"><i class="dot ${isDeadUrl(s2.url) ? 'bad' : ''}"></i>
+            <span class="nm">${esc(s2.stashName || stashName(s2.stash))}${i ? ' · mirror' : ''}</span>
+            <button class="go" data-mplay="${i}">Play</button></div>`).join('')}
+          ${g.sources.length > 6 ? `<div style="margin-top:6px"><button class="btn" data-lctab="mirrors">All ${g.sources.length} mirrors</button></div>` : ''}
+        </div></div>`;
+
+    return `<div class="lc-hero">
+        ${g.cover ? `<div class="bg" style="background-image:url('${esc(g.cover)}')"></div>` : ''}
+        <div class="in">
+          ${g.cover ? `<img class="art" src="${esc(g.cover)}" alt="">` : `<span class="art"></span>`}
+          <div class="t">
+            <h1>${esc(g.title)}</h1>
+            <div class="sub">${esc(g.stashIds.map(stashName).join(' · '))} · <b>${plural(g.sources.length, 'mirror')}</b> · ${plays ? plural(plays, 'launch', 'launches') : 'never launched'}</div>
+            <nav class="lc-nav">${LC_TABS.map(([k, l2]) => `<button data-lctab="${k}" aria-selected="${tab === k}">${l2}</button>`).join('')}</nav>
+          </div>
+          <div class="act">${lcPlayRow(g)}</div>
+        </div>
+      </div>
+      <div class="lc-body"><div>${left}</div><div>${right}</div></div>`;
+  }
+
+  function lcBrowse() {
+    const list = filtered();
+    const pages = Math.max(1, Math.ceil(list.length / S.per));
+    S.page = clamp(S.page, 1, pages);
+    const slice = list.slice((S.page - 1) * S.per, S.page * S.per);
+    const pagesBtns = [];
+    const from = Math.max(1, Math.min(S.page - 2, pages - 4));
+    for (let i = from; i <= Math.min(pages, from + 4); i++) pagesBtns.push(`<button data-page="${i}" aria-current="${i === S.page}">${i}</button>`);
+    const bar = `<div class="lc-toolbar">
+      <span class="badge">${S.stash ? esc(stashName(S.stash)) : 'All stashes'}</span>
+      <span class="badge">${fmt(list.length)} titles</span>
+      ${S.q ? `<span class="badge acc">“${esc(S.q)}”</span>` : ''}
+      ${S.coll ? `<span class="badge green">${esc((ST.collections.find((c) => c.id === S.coll) || {}).name || '')}</span>` : ''}
+      <span class="cnt">page ${S.page} / ${pages}</span>
+      <div class="pg"><button data-pg="prev">‹</button>${pagesBtns.join('')}<button data-pg="next">›</button></div>
+    </div>`;
+    const bodyHtml = !slice.length
+      ? `<div class="lc-empty">Nothing matches that yet.</div>`
+      : S.lcView === 'list'
+        ? `<div class="lc-rows"><div class="hd"><span>Art</span><span>Title</span><span>Stash</span><span>Mirrors</span><span>Launches</span></div>
+            ${slice.map((g) => `<button class="r" data-tile="${esc(g.key)}" aria-selected="${S.sel === g.key}">
+              ${g.cover ? `<img src="${esc(g.cover)}" loading="lazy" alt="">` : `<span class="ph"></span>`}
+              <span class="nm">${esc(g.title)}</span>
+              <span class="dim">${esc(g.stashIds.map(stashName).join(' · '))}</span>
+              <span class="dim">${g.sources.length}</span>
+              <span class="dim">${ST.plays[g.key] ? fmt(ST.plays[g.key]) : '—'}</span></button>`).join('')}</div>`
+        : `<div class="lc-grid">${slice.map(lcCover).join('')}</div>`;
+    return bar + bodyHtml;
+  }
+
+  function lcRail() {
+    const q = normKey(S.lcQ || '');
+    let list = filtered();
+    if (q) list = list.filter((g) => normKey(g.title).indexOf(q) > -1);
+    const cap = 400;
+    const shown = list.slice(0, cap);
+    const toneLabel = skin() !== 'classic' ? 'Classic' : PREF.steamTone === 'steam2013' ? '2013' : PREF.steamTone === 'steam2015' ? '2015' : 'Fluxus';
+    return `<aside class="lc-rail">
+      <div class="lc-rail-h">
+        <input class="txt" id="lcQ" placeholder="Search ${fmt(CAT.total)} games…" value="${esc(S.lcQ)}" autocomplete="off">
+        <div class="lc-seg">
+          <button data-lcview="home" aria-selected="${S.lcView === 'home' && !S.sel}">Home</button>
+          <button data-lcview="grid" aria-selected="${!!S.sel || S.lcView === 'grid'}">Grid</button>
+          <button data-lcview="list" aria-selected="${S.lcView === 'list'}">List</button>
+        </div>
+      </div>
+      <div class="lc-list">${shown.map((g) => `<button class="lc-row" data-lcsel="${esc(g.key)}" aria-selected="${S.sel === g.key}">
+          ${g.cover ? `<img src="${esc(g.cover)}" loading="lazy" alt="">` : `<span class="ph">${esc((g.title[0] || '?').toUpperCase())}</span>`}
+          <span class="nm">${esc(g.title)}</span>${isFav(g.key) ? '<span class="fv">★</span>' : ''}</button>`).join('') || `<div class="lc-empty">Nothing here yet.</div>`}
+        ${list.length > cap ? `<div class="lc-empty">showing ${cap} of ${fmt(list.length)} — narrow the search</div>` : ''}
+      </div>
+      <div class="lc-foot"><span class="grow">${fmt(list.length)} titles</span>
+        <button data-lcskin title="Cycle the skin">${toneLabel}</button></div>
+    </aside>`;
+  }
+
+  function paintClassic() {
+    const root = $('.st', body);
+    root.dataset.skin = 'classic';
+    root.dataset.tone = PREF.steamTone || 'fluxus';
+    root.style.setProperty('--cvw', (Number(PREF.steamCoverSize) || 148) + 'px');
+    root.style.setProperty('--cva', PREF.steamCovers === 'portrait' ? '2 / 3' : '16 / 9');
+    const railScroll = $('.lc-list', bodyEl);
+    const keep = railScroll ? railScroll.scrollTop : 0;
+    const selEntry = S.sel ? CAT.map.get(S.sel) : null;
+    const main = S.tab === 'store' ? lcStore() : selEntry ? lcGame(selEntry) : S.lcView === 'home' ? lcHome() : lcBrowse();
+    bodyEl.innerHTML = `<div class="lc">${lcRail()}<main class="lc-main" id="lcMain">${main}</main></div>`;
+
+    const q = $('#lcQ', bodyEl);
+    q.oninput = () => {
+      S.lcQ = q.value;
+      const pos = q.selectionStart;
+      paintClassic();
+      const nq = $('#lcQ', bodyEl);
+      nq.focus();
+      try { nq.setSelectionRange(pos, pos); } catch (e) {}
+    };
+    const list = $('.lc-list', bodyEl);
+    if (list) list.scrollTop = keep;
+
+    const open = (k) => { S.sel = k; S.lcTab = 'overview'; paintClassic(); };
+    $$('[data-lcsel]', bodyEl).forEach((b) => b.onclick = () => open(b.dataset.lcsel));
+    $$('[data-tile]', bodyEl).forEach((b) => {
+      b.onclick = () => open(b.dataset.tile);
+      b.oncontextmenu = (e) => {
+        e.preventDefault();
+        const g = CAT.map.get(b.dataset.tile);
+        if (g) ctxMenu(e.clientX, e.clientY, gameCtx(g));
+      };
+    });
+    $$('[data-lcview]', bodyEl).forEach((b) => b.onclick = () => {
+      S.lcView = b.dataset.lcview;
+      S.sel = '';
+      S.page = 1;
+      paintClassic();
+    });
+    $$('[data-lctab]', bodyEl).forEach((b) => b.onclick = () => { S.lcTab = b.dataset.lctab; paintClassic(); });
+    $$('[data-scroll]', bodyEl).forEach((b) => b.onclick = () => {
+      const shelf = b.closest('.lc-shelf');
+      const sc = shelf && $('.lc-scroller', shelf);
+      if (sc) sc.scrollLeft += Number(b.dataset.scroll) * Math.max(180, sc.clientWidth * 0.8);
+    });
+    $$('[data-stash]', bodyEl).forEach((b) => b.onclick = () => {
+      S.tab = 'lib'; S.stash = b.dataset.stash; S.coll = ''; S.page = 1; S.lcView = 'grid'; S.sel = '';
+      syncTabs(); paintClassic();
+    });
+    $$('[data-page]', bodyEl).forEach((b) => b.onclick = () => { S.page = Number(b.dataset.page); paintClassic(); });
+    $$('[data-pg]', bodyEl).forEach((b) => b.onclick = () => { S.page += b.dataset.pg === 'next' ? 1 : -1; paintClassic(); });
+    const hero = S.heroKey ? CAT.map.get(S.heroKey) : null;
+    const hp = $('[data-hero-play]', bodyEl);
+    if (hp && hero) hp.onclick = () => openGameEntry(hero);
+    const ho = $('[data-hero-open]', bodyEl);
+    if (ho && hero) ho.onclick = () => open(hero.key);
+    const sk = $('[data-lcskin]', bodyEl);
+    if (sk) sk.onclick = () => cycleSteamSkin();
+
+    if (selEntry) {
+      const chosen = () => {
+        const s2 = $('[data-src2]', bodyEl);
+        return selEntry.sources[s2 ? Number(s2.value) : 0] || selEntry.sources[0];
+      };
+      const play = $('[data-play]', bodyEl);
+      if (play) play.onclick = () => openGame(chosen(), selEntry.title, selEntry);
+      const menu = $('[data-mirror-menu]', bodyEl);
+      if (menu) menu.onclick = () => {
+        const r = menu.getBoundingClientRect();
+        ctxMenu(r.left, r.bottom + 2, selEntry.sources.map((s2, i) => ({
+          label: (s2.stashName || stashName(s2.stash)) + (i ? ' · mirror' : ' · primary'),
+          icon: isDeadUrl(s2.url) ? 'x' : 'play',
+          run: () => openGame(s2, selEntry.title, selEntry)
+        })).concat([{ label: 'View in My Files', icon: 'files', run: () => openApp('files', selEntry.stashIds[0]) }]));
+      };
+      const fav = $('[data-fav]', bodyEl);
+      if (fav) fav.onclick = () => { toggleFav(selEntry.key); paintClassic(); };
+      const pin = $('[data-pin]', bodyEl);
+      if (pin) pin.onclick = () => pinShortcut({ id: 'g:' + selEntry.key, kind: 'game', name: selEntry.title, cover: selEntry.cover, key: selEntry.key });
+      const coll = $('[data-coll]', bodyEl);
+      if (coll) coll.onclick = () => { const c = collectionMenuFor(selEntry); c.run(); };
+      const nt = $('[data-note]', bodyEl);
+      if (nt) nt.onclick = () => writeNote('g:' + selEntry.key);
+      $$('[data-mplay]', bodyEl).forEach((b) => b.onclick = () => {
+        const s2 = selEntry.sources[Number(b.dataset.mplay)];
+        if (s2) openGame(s2, selEntry.title, selEntry);
+      });
+      $$('[data-copy]', bodyEl).forEach((b) => b.onclick = async () => {
+        const s2 = selEntry.sources[Number(b.dataset.copy)];
+        if (!s2) return;
+        try { await navigator.clipboard.writeText(s2.url); balloon('Copied', s2.url.slice(0, 60) + '…'); }
+        catch (e) { balloon('Mirror URL', s2.url); }
+      });
+    }
+  }
+
 
   function paintStore() {
     const featured = CAT.list.filter((g) => g.cover).slice(0, 60);
@@ -4872,11 +5572,14 @@ function cardHTML(g) {
     else if (S.tab === 'lib' && (S.q || S.filter !== 'all' || S.stash)) chip.textContent = fmt(filtered().length) + ' of ' + fmt(n);
     else chip.textContent = fmt(n) + ' games';
     $$('[data-lucky]', body).forEach((b) => b.onclick = lucky);
+    const root = $('.st', body);
+    if (skin() === 'classic') { paintClassic(); return; }
+    if (root) { delete root.dataset.skin; delete root.dataset.tone; }
     if (S.tab === 'store') paintStore(); else paintLib();
   }
 
   win.reopen = (arg) => {
-    if (arg === 'lib') { S.tab = 'lib'; syncTabs(); }
+    if (arg === 'lib') { S.tab = 'lib'; S.sel = ''; S.lcView = 'home'; syncTabs(); }
     if (typeof arg === 'string' && arg.indexOf('g:') === 0) { S.tab = 'lib'; S.sel = arg.slice(2); S.view = 'detail'; syncTabs(); }
     paint();
   };
@@ -4886,9 +5589,857 @@ function cardHTML(g) {
   const t = setInterval(() => {
     if (!WM.wins.has('app:steam')) return clearInterval(t);
     const now = CAT.total + '/' + CAT.sources;
-    if (now !== catSeen) { catSeen = now; if (S.tab === 'store') paintStore(); else chipUpdate(); return; }
+    if (now !== catSeen) {
+      catSeen = now;
+      if (skin() === 'classic') paintClassic();
+      else if (S.tab === 'store') paintStore();
+      else chipUpdate();
+      return;
+    }
     chipUpdate();
   }, 2500);
+  return win;
+}
+
+/* ============================================================
+   Wallpaper engine — living walls and a video converter
+   ============================================================ */
+const WP = {
+  items: (store.get('wpLib', []) || []).filter((x) => x && x.id),
+  urls: new Map(), thumbs: new Map(), db: null, video: null
+};
+const wpSaveLib = () => store.set('wpLib', WP.items);
+const wpById = (id) => WP.items.find((x) => x.id === id) || null;
+const wpHuman = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round((n || 0) / 1024)) + ' KB');
+const wpLabel = { image: 'image', gif: 'gif', video: 'video' };
+const wpExt = (rec) => (/\.(gif|png|jpe?g|webp|avif|mp4|webm|mov)$/i.exec(rec.name || '') || [null])[0]
+  || (rec.kind === 'video' ? '.mp4' : rec.kind === 'gif' ? '.gif' : '.png');
+const wpKindOf = (type, name) => {
+  const t = String(type || ''), n = String(name || '').toLowerCase();
+  if (t.indexOf('video/') === 0 || /\.(mp4|webm|mov|m4v|ogv)$/.test(n)) return 'video';
+  if (t === 'image/gif' || /\.gif$/.test(n)) return 'gif';
+  if (t.indexOf('image/') === 0 || /\.(png|jpe?g|webp|avif|bmp)$/.test(n)) return 'image';
+  return '';
+};
+
+/* ---- local file store: blobs are far too big for localStorage ---- */
+function wpDb() {
+  if (WP.db) return Promise.resolve(WP.db);
+  return new Promise((res, rej) => {
+    if (!window.indexedDB) return rej(new Error('This browser has no local file store.'));
+    const rq = indexedDB.open('oxp-wallpapers', 1);
+    rq.onupgradeneeded = () => {
+      const db = rq.result;
+      if (!db.objectStoreNames.contains('files')) db.createObjectStore('files', { keyPath: 'id' });
+    };
+    rq.onsuccess = () => { WP.db = rq.result; res(WP.db); };
+    rq.onerror = () => rej(rq.error || new Error('The file store would not open.'));
+  });
+}
+function wpStore(mode, fn) {
+  return wpDb().then((db) => new Promise((res, rej) => {
+    const tx = db.transaction('files', mode);
+    let out;
+    const rq = fn(tx.objectStore('files'));
+    if (rq) rq.onsuccess = () => { out = rq.result; };
+    tx.oncomplete = () => res(out);
+    tx.onerror = () => rej(tx.error);
+  }));
+}
+async function wpUrl(id) {
+  if (WP.urls.has(id)) return WP.urls.get(id);
+  const rec = await wpStore('readonly', (st) => st.get(id));
+  if (!rec || !rec.blob) throw new Error('That file is gone from this device.');
+  const url = URL.createObjectURL(rec.blob);
+  WP.urls.set(id, url);
+  return url;
+}
+const wpBlob = (id) => wpStore('readonly', (st) => st.get(id)).then((r) => (r ? r.blob : null));
+
+function wpProbe(blob, kind) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(blob);
+    const done = (w, h) => { URL.revokeObjectURL(url); res({ w, h }); };
+    if (kind === 'video') {
+      const v = document.createElement('video');
+      v.preload = 'metadata'; v.muted = true;
+      v.onloadedmetadata = () => done(v.videoWidth, v.videoHeight);
+      v.onerror = () => { URL.revokeObjectURL(url); rej(new Error('That video would not open in this browser.')); };
+      v.src = url;
+    } else {
+      const i = new Image();
+      i.onload = () => done(i.naturalWidth, i.naturalHeight);
+      i.onerror = () => { URL.revokeObjectURL(url); rej(new Error('That image would not open.')); };
+      i.src = url;
+    }
+  });
+}
+
+async function wpAdd(file, opts) {
+  const o = opts || {};
+  const kind = o.kind || wpKindOf(file.type, file.name);
+  if (!kind) throw new Error('Pick an image, a GIF or a video.');
+  const dim = await wpProbe(file, kind);
+  const rec = {
+    id: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+    name: o.name || file.name || 'Untitled wall', kind, mime: file.type || '',
+    size: file.size || 0, w: dim.w, h: dim.h, at: Date.now(), note: o.note || ''
+  };
+  await wpStore('readwrite', (st) => st.put({ id: rec.id, blob: file }));
+  WP.items.unshift(rec);
+  wpSaveLib();
+  return rec;
+}
+
+async function wpRemove(id) {
+  try { await wpStore('readwrite', (st) => st.delete(id)); } catch (e) {}
+  const u = WP.urls.get(id);
+  if (u) { URL.revokeObjectURL(u); WP.urls.delete(id); }
+  WP.thumbs.delete(id);
+  WP.items = WP.items.filter((x) => x.id !== id);
+  wpSaveLib();
+  if (String(ST.wall) === 'wp:' + id) setWall(0);
+}
+
+async function wpThumb(id) {
+  if (WP.thumbs.has(id)) return WP.thumbs.get(id);
+  const rec = wpById(id);
+  if (!rec) return '';
+  try {
+    const url = await wpUrl(id);
+    const cv = document.createElement('canvas');
+    cv.width = 108; cv.height = 61;
+    const ctx = cv.getContext('2d');
+    if (rec.kind === 'video') {
+      const v = document.createElement('video');
+      v.src = url; v.muted = true; v.preload = 'auto';
+      await new Promise((res) => { v.onloadeddata = res; v.onerror = res; setTimeout(res, 3000); });
+      try {
+        v.currentTime = Math.min(0.4, (v.duration || 1) * 0.1);
+        await new Promise((res) => { v.onseeked = res; setTimeout(res, 900); });
+      } catch (e) {}
+      ctx.drawImage(v, 0, 0, 108, 61);
+    } else {
+      const img = new Image();
+      img.src = url;
+      await new Promise((res) => { img.onload = res; img.onerror = res; });
+      ctx.drawImage(img, 0, 0, 108, 61);
+    }
+    const data = cv.toDataURL('image/jpeg', 0.72);
+    WP.thumbs.set(id, data);
+    return data;
+  } catch (e) { return ''; }
+}
+
+/* ---- the live layer behind the desktop ---- */
+async function wpApply(rec) {
+  const layer = $('#wp');
+  if (!layer || !rec) return;
+  const url = await wpUrl(rec.id);
+  if (WP.video) { try { WP.video.pause(); } catch (e) {} WP.video = null; }
+  layer.innerHTML = '';
+  if (rec.kind === 'video') {
+    const v = document.createElement('video');
+    v.className = 'wp-media'; v.src = url; v.muted = true; v.loop = true;
+    v.autoplay = !PREF.wpPause; v.playsInline = true;
+    v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    layer.appendChild(v);
+    WP.video = v;
+    if (!PREF.wpPause) v.play().catch(() => {});
+  } else {
+    const img = new Image();
+    img.className = 'wp-media'; img.alt = ''; img.src = url;
+    layer.appendChild(img);
+  }
+  document.body.dataset.wall = 'wp';
+  document.documentElement.dataset.wpKind = rec.kind;
+}
+
+async function wpWipeAll() {
+  WP.items.forEach((it) => { const u = WP.urls.get(it.id); if (u) URL.revokeObjectURL(u); });
+  WP.items = []; WP.urls.clear(); WP.thumbs.clear();
+  wpSaveLib();
+  wpStop();
+  try { await wpStore('readwrite', (st) => st.clear()); } catch (e) {}
+}
+
+function wpStop() {
+  if (WP.video) { try { WP.video.pause(); } catch (e) {} WP.video = null; }
+  const layer = $('#wp');
+  if (layer) layer.innerHTML = '';
+  delete document.documentElement.dataset.wpKind;
+}
+
+function wpSetActive(rec) {
+  if (!rec) return;
+  ST.wall = 'wp:' + rec.id;
+  store.set('wall', ST.wall);
+  ST.wallUrl = '';
+  store.set('wallUrl', '');
+  $('#desk').style.background = '';
+  wpApply(rec).catch(() => balloon('Wallpaper engine', 'That wall could not be painted.'));
+}
+
+function wpSetPaused(on) {
+  setPref('wpPause', !!on);
+  if (WP.video) { if (PREF.wpPause) WP.video.pause(); else WP.video.play().catch(() => {}); }
+}
+
+async function wpBoot() {
+  const raw = String(ST.wall || '');
+  if (raw.indexOf('wp:') !== 0) return;
+  const rec = wpById(raw.slice(3));
+  if (!rec) { setWall(0); return; }
+  try { await wpApply(rec); } catch (e) {
+    setWall(0);
+    balloon('Wallpaper engine', 'That wall is not on this device any more.');
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!WP.video) return;
+  if (document.hidden) WP.video.pause();
+  else if (!PREF.wpPause) WP.video.play().catch(() => {});
+});
+
+/* ============================================================
+   encoders: GIF89a (median-cut palette + LZW), PNG frames in a ZIP
+   ============================================================ */
+function wpWriter(cap) {
+  let buf = new Uint8Array(Math.max(1024, cap || 0)), len = 0;
+  const need = (n) => {
+    if (len + n <= buf.length) return;
+    const nb = new Uint8Array(Math.max(buf.length * 2, len + n));
+    nb.set(buf.subarray(0, len));
+    buf = nb;
+  };
+  return {
+    byte(b) { need(1); buf[len++] = b & 255; },
+    bytes(a) { need(a.length); buf.set(a, len); len += a.length; },
+    str(s) { need(s.length); for (let i = 0; i < s.length; i++) buf[len++] = s.charCodeAt(i) & 255; },
+    out() { return buf.slice(0, len); }
+  };
+}
+
+/* median cut over sampled pixels, weighted by count */
+function wpPalette(samples, max) {
+  const n = max || 256;
+  const bounds = (ix) => {
+    let r0 = 255, r1 = 0, g0 = 255, g1 = 0, b0 = 255, b1 = 0;
+    for (let j = 0; j < ix.length; j++) {
+      const s = samples[ix[j]];
+      if (s[0] < r0) r0 = s[0];
+      if (s[0] > r1) r1 = s[0];
+      if (s[1] < g0) g0 = s[1];
+      if (s[1] > g1) g1 = s[1];
+      if (s[2] < b0) b0 = s[2];
+      if (s[2] > b1) b1 = s[2];
+    }
+    return { ix, r0, r1, g0, g1, b0, b1 };
+  };
+  const all = new Array(samples.length);
+  for (let i = 0; i < samples.length; i++) all[i] = i;
+  const boxes = [bounds(all)];
+  while (boxes.length < n) {
+    let pick = -1, score = -1;
+    for (let i = 0; i < boxes.length; i++) {
+      const b = boxes[i];
+      if (b.ix.length < 2) continue;
+      const range = Math.max(b.r1 - b.r0, b.g1 - b.g0, b.b1 - b.b0);
+      if (range < 1) continue;
+      const sc = range * Math.log2(b.ix.length + 1);
+      if (sc > score) { score = sc; pick = i; }
+    }
+    if (pick < 0) break;
+    const b = boxes[pick];
+    const dr = b.r1 - b.r0, dg = b.g1 - b.g0, db = b.b1 - b.b0;
+    const ch = dr >= dg && dr >= db ? 0 : dg >= db ? 1 : 2;
+    b.ix.sort((x, y) => samples[x][ch] - samples[y][ch]);
+    const mid = b.ix.length >> 1;
+    boxes.splice(pick, 1, bounds(b.ix.slice(0, mid)), bounds(b.ix.slice(mid)));
+  }
+  return boxes.map((b) => {
+    let r = 0, g = 0, bl = 0;
+    for (let i = 0; i < b.ix.length; i++) { const s = samples[b.ix[i]]; r += s[0]; g += s[1]; bl += s[2]; }
+    const c = b.ix.length || 1;
+    return [Math.round(r / c), Math.round(g / c), Math.round(bl / c)];
+  });
+}
+
+/* nearest palette entry, memoised on 5 bits per channel */
+function wpNearest(pal) {
+  const cache = new Int16Array(32768).fill(-1);
+  const n = pal.length;
+  const fn = (r, g, b) => {
+    const k = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+    let hit = cache[k];
+    if (hit >= 0) return hit;
+    let best = 0, bd = 1e12;
+    for (let i = 0; i < n; i++) {
+      const p = pal[i], dr = r - p[0], dg = g - p[1], db = b - p[2];
+      const d = dr * dr + dg * dg + db * db;
+      if (d < bd) { bd = d; best = i; if (!d) break; }
+    }
+    cache[k] = best;
+    return best;
+  };
+  fn.pal = pal;
+  return fn;
+}
+
+function wpIndexFrame(rgba, w, h, nearest, dither) {
+  const out = new Uint8Array(w * h);
+  if (!dither) {
+    for (let i = 0, p = 0; i < out.length; i++, p += 4) out[i] = nearest(rgba[p], rgba[p + 1], rgba[p + 2]);
+    return out;
+  }
+  const cur = new Float32Array((w + 2) * 3), nxt = new Float32Array((w + 2) * 3);
+  const pal = nearest.pal;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const p = (y * w + x) * 4, e = (x + 1) * 3;
+      const r = Math.max(0, Math.min(255, rgba[p] + cur[e]));
+      const g = Math.max(0, Math.min(255, rgba[p + 1] + cur[e + 1]));
+      const b = Math.max(0, Math.min(255, rgba[p + 2] + cur[e + 2]));
+      const idx = nearest(r | 0, g | 0, b | 0);
+      out[y * w + x] = idx;
+      const c = pal[idx];
+      const er = r - c[0], eg = g - c[1], eb = b - c[2];
+      cur[e + 3] += er * 0.4375; cur[e + 4] += eg * 0.4375; cur[e + 5] += eb * 0.4375;
+      nxt[e - 3] += er * 0.1875; nxt[e - 2] += eg * 0.1875; nxt[e - 1] += eb * 0.1875;
+      nxt[e] += er * 0.3125; nxt[e + 1] += eg * 0.3125; nxt[e + 2] += eb * 0.3125;
+      nxt[e + 3] += er * 0.0625; nxt[e + 4] += eg * 0.0625; nxt[e + 5] += eb * 0.0625;
+    }
+    cur.set(nxt);
+    nxt.fill(0);
+  }
+  return out;
+}
+
+function wpLzw(indices, minCode) {
+  const clear = 1 << minCode, eoi = clear + 1;
+  const w = wpWriter(indices.length);
+  let emitted = 0, acc = 0, nbits = 0;
+  /* A decoder only widens its code once its own table reaches 1<<size, so the
+     width of code n depends on how many codes it has already read. */
+  const sizeFor = (n) => {
+    let s = minCode + 1;
+    const t = clear + 1 + n;
+    while (t >= (1 << s) && s < 12) s++;
+    return s;
+  };
+  const emit = (code) => {
+    const sz = sizeFor(emitted);
+    acc |= code << nbits;
+    nbits += sz;
+    while (nbits >= 8) { w.byte(acc & 255); acc >>>= 8; nbits -= 8; }
+    emitted++;
+  };
+  emit(clear);
+  emitted = 0;
+  let dict = new Map(), next = eoi + 1;
+  let prefix = indices[0];
+  for (let i = 1; i < indices.length; i++) {
+    const k = indices[i];
+    const key = (prefix << 8) | k;
+    const hit = dict.get(key);
+    if (hit !== undefined) { prefix = hit; continue; }
+    emit(prefix);
+    if (next < 4096) dict.set(key, next++);
+    else { emit(clear); emitted = 0; dict = new Map(); next = eoi + 1; }
+    prefix = k;
+  }
+  emit(prefix);
+  emit(eoi);
+  if (nbits > 0) w.byte(acc & 255);
+  return w.out();
+}
+
+function wpGifHead(w, h, pal, loop) {
+  const o = wpWriter(900);
+  o.str('GIF89a');
+  o.byte(w & 255); o.byte((w >> 8) & 255); o.byte(h & 255); o.byte((h >> 8) & 255);
+  o.byte(0xF7); o.byte(0); o.byte(0);
+  for (let i = 0; i < 256; i++) {
+    const c = pal[i] || [0, 0, 0];
+    o.byte(c[0]); o.byte(c[1]); o.byte(c[2]);
+  }
+  o.byte(0x21); o.byte(0xFF); o.byte(0x0B);
+  o.str('NETSCAPE2.0');
+  o.byte(0x03); o.byte(0x01); o.byte(loop & 255); o.byte((loop >> 8) & 255); o.byte(0);
+  return o.out();
+}
+
+function wpGifFrame(w, h, indices, delayCs) {
+  const data = wpLzw(indices, 8);
+  const o = wpWriter(data.length + 64);
+  o.byte(0x21); o.byte(0xF9); o.byte(0x04); o.byte(0x04);
+  o.byte(delayCs & 255); o.byte((delayCs >> 8) & 255);
+  o.byte(0x00);
+  o.byte(0x00);
+  o.byte(0x2C); o.byte(0); o.byte(0); o.byte(0); o.byte(0);
+  o.byte(w & 255); o.byte((w >> 8) & 255); o.byte(h & 255); o.byte((h >> 8) & 255);
+  o.byte(0x00); o.byte(0x08);
+  for (let i = 0; i < data.length; i += 255) {
+    const n = Math.min(255, data.length - i);
+    o.byte(n); o.bytes(data.subarray(i, i + n));
+  }
+  o.byte(0);
+  return o.out();
+}
+
+/* ---- zip (store only) so a PNG sequence comes down as one file ---- */
+const WP_CRC = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function wpCrc32(buf) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < buf.length; i++) c = WP_CRC[(c ^ buf[i]) & 255] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function wpZip(files) {
+  const parts = [], central = [];
+  let offset = 0;
+  const w16 = (n) => new Uint8Array([n & 255, (n >> 8) & 255]);
+  const w32 = (n) => new Uint8Array([n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]);
+  const cat = (arrs) => {
+    const len = arrs.reduce((n, a) => n + a.length, 0);
+    const out = new Uint8Array(len);
+    let p = 0;
+    arrs.forEach((a) => { out.set(a, p); p += a.length; });
+    return out;
+  };
+  files.forEach((f) => {
+    const name = new TextEncoder().encode(f.name);
+    const crc = wpCrc32(f.data);
+    const local = cat([
+      new Uint8Array([0x50, 0x4B, 0x03, 0x04]), w16(20), w16(0), w16(0), w16(0), w16(0),
+      w32(crc), w32(f.data.length), w32(f.data.length), w16(name.length), w16(0), name, f.data
+    ]);
+    parts.push(local);
+    central.push({ name, crc, size: f.data.length, offset });
+    offset += local.length;
+  });
+  const cd = central.map((c) => cat([
+    new Uint8Array([0x50, 0x4B, 0x01, 0x02]), w16(20), w16(20), w16(0), w16(0), w16(0), w16(0),
+    w32(c.crc), w32(c.size), w32(c.size), w16(c.name.length), w16(0), w16(0), w16(0), w16(0), w32(0), w32(c.offset), c.name
+  ]));
+  const cdLen = cd.reduce((n, a) => n + a.length, 0);
+  const eocd = cat([
+    new Uint8Array([0x50, 0x4B, 0x05, 0x06]), w16(0), w16(0), w16(central.length), w16(central.length),
+    w32(cdLen), w32(offset), w16(0)
+  ]);
+  return new Blob(parts.concat(cd, [eocd]), { type: 'application/zip' });
+}
+
+/* ---- pull frames out of a video file, one seek at a time ---- */
+async function wpVideoSource(file, opts) {
+  const url = URL.createObjectURL(file);
+  const v = document.createElement('video');
+  v.src = url; v.muted = true; v.playsInline = true; v.preload = 'auto';
+  await new Promise((res, rej) => {
+    v.onloadedmetadata = res;
+    v.onerror = () => rej(new Error('That video would not open in this browser.'));
+    setTimeout(() => rej(new Error('The video took too long to open.')), 20000);
+  });
+  const full = v.duration || 0;
+  const dur = Math.max(0.2, Math.min(full || opts.seconds, opts.seconds || full));
+  const w = Math.round(opts.width);
+  const h = Math.max(2, Math.round((w * v.videoHeight) / v.videoWidth / 2) * 2);
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const seek = (t) => new Promise((res) => {
+    let done = false;
+    const fin = () => { if (done) return; done = true; res(); };
+    v.onseeked = fin;
+    try { v.currentTime = Math.max(0, Math.min(t, Math.max(0, (full || 1) - 0.05))); } catch (e) { fin(); }
+    setTimeout(fin, 1200);
+  });
+  return {
+    w, h, dur, total: Math.max(1, Math.round(dur * opts.fps)), seek,
+    grab: () => { ctx.drawImage(v, 0, 0, w, h); return ctx.getImageData(0, 0, w, h).data; },
+    png: () => new Promise((res) => cv.toBlob(res, 'image/png')),
+    close: () => { URL.revokeObjectURL(url); v.removeAttribute('src'); }
+  };
+}
+
+async function wpVideoToGif(file, opts, onStep) {
+  const src = await wpVideoSource(file, opts);
+  try {
+    const samples = [];
+    const shots = Math.min(18, src.total);
+    for (let i = 0; i < shots; i++) {
+      await src.seek((i / shots) * src.dur + 0.02);
+      const d = src.grab();
+      for (let p = 0; p < d.length; p += 4 * 13) {
+        if (d[p + 3] < 8) continue;
+        samples.push([d[p], d[p + 1], d[p + 2]]);
+      }
+      onStep && onStep((i + 1) / shots * 0.2, 'reading colours');
+    }
+    const pal = wpPalette(samples, 256);
+    const nearest = wpNearest(pal);
+    const head = wpGifHead(src.w, src.h, pal, 0);
+    const parts = [];
+    const delay = Math.max(2, Math.round(100 / opts.fps));
+    for (let i = 0; i < src.total; i++) {
+      await src.seek((i + 0.5) / opts.fps);
+      const rgba = src.grab();
+      parts.push(wpGifFrame(src.w, src.h, wpIndexFrame(rgba, src.w, src.h, nearest, opts.dither), delay));
+      onStep && onStep(0.2 + 0.8 * (i + 1) / src.total, 'frame ' + (i + 1) + ' of ' + src.total);
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    return { blob: new Blob([head].concat(parts, [new Uint8Array([0x3B])]), { type: 'image/gif' }), w: src.w, h: src.h, frames: src.total, kind: 'gif' };
+  } finally { src.close(); }
+}
+
+async function wpVideoToZip(file, opts, onStep) {
+  const src = await wpVideoSource(file, opts);
+  try {
+    const files = [];
+    const pad = String(src.total).length;
+    for (let i = 0; i < src.total; i++) {
+      await src.seek((i + 0.5) / opts.fps);
+      src.grab();
+      const blob = await src.png();
+      if (blob) files.push({ name: 'frame_' + String(i).padStart(pad, '0') + '.png', data: new Uint8Array(await blob.arrayBuffer()) });
+      onStep && onStep((i + 1) / src.total, 'frame ' + (i + 1) + ' of ' + src.total);
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    return { blob: wpZip(files), w: src.w, h: src.h, frames: files.length, kind: 'zip' };
+  } finally { src.close(); }
+}
+
+function wpDownload(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/* ============================================================
+   the app window
+   ============================================================ */
+function buildWall(body, win, arg) {
+  const W = {
+    tab: arg === 'convert' ? 'convert' : 'lib',
+    sel: (WP.items[0] || {}).id || '',
+    fmt: 'gif', width: 640, fps: 12, secs: 8, dither: true,
+    busy: false, file: null, result: null, prog: 0, label: '', err: ''
+  };
+  const opts = () => ({ width: W.width, fps: W.fps, seconds: W.secs, dither: W.dither });
+
+  body.innerHTML = `<div class="wpx">
+    <aside class="wpx-side">
+      <div class="hd">
+        <div class="row">
+          <button class="btn primary" data-add style="flex:1;justify-content:center">${ico('film')} Add wall</button>
+          <button class="btn" data-pause title="Pause or resume the moving wall">${ico(PREF.wpPause ? 'play' : 'pause')}</button>
+        </div>
+        <div class="row"><button class="btn" data-conv style="flex:1;justify-content:center">${ico('tools')} Convert a video</button></div>
+      </div>
+      <div class="wpx-list" id="wpxList"></div>
+      <div class="lc-foot"><span class="grow" id="wpxFoot"></span><button data-open-cp>Settings</button></div>
+    </aside>
+    <div class="wpx-main">
+      <div class="wpx-tabs">
+        <button class="wpx-tab" data-tab="lib" aria-selected="true">Library</button>
+        <button class="wpx-tab" data-tab="convert" aria-selected="false">Studio</button>
+      </div>
+      <div id="wpxMain" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>
+    </div>
+    <input type="file" id="wpxFile" accept="image/*,video/*,.gif,.mp4,.webm" hidden>
+    <input type="file" id="wpxVid" accept="video/*,.mp4,.webm,.mov" hidden>
+  </div>`;
+
+  const listEl = $('#wpxList', body);
+  const mainEl = $('#wpxMain', body);
+  const addIn = $('#wpxFile', body);
+  const vidIn = $('#wpxVid', body);
+  const sel = () => wpById(W.sel);
+
+  function paintList() {
+    listEl.innerHTML = WP.items.length ? WP.items.map((it) => `
+      <button class="wpx-item" data-id="${esc(it.id)}" aria-selected="${it.id === W.sel}">
+        <span class="th" data-th="${esc(it.id)}">${ico(it.kind === 'video' ? 'film' : it.kind === 'gif' ? 'play' : 'palette')}</span>
+        <span class="tx"><b>${esc(it.name)}</b>
+          <span>${wpLabel[it.kind] || 'image'}${it.w ? ' · ' + it.w + '×' + it.h : ''}${it.size ? ' · ' + wpHuman(it.size) : ''}</span></span>
+      </button>`).join('') : `<div class="wpx-empty">No walls yet.<br>Add a picture, a GIF or a video.</div>`;
+    $$('[data-th]', listEl).forEach(async (el) => {
+      const data = await wpThumb(el.dataset.th);
+      if (data) { el.style.backgroundImage = 'url("' + data + '")'; el.innerHTML = ''; }
+    });
+    $$('[data-id]', listEl).forEach((b) => b.onclick = () => {
+      W.sel = b.dataset.id;
+      W.tab = 'lib';
+      $$('.wpx-tab', body).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === 'lib')));
+      paintList(); paintMain();
+    });
+    const foot = $('#wpxFoot', body);
+    if (foot) foot.textContent = plural(WP.items.length, 'wall') + (PREF.wpPause ? ' · paused' : '');
+  }
+
+  async function fillStage() {
+    const it = sel();
+    const stage = $('#wpxStage', body);
+    if (!stage || !it) return;
+    try {
+      const url = await wpUrl(it.id);
+      stage.innerHTML = '';
+      if (it.kind === 'video') {
+        const v = document.createElement('video');
+        v.className = 'wp-media'; v.src = url; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+        stage.appendChild(v);
+      } else {
+        const img = new Image();
+        img.className = 'wp-media'; img.src = url; img.alt = '';
+        stage.appendChild(img);
+      }
+    } catch (e) {
+      stage.innerHTML = `<div class="nope">That file is missing from this device.</div>`;
+    }
+  }
+
+  function paintLib() {
+    const it = sel();
+    mainEl.innerHTML = `
+      <div class="wpx-stage" id="wpxStage"><div class="nope">${it ? 'loading…' : 'Pick a wall on the left, or add one.'}</div></div>
+      ${it ? `<div class="wpx-meta">
+        <span><b>${esc(it.name)}</b></span>
+        <span class="wpx-chip ${it.kind}">${wpLabel[it.kind]}</span>
+        <span>${it.w}×${it.h}</span>
+        <span>${wpHuman(it.size)}</span>
+        <span>${new Date(it.at).toLocaleDateString()}</span>
+        ${it.note ? `<span>${esc(it.note)}</span>` : ''}
+      </div>
+      <div class="wpx-acts">
+        <button class="btn primary" data-set>${ico('palette')} Set as desktop</button>
+        <button class="btn" data-dl>${ico('disk')} Download</button>
+        <button class="btn" data-ren>${ico('doc')} Rename…</button>
+        <button class="btn" data-del>${ico('trash')} Remove</button>
+      </div>` : `<div class="wpx-acts"><button class="btn primary" data-add2>${ico('film')} Add a picture, GIF or video</button></div>`}`;
+    fillStage();
+    const on = (q, fn) => { const el = $(q, mainEl); if (el) el.onclick = fn; };
+    on('[data-set]', () => {
+      const s = sel();
+      if (!s) return;
+      wpSetActive(s);
+      balloon('Wallpaper engine', '“' + s.name + '” is on the desk.');
+    });
+    on('[data-dl]', async () => {
+      const s = sel();
+      if (!s) return;
+      const blob = await wpBlob(s.id);
+      if (blob) wpDownload(blob, s.name.replace(/\.[^.]+$/, '') + wpExt(s));
+    });
+    on('[data-del]', () => {
+      const s = sel();
+      if (!s) return;
+      askBox('Remove this wall?', '“' + esc(s.name) + '” is deleted from this device.', 'Remove', async () => {
+        await wpRemove(s.id);
+        W.sel = (WP.items[0] || {}).id || '';
+        paintList(); paintLib();
+        balloon('Wallpaper engine', 'Removed.');
+      });
+    });
+    on('[data-ren]', () => {
+      const s = sel();
+      if (!s) return;
+      const w2 = WM.open({
+        id: 'wpren', title: 'Rename wall', icon: 'doc', w: 400, h: 156, dialog: true, noGeo: true,
+        body: `<div class="run"><div class="row"><label for="wpRn">Name:</label>
+            <input id="wpRn" class="txt" style="flex:1" value="${esc(s.name)}"></div>
+          <div class="acts"><button class="btn primary" data-ok>Save</button><button class="btn" data-cancel>Cancel</button></div></div>`
+      });
+      const inp = $('#wpRn', w2.el);
+      inp.focus(); inp.select();
+      const close = () => { w2.el.remove(); WM.wins.delete('wpren'); };
+      const go = () => {
+        const name = inp.value.trim();
+        if (name) { s.name = name.slice(0, 60); wpSaveLib(); paintList(); paintLib(); }
+        close();
+      };
+      inp.onkeydown = (e) => { if (e.key === 'Enter') go(); if (e.key === 'Escape') close(); };
+      $('[data-ok]', w2.el).onclick = go;
+      $('[data-cancel]', w2.el).onclick = close;
+    });
+    on('[data-add2]', () => addIn.click());
+  }
+
+  function paintConvert() {
+    mainEl.innerHTML = `<div class="wpx-form">
+      <h3>Video to GIF or PNG frames</h3>
+      <p class="sub">Pick a clip, choose how far to take it, and the engine seeks through the file one frame at a time. Everything happens on this machine — nothing is uploaded.</p>
+      <div class="wpx-drop" id="wpxDrop">${W.file ? esc(W.file.name) + ' · ' + wpHuman(W.file.size) : 'Choose a video, or drop one here'}</div>
+      <div class="wpx-field"><label>Format</label>
+        <div class="seg"><button data-fmt="gif" aria-selected="${W.fmt === 'gif'}">GIF</button><button data-fmt="zip" aria-selected="${W.fmt === 'zip'}">PNG frames (.zip)</button></div>
+      </div>
+      <div class="wpx-field"><label>Width</label>
+        <select class="txt" data-opt="width">${[320, 480, 640, 800, 960].map((n) => `<option value="${n}" ${W.width === n ? 'selected' : ''}>${n} px</option>`).join('')}</select>
+        <span class="wpx-note">height follows the clip</span>
+      </div>
+      <div class="wpx-field"><label>Frame rate</label>
+        <select class="txt" data-opt="fps">${[8, 10, 12, 15, 20, 24].map((n) => `<option value="${n}" ${W.fps === n ? 'selected' : ''}>${n} fps</option>`).join('')}</select>
+      </div>
+      <div class="wpx-field"><label>Length</label>
+        <select class="txt" data-opt="secs">${[2, 4, 6, 8, 10, 15, 20, 30].map((n) => `<option value="${n}" ${W.secs === n ? 'selected' : ''}>${n} s</option>`).join('')}</select>
+      </div>
+      <div class="wpx-field"><label>Dither</label>
+        <label class="chk chk-row" data-dith aria-checked="${W.dither}"><i></i><span>Floyd–Steinberg, softer gradients</span></label>
+      </div>
+      <div style="display:flex;gap:6px;margin:10px 0 4px">
+        <button class="btn primary" data-go ${W.file ? '' : 'disabled'}>${ico('play')} Convert</button>
+        <button class="btn" data-pick>${ico('film')} Choose video…</button>
+      </div>
+      <div class="wpx-prog"><i id="wpxBar" style="width:${Math.round(W.prog * 100)}%"></i></div>
+      <div class="wpx-note" id="wpxLbl">${esc(W.label || W.err || 'Ready.')}</div>
+      <div id="wpxResult" style="margin-top:10px"></div>
+    </div>`;
+    $$('[data-fmt]', mainEl).forEach((b) => b.onclick = () => { W.fmt = b.dataset.fmt; paintConvert(); });
+    $$('[data-opt]', mainEl).forEach((el) => el.onchange = () => { W[el.dataset.opt] = Number(el.value); });
+    const d = $('[data-dith]', mainEl);
+    if (d) d.onclick = () => { W.dither = !W.dither; d.setAttribute('aria-checked', String(W.dither)); };
+    const pick = $('[data-pick]', mainEl);
+    if (pick) pick.onclick = () => vidIn.click();
+    const go = $('[data-go]', mainEl);
+    if (go) go.onclick = runConvert;
+    const drop = $('#wpxDrop', mainEl);
+    if (drop) {
+      drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('on'); };
+      drop.ondragleave = () => drop.classList.remove('on');
+      drop.ondrop = (e) => {
+        e.preventDefault();
+        drop.classList.remove('on');
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) { W.file = f; W.err = ''; W.result = null; W.prog = 0; paintConvert(); }
+      };
+      drop.onclick = () => vidIn.click();
+    }
+    if (W.result) showResult();
+  }
+
+  function showResult() {
+    const box = $('#wpxResult', mainEl);
+    if (!box || !W.result) return;
+    const r = W.result;
+    box.innerHTML = `<div class="lc-panel" style="border-color:#2e2e3b;background:#14141b"><h4>Result</h4><div class="pad">
+      <div class="wpx-meta" style="padding:0 0 8px">
+        <span>${r.frames} frames</span><span>${r.w}×${r.h}</span><span>${wpHuman(r.blob.size)}</span>
+      </div>
+      <div class="wpx-acts" style="padding:0">
+        ${r.kind === 'gif' ? `<button class="btn primary" data-save-wall>${ico('palette')} Add to walls</button>` : ''}
+        <button class="btn" data-save-file>${ico('disk')} Download</button>
+      </div></div></div>`;
+    $('[data-save-file]', box).onclick = () => wpDownload(r.blob, r.name);
+    const sw = $('[data-save-wall]', box);
+    if (sw) sw.onclick = async () => {
+      try {
+        const file = new File([r.blob], r.name, { type: r.blob.type });
+        const rec = await wpAdd(file, { kind: 'gif', note: 'converted from ' + (W.file ? W.file.name : 'a clip') });
+        W.sel = rec.id;
+        W.tab = 'lib';
+        $$('.wpx-tab', body).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === 'lib')));
+        paintList(); paintLib();
+        balloon('Wallpaper engine', '“' + rec.name + '” is in the library.');
+      } catch (e) { balloon('Wallpaper engine', e.message || 'That would not convert.'); }
+    };
+  }
+
+  async function runConvert() {
+    if (!W.file || W.busy) return;
+    W.busy = true; W.err = ''; W.result = null; W.prog = 0; W.label = 'starting…';
+    const go = $('[data-go]', mainEl);
+    if (go) go.disabled = true;
+    const tick = (p, label) => {
+      W.prog = Math.max(0, Math.min(1, p));
+      const bar = $('#wpxBar', body), lbl = $('#wpxLbl', body);
+      if (bar) bar.style.width = Math.round(W.prog * 100) + '%';
+      if (lbl && label) lbl.textContent = label;
+    };
+    try {
+      const out = W.fmt === 'gif' ? await wpVideoToGif(W.file, opts(), tick) : await wpVideoToZip(W.file, opts(), tick);
+      const base = (W.file.name || 'wall').replace(/\.[^.]+$/, '');
+      out.name = base + (W.fmt === 'gif' ? '.gif' : '-frames.zip');
+      W.result = out;
+      W.label = 'Done — ' + plural(out.frames, 'frame') + ', ' + wpHuman(out.blob.size) + '.';
+    } catch (e) {
+      W.err = (e && e.message) || 'That conversion failed.';
+      W.label = W.err;
+    }
+    W.busy = false;
+    const go2 = $('[data-go]', mainEl);
+    if (go2) go2.disabled = !W.file;
+    const bar2 = $('#wpxBar', body), lbl2 = $('#wpxLbl', body);
+    if (bar2) bar2.style.width = Math.round(W.prog * 100) + '%';
+    if (lbl2) lbl2.textContent = W.label;
+    showResult();
+  }
+
+  async function addFiles(files) {
+    for (const f of files) {
+      try {
+        const rec = await wpAdd(f);
+        W.sel = rec.id;
+        balloon('Wallpaper engine', '“' + rec.name + '” added.');
+      } catch (e) { balloon('Wallpaper engine', e.message || 'That file would not open.'); }
+    }
+    paintList(); paintLib();
+  }
+
+  $$('[data-tab]', body).forEach((b) => b.onclick = () => {
+    W.tab = b.dataset.tab;
+    $$('[data-tab]', body).forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    paintMain();
+  });
+  const addBtn = $('[data-add]', body);
+  if (addBtn) addBtn.onclick = () => addIn.click();
+  const convBtn = $('[data-conv]', body);
+  if (convBtn) convBtn.onclick = () => {
+    W.tab = 'convert';
+    $$('[data-tab]', body).forEach((x) => x.setAttribute('aria-selected', String(x.dataset.tab === 'convert')));
+    paintMain();
+  };
+  const pauseBtn = $('[data-pause]', body);
+  if (pauseBtn) pauseBtn.onclick = () => {
+    wpSetPaused(!PREF.wpPause);
+    pauseBtn.innerHTML = ico(PREF.wpPause ? 'play' : 'pause');
+    paintList();
+  };
+  const cpBtn = $('[data-open-cp]', body);
+  if (cpBtn) cpBtn.onclick = () => openApp('cp', 'appearance');
+  addIn.onchange = () => { if (addIn.files.length) addFiles(Array.from(addIn.files)); addIn.value = ''; };
+  vidIn.onchange = () => {
+    const f = vidIn.files[0];
+    if (f) { W.file = f; W.err = ''; W.result = null; W.prog = 0; }
+    vidIn.value = '';
+    paintConvert();
+  };
+
+  function paintMain() {
+    if (W.tab === 'convert') paintConvert();
+    else paintLib();
+  }
+
+  win.reopen = (a) => {
+    if (a === 'convert') {
+      W.tab = 'convert';
+      $$('.wpx-tab', body).forEach((x) => x.setAttribute('aria-selected', String(x.dataset.tab === 'convert')));
+    }
+    paintMain();
+  };
+  win.repaint = () => { paintList(); paintMain(); };
+  paintList();
+  paintMain();
   return win;
 }
 
@@ -5209,6 +6760,7 @@ function buildStore(body, win, arg) {
         <button data-sec="steam"><span class="g">${ico('steam')}</span><span>Steam</span></button>
         <button data-sec="files"><span class="g">${ico('files')}</span><span>My Files</span></button>
         <button data-sec="bin"><span class="g">${ico('bin')}</span><span>Recycle Bin</span></button>
+        <button data-sec="wall"><span class="g">${ico('palette')}</span><span>Wallpaper Engine</span></button>
         <button data-sec="cp"><span class="g">${ico('cp')}</span><span>Control Panel</span></button>
       </aside>
       <div class="sto-main" id="stoMain"></div>
@@ -5219,6 +6771,7 @@ function buildStore(body, win, arg) {
       if (k === 'files') return openApp('files');
       if (k === 'bin') return openApp('bin');
       if (k === 'cp') return openApp('cp');
+      if (k === 'wall') return openApp('wall');
       S.sec = k; paint();
     });
     const main = $('#stoMain', body);
@@ -5379,7 +6932,8 @@ function buildBin(body, win) {
 function buildCP(body, win, arg) {
   const secs = [
     ['appearance', 'Appearance'], ['desktop', 'Desktop'], ['windows', 'Windows'], ['search', 'Search'],
-    ['keys', 'Keyboard'], ['taskbar', 'Taskbar'], ['apps', 'App defaults'], ['system', 'System'],
+    ['keys', 'Keyboard'], ['taskbar', 'Taskbar'], ['apps', 'App defaults'], ['steam', 'Steam'],
+    ['system', 'System'],
     ['storage', 'Storage'], ['whatsnew', "What's new"], ['credits', 'Credits'], ['about', 'About']
   ];
   const S = { sec: secs.some(([k]) => k === arg) ? arg : 'appearance' };
@@ -5401,11 +6955,30 @@ function buildCP(body, win, arg) {
     if (S.sec === 'keys') return keysSec(m);
     if (S.sec === 'taskbar') return taskbarSec(m);
     if (S.sec === 'apps') return appsSec(m);
+    if (S.sec === 'steam') return steamSec(m);
     if (S.sec === 'system') return system(m);
     if (S.sec === 'storage') return storageSec(m);
     if (S.sec === 'whatsnew') return whatsnew(m);
     if (S.sec === 'credits') return credits(m);
     about(m);
+  }
+
+  async function paintCpwalls(m) {
+    const box = $('#cpWalls', m);
+    if (!box) return;
+    if (!WP.items.length) { box.innerHTML = `<div class="ph-note tiny">No walls yet — add a picture, a GIF or a video above.</div>`; return; }
+    box.innerHTML = WP.items.map((it) => `<button class="cp-wall" data-cpw="${esc(it.id)}" aria-selected="${String(ST.wall) === 'wp:' + it.id}" title="${esc(it.name)}"><span class="k">${wpLabel[it.kind] || 'image'}</span></button>`).join('');
+    $$('[data-cpw]', box).forEach((b) => b.onclick = () => {
+      const rec = wpById(b.dataset.cpw);
+      if (!rec) return;
+      wpSetActive(rec);
+      paint();
+    });
+    for (const it of WP.items) {
+      const th = await wpThumb(it.id);
+      const el = box.querySelector('[data-cpw="' + it.id + '"]');
+      if (el && th) el.style.backgroundImage = 'url("' + th + '")';
+    }
   }
 
   function appearance(m) {
@@ -5417,6 +6990,18 @@ function buildCP(body, win, arg) {
         i === 0 ? 'radial-gradient(120% 90% at 18% 8%,#12121A,#050507)' :
         i === 1 ? 'radial-gradient(80% 70% at 70% 20%,#1A1630,#06060A)' :
                   'radial-gradient(80% 70% at 20% 80%,#0E241C,#050807)'}"></i><span>${n}</span></button>`).join('')}</div>
+      <div class="cp-sec">Your walls <span class="badge">${WP.items.length ? plural(WP.items.length, 'wall') : 'none yet'}</span><span class="badge" style="margin-left:5px">${PREF.wpPause ? 'paused' : 'live'}</span></div>
+      <div class="cp-box">
+        <div class="hint">A GIF, a video or a picture of your own, painted behind the desktop by the wallpaper engine. The file plays at its own quality — nothing is re-encoded unless you convert it.</div>
+        <div class="cp-walls" id="cpWalls"><div class="ph-note tiny">reading…</div></div>
+        <div class="cp-row" style="margin-top:9px;flex-wrap:wrap">
+          <button class="btn" data-wp-add>${ico('film')} Add a picture, GIF or video</button>
+          <button class="btn" data-wp-conv>${ico('tools')} Convert a video</button>
+          <button class="btn" data-wp-open>${ico('palette')} Wallpaper engine</button>
+          <button class="btn" data-wp-pause>${ico(PREF.wpPause ? 'play' : 'pause')} ${PREF.wpPause ? 'Resume' : 'Pause'} moving walls</button>
+        </div>
+        <input type="file" id="cpWpFile" accept="image/*,video/*,.gif" hidden>
+      </div>
       <div class="cp-sec">Themes <span class="badge" id="thBadge">${THEMES.state === 'ready' ? THEMES.walls.length + ' walls · ' + THEMES.logos.length + ' logos' : THEMES.state === 'loading' ? 'reading…' : 'GitHub'}</span></div>
       <div class="cp-box">
         <div class="hint">Live from <b>github.com/${THEME_REPO.user}/${THEME_REPO.repo}</b>. Drop a picture into <b>backgrounds/</b> or a logo into <b>favicons-logos/</b> and press Reload — the app reads the folder again, so there is nothing to rebuild.</div>
@@ -5447,6 +7032,25 @@ function buildCP(body, win, arg) {
       <div class="cp-box" style="margin-top:10px"><div class="hint">The tray speaker toggles this too. Interface sounds are a short triangle blip when a window opens or closes; the volume is separate from the music player.</div></div>`;
     $$('[data-acc]', m).forEach((b) => b.onclick = () => { setAccent(b.dataset.acc); paint(); });
     $$('[data-wall]', m).forEach((b) => b.onclick = () => { setWall(Number(b.dataset.wall)); paint(); });
+    const wpAddBtn = $('[data-wp-add]', m);
+    if (wpAddBtn) wpAddBtn.onclick = () => $('#cpWpFile', m).click();
+    const wpFileIn = $('#cpWpFile', m);
+    if (wpFileIn) wpFileIn.onchange = async () => {
+      const files = Array.from(wpFileIn.files || []);
+      for (const f of files) {
+        try { const rec = await wpAdd(f); wpSetActive(rec); balloon('Wallpaper engine', '“' + rec.name + '” is on the desk.'); }
+        catch (e) { balloon('Wallpaper engine', e.message || 'That file would not open.'); }
+      }
+      wpFileIn.value = '';
+      paint();
+    };
+    const wpConv = $('[data-wp-conv]', m);
+    if (wpConv) wpConv.onclick = () => openApp('wall', 'convert');
+    const wpOpen = $('[data-wp-open]', m);
+    if (wpOpen) wpOpen.onclick = () => openApp('wall');
+    const wpPz = $('[data-wp-pause]', m);
+    if (wpPz) wpPz.onclick = () => { wpSetPaused(!PREF.wpPause); paint(); };
+    paintCpwalls(m);
     $$('[data-tw]', m).forEach((b) => b.onclick = () => {
       const path = b.dataset.tw;
       const wall = THEMES.walls.find((w) => w.path === path);
@@ -5568,6 +7172,46 @@ function buildCP(body, win, arg) {
       balloon('Windows', 'Every saved position is forgotten.');
       paint();
     };
+  }
+
+  function steamSec(m) {
+    const tones = [['fluxus', 'Fluxus accent'], ['steam2013', 'Steam 2013'], ['steam2015', 'Steam 2015']];
+    m.innerHTML = `<h2>Steam</h2><p class="sub">Two libraries over the same ${fmt(CAT.total)} titles: the Obsidian shell, or the 2013 rack the old client had — shelves, a game page and a split Play button.</p>
+
+      <div class="cp-sec">Library skin</div>
+      <div class="seg">
+        <button data-sp="steamSkin" data-v="obsidian" aria-selected="${PREF.steamSkin !== 'classic'}">Obsidian</button>
+        <button data-sp="steamSkin" data-v="classic" aria-selected="${PREF.steamSkin === 'classic'}">Classic rack</button>
+      </div>
+      <div class="hint" style="margin-top:6px">The classic rack follows the old layout: a game list down the left, shelves of covers on the home page, and a game page with its own tabs. The Obsidian shell is the list-and-grid view.</div>
+
+      <div class="cp-sec">Colours</div>
+      <div class="seg">${tones.map(([k, l]) => `<button data-sp="steamTone" data-v="${k}" aria-selected="${(PREF.steamTone || 'fluxus') === k}">${l}</button>`).join('')}</div>
+      <div class="hint" style="margin-top:6px">Fluxus is monochrome with your accent on the header and Play button; the other two are the real Steam palettes.</div>
+
+      <div class="cp-sec">Covers</div>
+      <div class="seg">
+        <button data-sp="steamCovers" data-v="landscape" aria-selected="${PREF.steamCovers !== 'portrait'}">Landscape · 16:9</button>
+        <button data-sp="steamCovers" data-v="portrait" aria-selected="${PREF.steamCovers === 'portrait'}">Portrait · 2:3</button>
+      </div>
+      <div class="cp-row" style="margin-top:8px"><label>Size</label>
+        ${NUM('steamCoverSize', [[111, 'Small · 111 px'], [148, 'Medium · 148 px'], [222, 'Large · 222 px']])}
+        <span class="hint">The old client used 111, 148 and 222.</span></div>
+
+      <div class="cp-sec">The page</div>
+      ${T('steamShelves', 'Show shelves on the home page', 'One row per stash, plus recently played and favourites.')}
+      ${T('steamMirrors', 'Show mirror dots on covers', 'Green answers, red is a mirror the player gave up on.')}
+      <div class="cp-row" style="margin-top:8px"><label>Opens on</label>
+        ${SEG('steamStart', [['store', 'Store'], ['lib', 'Library']])}</div>
+
+      <div class="cp-box" style="margin-top:12px"><div class="hint">A game page carries its own tabs — Overview, Mirrors, Achievements and Notes. Achievements are read from what this device actually knows: launches, stars, collections, mirrors and notes.</div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          <button class="btn primary" data-open-steam>${ico('steam')} Open Steam</button>
+          <button class="btn" data-cycle-skin>${ico('palette')} Cycle the skin</button>
+        </div></div>`;
+    bindPrefs(m);
+    $('[data-open-steam]', m).onclick = () => openApp('steam');
+    $('[data-cycle-skin]', m).onclick = () => { cycleSteamSkin(); paint(); };
   }
 
   function searchSec(m) {
@@ -5716,6 +7360,7 @@ function buildCP(body, win, arg) {
     $('[data-refresh]', m).onclick = refreshIndex;
     $('[data-wipe]', m).onclick = () => askBox('Wipe this device?', 'Favourites, desktop shortcuts, history and every setting are removed. The catalog is read again from the shelves.', 'Wipe it', () => {
       store.wipe();
+      wpWipeAll();
       location.reload();
     });
     $$('[data-pin]', m).forEach((b) => b.onclick = () => b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true')));
@@ -5787,6 +7432,7 @@ function buildCP(body, win, arg) {
     };
     $('[data-wipe]', m).onclick = () => {
       store.wipe();
+      wpWipeAll();
       ST.pinned = DESK_DEFAULT.slice(); ST.deleted = []; ST.favs = []; ST.recent = [];
       savePinned(); saveDeleted(); saveFavs(); saveRecent(); renderDesktop();
       balloon('Control Panel', 'Everything local was wiped.');
@@ -6004,6 +7650,16 @@ async function loadThemes(force) {
 /* n is 0..2 for the built-in gradients, or 'theme:/backgrounds/x.png' */
 function setWall(n) {
   const raw = String(n == null ? 0 : n);
+  if (raw.indexOf('wp:') === 0) {
+    const rec = typeof wpById === 'function' ? wpById(raw.slice(3)) : null;
+    ST.wall = raw; store.set('wall', raw);
+    ST.wallUrl = ''; store.set('wallUrl', '');
+    $('#desk').style.background = '';
+    if (rec && typeof wpApply === 'function') wpApply(rec).catch(() => {});
+    else { if (typeof wpStop === 'function') wpStop(); setTimeout(() => setWall(0), 0); }
+    return;
+  }
+  if (typeof wpStop === 'function') wpStop();
   const theme = raw.indexOf('theme:') === 0 ? raw.slice(6) : '';
   ST.wall = theme ? raw : Number(raw) || 0;
   store.set('wall', ST.wall);
@@ -6708,7 +8364,8 @@ function syncHash() {
 
 function boot() {
   document.documentElement.dataset.accent = ST.accent;
-  document.body.dataset.wall = String(ST.wall);
+  document.body.dataset.wall = String(ST.wall).indexOf('wp:') === 0 ? 'wp' : String(ST.wall);
+  if (typeof wpBoot === 'function') setTimeout(() => { wpBoot().catch(() => {}); }, 50);
   setWall(ST.wall);
   setLogo(ST.logo || '');
   paintLogo();
