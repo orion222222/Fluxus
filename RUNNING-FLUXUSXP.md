@@ -19,7 +19,7 @@ FluxusXP is one file, `index.html`. You can paste it into an online HTML editor,
 | --- | --- |
 | The new tab shows the editor, or is empty | Go back and choose **This tab**. |
 | "Your browser blocked the new tab" | Allow pop-ups and try again, or choose **This tab**. |
-| Everything resets when the preview reloads | The editor blocks saving. Run the saved file instead. |
+| Everything resets, and installed games are gone, when the preview reloads | The editor blocks saving. Run the saved file instead. |
 | Fluxus Browser or Fluxus AI is blank, says "not found", or shows the editor | Those two need their own files. See below. |
 | A game window stays white | Try another entry in the list at the top of the game window, then **Open in tab**. |
 | The Fullscreen button does nothing | The editor blocks it. Enlarge the preview, or run the saved file. |
@@ -54,13 +54,19 @@ Settings, favourites, notes, desktop icons and wallpapers are saved in your brow
 - **Safari** [deletes saved data](https://webkit.org/tracking-prevention/) after 7 days of browser use without visiting that site. It can also forget data from a preview when you quit.
 - **Other projects in the same editor** may share that storage, so clearing the editor's site data also clears FluxusXP.
 
-**Keep a backup.** Open **Control Panel**, then **System**, then **Download backup**. Use **Restore from a file…** in the same place to bring it back. It covers settings, favourites, notes and desktop icons. It does not include wallpapers you added or progress inside games. Some editors block downloads too; if no file appears, you cannot back up from there.
+**Keep a backup.** Open **Control Panel**, then **System**, then **Download backup**. Use **Restore from a file…** in the same place to bring it back. It covers settings, favourites, notes, installed games, folders and desktop icons. It does not include wallpapers you added or progress inside games. Some editors block downloads too; if no file appears, you cannot back up from there.
 
 **To start over in an editor**, use **Control Panel**, **Desktop**, **Wipe everything**. The **Start clean** button needs a real web address.
 
 ## Games
 
-Most games load from the internet and run in any editor.
+**Install a game before you play it.** Press Play and an installer opens. It looks like a shop, but everything is free: the price, the checkout and the download size are make-believe, and nobody asks for a card. After a few seconds the game's icon appears on your desktop. You can move it, sort it or put it in a folder.
+
+- **Your games disappear after a reload** if the editor blocks saving. The installer tells you when that is the case. Install them again, or run the saved file.
+- **Deleting the icon uninstalls the game.** It goes to the Recycle Bin, and installing it again skips the checkout.
+- **"Installed" does not mean stored on your computer.** The game still loads from the internet each time, so an installed game can stay white if its site is blocked.
+
+Most games run in any editor.
 
 - **Some need saving to start.** Where the editor blocks it, they can stop on their loading screen. Balatro does this. 2048 does not.
 - **Some open in their own window**, such as Slay the Spire. Allow pop-ups. In stricter editors the window shows an error, and you need the saved file instead.
