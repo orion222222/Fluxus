@@ -1,6 +1,6 @@
 {
-  // Static site served from the repository root. Branch previews need this file:
-  // only `wrangler deploy` can generate a config by itself.
+  // Static site served from the repository root. Branch previews run
+  // `wrangler preview`, which needs this file and its `previews` block.
   "name": "fluxus",
   "compatibility_date": "2026-12-17",
   "observability": {
@@ -8,5 +8,6 @@
   },
   "assets": {
     "directory": "."
-  }
+  },
+  "previews": {}
 }
