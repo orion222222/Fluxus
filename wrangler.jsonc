@@ -1,0 +1,13 @@
+{
+  // Static site served from the repository root. Branch previews run
+  // `wrangler preview`, which needs this file and its `previews` block.
+  "name": "fluxus",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  },
+  "previews": {}
+}
