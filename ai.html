@@ -18,6 +18,12 @@
   --tx:#e4e4ec; --tx2:#b4b4c4; --tx3:#8a8a9e; --ac:#f4652a; --ac2:#ff9160; --ok:#8aefb0; --err:#ff9595;
   --mono:ui-monospace,Consolas,"Courier New",monospace; color-scheme:dark;
 }
+/* the desktop's Windows XP look: #luna at load, data-look when it changes */
+:root[data-look="luna"]{
+  --bg0:#fff; --bg1:#ece9d8; --bg2:#f6f5ee; --bg3:#dce7f8; --bd:#aca899;
+  --tx:#000; --tx2:#33322a; --tx3:#5a594f; --ac:#316ac5; --ac2:#1a4fa3; --ok:#1d6b1d; --err:#a8281c; color-scheme:light;
+}
+[data-look="luna"] .btn.primary,[data-look="luna"] .btn.primary:hover:not(:disabled){color:#fff}
 *{box-sizing:border-box; margin:0}
 html,body{height:100%}
 body{display:flex; flex-direction:column; background:var(--bg0); color:var(--tx); font:13px/1.5 Tahoma,"Segoe UI",Arial,sans-serif}
@@ -103,6 +109,7 @@ button:disabled{opacity:.4; cursor:not-allowed}
 </div>
 <script>
 'use strict';
+if (location.hash === '#luna') document.documentElement.dataset.look = 'luna';
 const $ = (id) => document.getElementById(id);
 const K = 'fluxus-ai:';
 const ls = {
