@@ -170,7 +170,7 @@ start = s.index('<title>Error - ')
 end = s.index('    </style>\n</head>', start) + len('    </style>\n')
 s = s[:end] + "    ${document.documentElement.dataset.skin ? '' : `<style>\n" + err + "</style>`}\n" + s[end:]
 
-css = Path(__file__).with_name('classic.css').read_text(encoding='utf-8').replace('@@LOGO@@', ICON)
+css = ''.join(Path(__file__).with_name(n).read_text(encoding='utf-8') for n in ('classic-gray.css', 'classic.css')).replace('@@LOGO@@', ICON)
 # after GUST's own style sheets, so it wins without !important
 at = s.index('</head>\n\n<body>\n    <noscript>')
 s = s[:at] + '<style id="fluxusTheme">\n' + css + '    </style>\n' + s[at:]
