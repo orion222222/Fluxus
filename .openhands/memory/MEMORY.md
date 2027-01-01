@@ -56,3 +56,7 @@
 - Threaded ports (`threads: true`) hand off to a popup because shared memory needs a top-level page. That only helps hosts that send `text/html` (truffled.lol yes; jsDelivr sends `text/plain`, so a popup there shows raw source — threaded jsDelivr ports are unfixable).
 - Catalog is in `index.html` → gameports stash `games: [{id,name,author,desc,url,cover,size}]`; counts to keep in step: the `desc:` word ("Ninety-four ports…"), `STASH_COUNTS`, and the changelog. Covers live at `covers/gameports/<id>.jpg` and only resolve once pushed to `main`.
 - Push needs the token in the URL: `GIT_TERMINAL_PROMPT=0 git push https://x:$GITHUB_TOKEN@github.com/orion222222/Fluxus.git obsidian-xp` (no credential helper is configured).
+
+## YouTube window and game tabs (v1.5.0)
+- `app:youtube` (`buildYouTube`) frames a TypeType server: `TT_DEFAULT`, or the person's own address in `PREF.ttUrl`. Check `x-frame-options` on a new server before blaming the window; the public `watch.typetype.video` refuses framing.
+- Game "Open in tab" goes through `openGameTab()`: a blank tab plus `mountFrame`. Never point a tab straight at a jsDelivr `.html`, it shows as text. Threaded ports are the exception and open at top level.
