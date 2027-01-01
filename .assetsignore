@@ -1,0 +1,8 @@
+# Repository files that should not be published with the site
+.git
+.gitignore
+.openhands
+.wrangler
+node_modules
+README.md
+wrangler.jsonc
