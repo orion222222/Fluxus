@@ -87,7 +87,7 @@ button:disabled{opacity:.4; cursor:not-allowed}
     <div class="hint">Without this, the key is forgotten when the window closes. A remembered key sits in this site's storage, which pages opened in Fluxus Browser may be able to reach, so leave it off for a key you care about.</div>
   </div>
   <div class="row"><button class="btn" id="refresh">Load models</button><span class="hint" id="catalog" role="status"></span></div>
-  <div class="hint">What you type goes to the provider you pick. Based on the assistant in <a href="https://github.com/nautilus-os/GUST" target="_blank" rel="noopener">GUST</a> by Nautilus Labs, under the <a href="LICENSE-AGPL-3.0.txt" target="_blank" rel="noopener">AGPL 3.0</a>. <a href="https://github.com/orion222222/Fluxus" target="_blank" rel="noopener">Source code</a>.</div>
+  <div class="hint">What you type goes to the provider you pick. The free service allows a limited number of replies a day per network. Based on the assistant in <a href="https://github.com/nautilus-os/GUST" target="_blank" rel="noopener">GUST</a> by Nautilus Labs, under the <a href="LICENSE-AGPL-3.0.txt" target="_blank" rel="noopener">AGPL 3.0</a>. <a href="https://github.com/orion222222/Fluxus" target="_blank" rel="noopener">Source code</a>.</div>
 </section>
 <main class="msgs" id="msgs" aria-live="polite"></main>
 <div class="input" id="inputArea">
@@ -154,7 +154,7 @@ async function loadModels() {
   say('Loading models…');
   try {
     const res = await fetch(url, { headers: auth(provider), signal: AbortSignal.timeout(20000) });
-    if (!res.ok) throw new Error('HTTP ' + res.status + (res.status === 401 || res.status === 403 ? ', check your API key' : ''));
+    if (!res.ok) throw new Error('HTTP ' + res.status + (p.key !== 'none' && (res.status === 401 || res.status === 403) ? ', check your API key' : ''));
     const models = parseModels(await res.json());
     if (seq !== loadSeq) return;
     if (!models.length) throw new Error('the list was empty');
@@ -411,8 +411,9 @@ async function ask(content, shown, images) {
     if (!res.ok) {
       const body = (await res.text()).slice(0, 300);
       wait = Number((/retry after (\d+)s/i.exec(body) || [])[1]) || 0;
+      if (res.status === 402) throw new Error(from === 'free' ? 'The free service has reached its daily limit for your network. It resets at midnight UTC. For more, pick a provider in Settings and add your own key.' : 'The provider says this key has no credit left.');
       if (res.status === 429) throw new Error('Too many messages for this provider right now. Wait a moment and try again.');
-      if (res.status === 401 || res.status === 403) throw new Error(p.key === 'none' ? 'The free service now wants a key. Pick another provider in Settings.' : 'The provider refused the API key.');
+      if (res.status === 401 || res.status === 403) throw new Error(p.key === 'none' ? 'The free service refused this site. Pick another provider in Settings.' : 'The provider refused the API key.');
       throw new Error('The provider answered with error ' + res.status + '. ' + body);
     }
     const { out, finish } = await stream(res, (t) => {
