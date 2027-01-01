@@ -1403,7 +1403,7 @@ body[data-wall="wp"] #scrim{opacity:1;
         version: 'v1.5.0 \u2014 youtube on the desktop',
         date: '2027 \u00b7 youtube',
         items: [
-          ['new', 'YouTube is a window now. It opens a TypeType server inside the desktop, from the icon, the Start menu, Run\u2026 or the Store. New tab gives it a tab of its own, and Server points it at a server of yours.'],
+          ['new', 'FluxTube puts YouTube in a window. It opens a TypeType server inside the desktop, from the icon, the Start menu, Run\u2026 or the Store. New tab gives it a tab of its own, and Server points it at a server of yours.'],
           ['fix', 'Open in tab on a game starts a blank tab and loads the game into it, the same way the player window does. It used to go straight to the file, which jsDelivr serves as plain text, so the tab showed code.']
         ]
       },
@@ -3264,7 +3264,7 @@ const DESK_DEFAULT = [
   { id: 'app:store', name: 'Obsidian Store', icon: 'store', kind: 'app', app: 'store' },
   { id: 'app:bin', name: 'Recycle Bin', icon: 'bin', kind: 'app', app: 'bin' },
   { id: 'app:wall', name: 'Wallpaper Engine', icon: 'palette', kind: 'app', app: 'wall' },
-  { id: 'app:youtube', name: 'YouTube', icon: 'play', kind: 'app', app: 'youtube' }
+  { id: 'app:youtube', name: 'FluxTube', icon: 'play', kind: 'app', app: 'youtube' }
 ];
 
 /* the first-visit wallpaper and logo, both read from Themes4Fluxus */
@@ -4092,7 +4092,7 @@ function setIconSort(kind) {
 /* ---- new shortcut: pin a game, stash or app to the desktop ---- */
 const SHORTCUT_TARGETS = () => [
   ['steam', 'app'], ['files', 'app'], ['store', 'app'], ['bin', 'app'], ['cp', 'app'], ['media', 'app'], ['fmhy', 'app'], ['wall', 'app'], ['youtube', 'app']
-].map(([k]) => ({ app: k, name: { steam: 'Steam', files: 'My Files', store: 'Obsidian Store', bin: 'Recycle Bin', cp: 'Control Panel', media: 'Media Player', fmhy: 'FMHY', wall: 'Wallpaper Engine', youtube: 'YouTube' }[k], kind: 'app', id: 'app:' + k }));
+].map(([k]) => ({ app: k, name: { steam: 'Steam', files: 'My Files', store: 'Obsidian Store', bin: 'Recycle Bin', cp: 'Control Panel', media: 'Media Player', fmhy: 'FMHY', wall: 'Wallpaper Engine', youtube: 'FluxTube' }[k], kind: 'app', id: 'app:' + k }));
 
 function newShortcut() {
   const win = WM.open({
@@ -4227,7 +4227,7 @@ function renderStart() {
     ['Random game', 'game', () => luckyGame()],
     ['Notepad', 'doc', () => openApp('notepad')],
     ['Media Player', 'music', () => openApp('media')],
-    ['YouTube', 'play', () => openApp('youtube')],
+    ['FluxTube', 'play', () => openApp('youtube')],
     ['Wallpaper Engine', 'palette', () => openApp('wall')],
     ['Control Panel', 'cp', () => openApp('cp')],
     ['Run…', 'run', () => openRun()]
@@ -4282,7 +4282,7 @@ function renderStart() {
       if (r === 'Random game') return luckyGame();
       if (r === 'Notepad') return openApp('notepad');
       if (r === 'Media Player') return openApp('media');
-      if (r === 'YouTube') return openApp('youtube');
+      if (r === 'FluxTube') return openApp('youtube');
       if (r === 'Control Panel') return openApp('cp');
       if (r === 'Run…') return openRun();
       if (r === 'cmd') return openCmd();
@@ -4353,7 +4353,7 @@ function runSuggestions(q) {
   if (!k) return [];
   const out = [];
   const apps = [['steam', 'Steam', 'steam'], ['files', 'My Files', 'files'], ['store', 'Obsidian Store', 'store'],
-    ['notepad', 'Notepad', 'doc'], ['media', 'Media Player', 'music'], ['youtube', 'YouTube', 'play'], ['fmhy', 'FMHY', 'wiki'],
+    ['notepad', 'Notepad', 'doc'], ['media', 'Media Player', 'music'], ['youtube', 'FluxTube', 'play'], ['fmhy', 'FMHY', 'wiki'],
     ['wall', 'Wallpaper Engine', 'palette'], ['cp', 'Control Panel', 'cp'], ['bin', 'Recycle Bin', 'bin'], ['cmd', 'Command Prompt', 'run']];
   apps.filter(([id, n]) => normKey(n).indexOf(k) > -1 || normKey(id).indexOf(k) === 0)
     .forEach(([id, n, icon]) => out.push({
@@ -4378,7 +4378,7 @@ function runCommand(q) {
     browsers: () => openApp('store', 'browsers'), proxies: () => openApp('store', 'browsers'),
     fmhy: () => openApp('fmhy'), wiki: () => openApp('fmhy'), media: () => openApp('media'),
     music: () => openApp('media', 'music'), movies: () => openApp('media', 'movies'),
-    youtube: () => openApp('youtube'), yt: () => openApp('youtube'),
+    youtube: () => openApp('youtube'), yt: () => openApp('youtube'), fluxtube: () => openApp('youtube'),
     bin: () => openApp('bin'), recycle: () => openApp('bin'), cp: () => openApp('cp'),
     wall: () => openApp('wall'), wallpaper: () => openApp('wall'), walls: () => openApp('wall'),
     convert: () => openApp('wall', 'convert'), gif: () => openApp('wall', 'convert'),
@@ -4819,7 +4819,7 @@ function openApp(id, arg) {
     cp: { title: 'Control Panel', icon: 'cp', w: 780, h: 560, build: buildCP },
     notepad: { title: 'Notepad', icon: 'doc', w: 720, h: 480, build: buildNotepad },
     wall: { title: 'Wallpaper Engine', icon: 'palette', w: 1000, h: 620, build: buildWall },
-    youtube: { title: 'YouTube', icon: 'play', w: Math.min(1100, innerWidth - 60), h: Math.min(720, innerHeight - 80), build: buildYouTube }
+    youtube: { title: 'FluxTube', icon: 'play', w: Math.min(1100, innerWidth - 60), h: Math.min(720, innerHeight - 80), build: buildYouTube }
   }[id];
   if (!def) return;
   const wid = 'app:' + id;
@@ -7088,7 +7088,7 @@ function buildStore(body, win, arg) {
       <div class="sto-cards">
         <button class="sto-card" data-md="music"><span class="g">${ico('music')}</span><span><b>Music</b><p>Search Audius, build a queue, keep it playing while you browse.</p><span class="go">Open player →</span></span></button>
         <button class="sto-card" data-md="movies"><span class="g">${ico('film')}</span><span><b>Movies &amp; TV</b><p>The m0vies app framed in a window, resolved from its own host list.</p><span class="go">Open player →</span></span></button>
-        <button class="sto-card" data-yt><span class="g">${ico('play')}</span><span><b>YouTube</b><p>Search and watch in a window, through a TypeType server.</p><span class="go">Open window →</span></span></button>
+        <button class="sto-card" data-yt><span class="g">${ico('play')}</span><span><b>FluxTube</b><p>Search and watch YouTube in a window, through a TypeType server.</p><span class="go">Open window →</span></span></button>
       </div>
       <div class="sto-sec"><h3>How it stays playing</h3><span class="ln"></span></div>
       <p class="sub">The audio element lives on the page, not in the window, so minimising or closing the player keeps the track running. The tray speaker mutes everything.</p>`;
@@ -7334,7 +7334,7 @@ function buildCP(body, win, arg) {
   }
 
 
-  const APPS = [['steam', 'Steam'], ['files', 'My Files'], ['store', 'Obsidian Store'], ['media', 'Media Player'], ['youtube', 'YouTube'],
+  const APPS = [['steam', 'Steam'], ['files', 'My Files'], ['store', 'Obsidian Store'], ['media', 'Media Player'], ['youtube', 'FluxTube'],
     ['fmhy', 'FMHY'], ['play', 'Game player'], ['bw', 'Browser'], ['cp', 'Control Panel'], ['bin', 'Recycle Bin'], ['cmd', 'Command Prompt']];
 
   const T = (k, label, hint) => `<label class="chk chk-row" data-tp="${k}" aria-checked="${!!PREF[k]}"><i></i><span>${label}${hint ? `<em>${hint}</em>` : ''}</span></label>`;
@@ -7672,7 +7672,7 @@ function buildCP(body, win, arg) {
       <div class="cp-box"><b>Open on boot</b>
         <div class="hint">The window that opens by itself once the desktop is ready.</div>
         <select class="txt" id="cpStartup" style="margin-top:6px">
-          ${[['', 'Nothing — just the desktop'], ['steam', 'Steam'], ['files', 'My Files'], ['store', 'Obsidian Store'], ['notepad', 'Notepad'], ['media', 'Media Player'], ['youtube', 'YouTube'], ['cp', 'Control Panel']]
+          ${[['', 'Nothing — just the desktop'], ['steam', 'Steam'], ['files', 'My Files'], ['store', 'Obsidian Store'], ['notepad', 'Notepad'], ['media', 'Media Player'], ['youtube', 'FluxTube'], ['cp', 'Control Panel']]
             .map(([v, l]) => `<option value="${v}"${PREF.startup === v ? ' selected' : ''}>${l}</option>`).join('')}
         </select></div>
 
@@ -8429,7 +8429,7 @@ function buildYouTube(body) {
       <button class="btn primary" type="submit">Use it</button>
       <button class="btn" type="button" data-tt-reset>Default</button>
     </form>
-    <iframe class="pl-frame" data-frame title="YouTube" allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture; storage-access" referrerpolicy="no-referrer"></iframe>
+    <iframe class="pl-frame" data-frame title="FluxTube" allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture; storage-access" referrerpolicy="no-referrer"></iframe>
   </div>`;
   const form = $('[data-tt-form]', body);
   const input = $('[data-tt-in]', body);
@@ -8448,7 +8448,7 @@ function buildYouTube(body) {
   form.onsubmit = (e) => {
     e.preventDefault();
     const next = ttClean(input.value);
-    if (!next) { balloon('YouTube', 'That is not a web address.'); return; }
+    if (!next) { balloon('FluxTube', 'That is not a web address.'); return; }
     setPref('ttUrl', next === TT_DEFAULT ? '' : next);
     showForm(false);
     load();
