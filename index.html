@@ -1490,7 +1490,7 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
 :root[data-look="luna"] .btn[disabled]:not(.st *){color:var(--off); border-color:var(--l); background:var(--s2); box-shadow:none}
 :root[data-look="luna"] .sunken,:root[data-look="luna"] input.txt:not(.st *),:root[data-look="luna"] select.txt:not(.st *),:root[data-look="luna"] textarea{color:var(--ink); background-color:var(--w); border:1px solid var(--field); border-radius:0; box-shadow:none}
 :root[data-look="luna"] input.txt:not(.st *):focus,:root[data-look="luna"] select.txt:not(.st *):focus{border-color:var(--acc); box-shadow:0 0 0 1px var(--acc)}
-:root[data-look="luna"] input.txt:not(.st *)::placeholder,:root[data-look="luna"] .ex-search input::placeholder,:root[data-look="luna"] #start .ft-search .txt::placeholder{color:#6B6A60}
+:root[data-look="luna"] input.txt:not(.st *)::placeholder,:root[data-look="luna"] .ex-search input::placeholder,:root[data-look="luna"] #start .ft-search .txt::placeholder{color:var(--dim)}
 :root[data-look="luna"] select.txt:not(.st *){background-image:linear-gradient(45deg,transparent 50%,#4D6185 50%),linear-gradient(135deg,#4D6185 50%,transparent 50%)}
 :root[data-look="luna"] .chk:not(.st *):hover{color:var(--ink)}
 :root[data-look="luna"] .chk:not(.st *) i,:root[data-look="luna"] .chk[aria-checked="true"]:not(.st *) i{background:linear-gradient(135deg,var(--p2),var(--w)); border:1px solid var(--bl); border-radius:0; box-shadow:none}
@@ -1557,8 +1557,8 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
 :root[data-look="luna"] #start .mi .t small{color:var(--dim)}
 :root[data-look="luna"] #start button.mi:hover,:root[data-look="luna"] #start button.mi:focus-visible{background:var(--hot); border-color:transparent; color:#FFF}
 :root[data-look="luna"] #start button.mi:hover small,:root[data-look="luna"] #start button.mi:focus-visible small{color:#FFF}
-:root[data-look="luna"] #start .ft-search{background:#FFF; border-top-color:#D5D2C6; box-shadow:none}
-:root[data-look="luna"] #start .ft-search .g{color:#4C4B42}
+:root[data-look="luna"] #start .ft-search{background:var(--w); border-top-color:var(--l); box-shadow:none}
+:root[data-look="luna"] #start .ft-search .g{color:var(--dim)}
 :root[data-look="luna"] #start .ft-search .txt{border-color:var(--field); border-radius:0; box-shadow:none}
 :root[data-look="luna"] #start .ft{background:var(--foot); border-top:0; box-shadow:none}
 :root[data-look="luna"] #start .ft .mi{color:#FFF; text-shadow:1px 1px 1px rgba(0,0,0,.4)}
@@ -1716,6 +1716,7 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
 :root[data-look="luna"][data-scheme="gray"] .wb:not(.wb-x):hover{background:radial-gradient(circle at 90% 90%,#666 0,#868686 55%,#A8A8A8 75%,#E6E6E6 100%)}
 :root[data-look="luna"][data-scheme="gray"] .wb-x{border-color:#D8B0A4; background:radial-gradient(circle at 90% 90%,#96290A 0,#B5452A 55%,#BD6A52 75%,#E8BDAE 100%)}
 :root[data-look="luna"][data-scheme="gray"] #startBtn:not(:active):not([aria-open="true"]){background:linear-gradient(180deg,#1C361C 0,#6C9A68 5%,#4F7D4C 12%,#3B673A 30%,#365F35 60%,#3D6A3B 82%,#234322 100%)}
+:root[data-look="luna"][data-scheme="gray"] #tray{border-left-color:#2A2A2A}
 :root[data-look="luna"][data-scheme="gray"] #start .hd{border-bottom-color:#9AA7B4}
 :root[data-look="luna"][data-scheme="gray"] #start .mi .t small{color:var(--dim)}
 :root[data-look="luna"][data-scheme="gray"] #start button.mi:hover small{color:#FFF}
@@ -5260,8 +5261,14 @@ function applyLook() {
   if (flag) flag.innerHTML = ico(isLuna() ? 'flagxp' : 'flag');
   const btn = $('#accBtn');
   if (btn) btn.title = 'Theme — click to change';
-  /* the chat window is its own page, so it is told */
-  $$('iframe[src^="ai.html"]').forEach((f) => { try { f.contentDocument.documentElement.dataset.look = PREF.theme; } catch (e) {} });
+  $$('iframe[src^="ai.html"],iframe[src^="browser.html"]').forEach(tellTheme);
+}
+/* the chat and the browser are pages of their own, so they are told the theme */
+function tellTheme(f) {
+  try {
+    const d = f.contentDocument.documentElement.dataset;
+    d.look = d.desk = PREF.theme;
+  } catch (e) { /* not loaded yet */ }
 }
 applyLook(); /* before anything is drawn */
 function applyPrefs() {
@@ -9033,6 +9040,7 @@ function buildBrowser(body, win, url) {
   const f = document.createElement('iframe');
   f.className = 'pl-frame';
   f.title = 'Fluxus Browser';
+  f.onload = () => tellTheme(f);
   f.allow = 'autoplay; fullscreen; gamepad; clipboard-read; clipboard-write; encrypted-media; picture-in-picture';
   f.src = 'browser.html' + (url ? '#open=' + encodeURIComponent(url) : '');
   body.innerHTML = '<div class="pl"></div>';
