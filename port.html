@@ -10,10 +10,24 @@
 <p id="note">Loading…</p>
 <script>
 /* Opened by openIsolated() in index.html. _headers serves this page cross-origin
-   isolated, which shared-memory ports need; the app leaves the game in the cache. */
+   isolated, which shared-memory ports need; the app leaves the game in the cache.
+   Where the host ignores _headers, port-isolate.js adds them and the page reloads once. */
 (async () => {
   const say = (t) => { document.getElementById('note').textContent = t; };
   const key = 'port-doc-' + location.hash.slice(1);
+  if (!self.crossOriginIsolated && navigator.serviceWorker && !sessionStorage.getItem(key)) {
+    try {
+      sessionStorage.setItem(key, '1');
+      const reg = await navigator.serviceWorker.register('port-isolate.js', { scope: 'port.html' });
+      const sw = reg.installing || reg.waiting || reg.active;
+      await new Promise((done) => {
+        if (sw.state === 'activated') return done();
+        sw.addEventListener('statechange', () => { if (sw.state === 'activated') done(); });
+        setTimeout(done, 8000);
+      });
+      return location.reload();
+    } catch (e) { /* no service workers here: say so below */ }
+  }
   if (!self.crossOriginIsolated) return say('This host does not send the isolation headers this game needs, so it cannot run here.');
   for (let i = 0; i < 120; i++) {
     const hit = await caches.match(key);

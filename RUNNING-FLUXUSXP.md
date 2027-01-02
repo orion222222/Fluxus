@@ -73,7 +73,7 @@ Most games run in any editor.
 
 - **Some need saving to start.** Where the editor blocks it, they can stop on their loading screen. Balatro does this. 2048 does not.
 - **Some open in their own window**, such as Slay the Spire. Allow pop-ups. In stricter editors the window shows an error, and you need the saved file instead.
-- **Portal, Psychopomp and Super Mario Galaxy** cannot run from a pasted or saved file. They need a web host with all the project files and special settings, which the project's `_headers` file provides on hosts that support it, such as Cloudflare.
+- **Portal, Psychopomp and Super Mario Galaxy** cannot run from a pasted or saved file. They need a web host with all the project files. The project's `_headers` file, or `port-isolate.js` on hosts that ignore it such as GitHub Pages, sets up what they need.
 - **Big games take a while.** Give them a minute before reloading.
 
 ## Needs more than one file
@@ -84,7 +84,7 @@ These parts still need files that are not inside `index.html`:
 
 | Part | Files it needs beside `index.html` |
 | --- | --- |
-| Portal, Psychopomp, Super Mario Galaxy | `port.html` and `_headers` |
+| Portal, Psychopomp, Super Mario Galaxy | `port.html`, `port-isolate.js` and `_headers` |
 | Wallpaper Engine's Collection tab | the `walls` folder |
 | The FluxusXP logo | `fluxusxp-logo.png` (a plain flag is shown without it) |
 
