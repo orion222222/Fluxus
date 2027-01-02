@@ -2038,7 +2038,7 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
   } catch (e) { /* private mode, nothing to do */ }
 
   const CONFIG = {
-    version: '1.11.2',
+    version: '1.11.3',
     links: {
       discord: 'https://discord.gg/WVRkbfg2uk',
       yappin: 'https://yappin.gg',
@@ -2050,6 +2050,14 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v1.11.3 \u2014 fluxcraft shows up',
+        date: '2027 \u00b7 fixes',
+        items: [
+          ['fix', 'Fluxcraft no longer stays black when FluxusXP is opened as a saved file or pasted into an online HTML editor.'],
+          ['new', 'Fluxcraft has its own row near the top of the Steam home page.']
+        ]
+      },
       {
         version: 'v1.11.2 \u2014 browser repair',
         date: '2027 \u00b7 fixes',
@@ -4564,6 +4572,13 @@ function portShim(addr, big, lfs) {
     const u = full(url);
     return nativeOpen.call(this, method, isBig(u) && twin(u) || url, ...rest);
   };
+  /* a page opened as a file, or pasted into an editor, may not ask for gamepads, and
+     the question throws instead of saying there are none; eaglercraft dies of it */
+  if (navigator.getGamepads) {
+    const nativePads = navigator.getGamepads.bind(navigator);
+    const pads = () => { try { return nativePads(); } catch (e) { return []; } };
+    try { Object.defineProperty(navigator, 'getGamepads', { value: pads, configurable: true }); } catch (e) { /* keep the real one */ }
+  }
   /* ports cache their download before they start; a cache that is full or fails
      must not stop the game it was caching */
   if (window.Cache) {
@@ -6859,6 +6874,7 @@ function buildSteam(body, win, arg) {
     return `<div class="lc-home">
       ${lcBanner(hero)}
       ${lcShelf('On your desktop', installed)}
+      ${lcShelf('From Fluxus', ['fluxcraft'].map((k) => CAT.map.get(k)).filter(Boolean))}
       ${recents.length ? lcShelf('Recently played', recents) : ''}
       ${favs.length ? lcShelf('Favourites', favs) : ''}
       <div class="lc-shelf"><div class="lc-shelf-h"><b>Collections</b><span class="n">${ST.collections.length}</span><span class="ln"></span>
