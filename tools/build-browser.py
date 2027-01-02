@@ -11,6 +11,7 @@ version under the same licence (see LICENSE-AGPL-3.0.txt). What this script chan
   * the self-updater is off, because it would put plain GUST back over this file
   * the nearby / watch party feature connects when its panel is opened, not at start
   * a page can be opened from the desktop (#open=<url> or window.fluxusOpen)
+  * pages work when the browser runs inside a window of the desktop
 Every edit must match, so a GUST update that moves something stops the build.
 """
 import base64, re, sys
@@ -101,6 +102,63 @@ sub('            init();\n        })();', '''            // Fluxus: the desktop 
                 try { window.fluxusOpen(decodeURIComponent(m[1])); } catch (e) {}
             });
         })();''')
+
+# ---------- 2b. running inside a window of the desktop ----------
+# GUST expects to be the top window and its page script answers only to window.top. Inside
+# FluxusXP that is the desktop, so a page's own requests never got their replies (searches
+# stayed empty). Find the browser by its depth; this also works across origins.
+a = s.index('function makeProxyScript(')
+b = s.index('if (window.top !== window.self) {', a)
+code = s[a:b]
+if code.count('window.top') != 11:
+    sys.exit(f"expected 11 uses of window.top in the page script, found {code.count('window.top')}")
+code = code.replace('const _gustTop = window.top;', '''const _gustTop = (() => {
+  const up = [window];
+  while (up.length < 64 && up[up.length - 1].parent !== up[up.length - 1]) up.push(up[up.length - 1].parent);
+  return up[Math.max(0, up.length - 1 - ${(() => { let n = 0; for (let w = window; w.parent !== w && n < 64; w = w.parent) n++; return n; })()})];
+})();''').replace('window.top', '_gustTop')
+# the desktop above the browser is as private as the browser itself
+real = 't === window.__gustRealHostTop || t === window.__gustRealHostParent'
+if code.count(real) != 1:
+    sys.exit('__gustTop$ getter moved')
+code = code.replace(real, real + ' || t === window.top')
+s = s[:a] + code + s[b:]
+
+# A site that builds an address from the page's real one (a blob: address) showed that in the
+# address bar, and Reload then failed. Keep the site's address and take only what was added.
+sub('''    const nu = new URL(resolve(_s));
+    fakeLoc.href = nu.href;''', '''    let nu = new URL(resolve(_s));
+    const _blobId = (/^blob:.*\\\\/([\\\\w-]{20,})/.exec(location.href) || [])[1];
+    if (_blobId && nu.href.includes(_blobId)) {
+      const _kept = new URL(fakeLoc.href);
+      nu.searchParams.forEach((v, k) => _kept.searchParams.set(k, v));
+      if (nu.hash) _kept.hash = nu.hash;
+      nu = _kept;
+    }
+    fakeLoc.href = nu.href;''')
+
+# only the page itself may change the address bar, not a hidden frame in it (YouTube's sign-in)
+sub("_syncFakeLoc(u); parent.postMessage({ t: 'uc'", "_syncFakeLoc(u); if (!(window._gustAncestors || []).length) parent.postMessage({ t: 'uc'", 2)
+
+# DuckDuckGo's full page is often refused (403) through a shared relay and then shows no
+# results. Its plain page works every time, so that is the one to start with.
+sub("return ls.getItem('gust:engine:v1') || 'ddg'; } catch { return 'ddg'; }",
+    "return ls.getItem('gust:engine:v1') || 'ddgHtml'; } catch { return 'ddgHtml'; }")
+sub('SEARCH_ENGINES[key] || SEARCH_ENGINES.ddg;', 'SEARCH_ENGINES[key] || SEARCH_ENGINES.ddgHtml;')
+sub('<button data-engine="ddg">DuckDuckGo</button>', '<button data-engine="ddg">DuckDuckGo full</button>')
+sub('<button data-engine="ddgHtml">DDG HTML</button>', '<button data-engine="ddgHtml">DuckDuckGo</button>')
+sub("ddg: 'DuckDuckGo', ddgHtml: 'DDG HTML'", "ddg: 'DuckDuckGo full', ddgHtml: 'DuckDuckGo'")
+sub('{ key: "ddg", name: "DuckDuckGo"', '{ key: "ddg", name: "DuckDuckGo full"')
+sub('{ key: "ddgHtml", name: "DDG HTML"', '{ key: "ddgHtml", name: "DuckDuckGo"')
+
+# its results point at a page that only redirects, so Back bounced forward again
+sub('''/^\\/lite\\/?/.test(url.pathname)) url.hostname = "lite.duckduckgo.com";
+                }''', '''/^\\/lite\\/?/.test(url.pathname)) url.hostname = "lite.duckduckgo.com";
+                }
+                if (/(^|\\.)duckduckgo\\.com$/.test(url.hostname) && /^\\/l\\/?$/.test(url.pathname)) {
+                    const to = url.searchParams.get('uddg');
+                    if (/^https?:\\/\\//i.test(to || '')) return new URL(to);
+                }''')
 
 # ---------- 3. name, icon, colours ----------
 ROOT = Path(__file__).resolve().parent.parent

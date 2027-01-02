@@ -7541,6 +7541,20 @@ html:not([data-skin]) #gxEasy { display: none; } /* Opera GX's drawer waits off 
 @media (max-width: 420px) {
     #tutorialCard { left: 8px !important; right: 8px; width: auto !important; }
 }
+/* a phone has no room for the address bar between the buttons: give it a row of its own */
+@media (max-width: 600px) {
+    .navbar { flex-wrap: wrap; row-gap: 4px; }
+    .navbar .omnibox { order: 100; flex: 1 0 100%; height: 36px !important; }
+    .navbar .url-input, .nt-search input { font-size: 16px !important; } /* smaller text makes iPhones zoom in */
+    .navbar :is(#devToggle, #codeBtn) { display: none; }
+    html:not([data-skin]) .navbar .omni-btn { width: 32px; height: 28px; font-size: 14px; }
+    html:not([data-skin]) .navbar::after { margin-left: auto; margin-bottom: 0; height: 34px; }
+    html:not([data-skin]) .nt-brand { font-size: 42px; }
+    html:not([data-skin]) .nt-brand .gust-badge-anim { font-size: 18px !important; }
+    html:not([data-skin]) .nt-brand .fluxus-logo { width: 60px; height: 60px; }
+    html:not([data-skin]) .nt-search input { min-width: 0; }
+    html:not([data-skin]) .nt-search input, html:not([data-skin]) :is(.nt-search-engine, .nt-search > button) { height: 36px; }
+}
     </style>
 </head>
 
@@ -8051,8 +8065,8 @@ html:not([data-skin]) #gxEasy { display: none; } /* Opera GX's drawer waits off 
                                 <i class="fas fa-chevron-down"></i>
                                 <div class="nt-engine-dropdown" id="ntEngineDropdown">
                                     <button data-engine="brave">Brave</button>
-                                    <button data-engine="ddg">DuckDuckGo</button>
-                                    <button data-engine="ddgHtml">DDG HTML</button>
+                                    <button data-engine="ddg">DuckDuckGo full</button>
+                                    <button data-engine="ddgHtml">DuckDuckGo</button>
                                     <button data-engine="bing">Bing</button>
                                     <button data-engine="custom">Custom</button>
                                 </div>
@@ -16047,7 +16061,7 @@ window._libcurlReady = true;
             let hist = [];
             let histIdx = -1;
             let navId = 0; 
-            let selectedEngine = (function () { try { return ls.getItem('gust:engine:v1') || 'ddg'; } catch { return 'ddg'; } })();
+            let selectedEngine = (function () { try { return ls.getItem('gust:engine:v1') || 'ddgHtml'; } catch { return 'ddgHtml'; } })();
             if (selectedEngine === 'ddgLite') {
                 selectedEngine = 'ddg';
                 try { ls.setItem('gust:engine:v1', selectedEngine); } catch { }
@@ -19139,7 +19153,7 @@ body { display: block; font-family: Tahoma, 'Segoe UI', Arial, sans-serif; }
                     const customUrl = (function () { try { return ls.getItem(CUSTOM_SEARCH_URL_KEY); } catch { return ""; } })();
                     return (customUrl || SEARCH_ENGINES.custom).replace("{q}", "");
                 }
-                return SEARCH_ENGINES[key] || SEARCH_ENGINES.ddg;
+                return SEARCH_ENGINES[key] || SEARCH_ENGINES.ddgHtml;
             }
 
             function getCustomEngineName() {
@@ -21406,6 +21420,10 @@ body { display: block; font-family: Tahoma, 'Segoe UI', Arial, sans-serif; }
                     if (/^\/html\/?/.test(url.pathname)) url.hostname = "html.duckduckgo.com";
                     else if (/^\/lite\/?/.test(url.pathname)) url.hostname = "lite.duckduckgo.com";
                 }
+                if (/(^|\.)duckduckgo\.com$/.test(url.hostname) && /^\/l\/?$/.test(url.pathname)) {
+                    const to = url.searchParams.get('uddg');
+                    if (/^https?:\/\//i.test(to || '')) return new URL(to);
+                }
                 return url;
             }
             function discordAnywhereShimEnabled() {
@@ -23476,7 +23494,11 @@ addEventListener('error', e => { try { if (e.target && e.target !== window && (e
 addEventListener('unhandledrejection', e => { try { window.__perr.push('REJECT: '+String(e.reason&&e.reason.message||e.reason).slice(0,120)); } catch(_){} });
 // Proxy messages go to GUST's top-level window; navigation messages also carry
 // the current document URL so nested-frame navigations can stay in that frame.
-const _gustTop = window.top;
+const _gustTop = (() => {
+  const up = [window];
+  while (up.length < 64 && up[up.length - 1].parent !== up[up.length - 1]) up.push(up[up.length - 1].parent);
+  return up[Math.max(0, up.length - 1 - ${(() => { let n = 0; for (let w = window; w.parent !== w && n < 64; w = w.parent) n++; return n; })()})];
+})();
 const _gustConsoleLog = ${!!window.__gustConsoleLogging};
 const _nativeWindowPostMessage = window.postMessage || Window.prototype.postMessage;
 try { Object.defineProperty(window, '__gustRawPM', { value: _nativeWindowPostMessage, configurable: true }); } catch (_) {}
@@ -23667,14 +23689,14 @@ try {
       const rawCw = _rawIframeCwGetter ? _rawIframeCwGetter.call(targetFrame) : this;
       return _bridgePostToChild(rawCw, targetFrame, message, targetOriginOrOpts, transfer);
     }
-    if (window.parent !== window.top) {
+    if (window.parent !== _gustTop) {
       if (this === window.parent) {
         return _bridgePostToTarget(window.parent, 'to-parent-direct', message, targetOriginOrOpts, transfer);
       }
       if (typeof _gustAncestors !== 'undefined' && _gustAncestors.includes(this)) {
         return _bridgePostToTarget(this, 'to-ancestor-direct', message, targetOriginOrOpts, transfer);
       }
-      if (this === window.top) {
+      if (this === _gustTop) {
         return _bridgePostUp(message, targetOriginOrOpts, transfer);
       }
     }
@@ -23751,15 +23773,15 @@ try { Object.defineProperty(window, '__webpack_public_path__', { get: () => wind
 //    fail.  We expose the real page origin so framework resolvers work.
 try {
   Object.defineProperty(window, '__GUST_REAL_BASE__', { value: BASE, configurable: true });
-  // Prevent proxied pages from seeing GUST's file:// host window via window.top / window.parent.
-  // Walk the ancestor chain stopping right below window.top (GUST host) so 2-, 3-, and 4-level
+  // Prevent proxied pages from seeing GUST's file:// host window via _gustTop / window.parent.
+  // Walk the ancestor chain stopping right below _gustTop (GUST host) so 2-, 3-, and 4-level
   // nested game iframes (e.g. CrazyGames / Playgama / Poki) can postMessage any ancestor directly.
   const _gustAncestors = [];
   try {
     let _cur = window;
     for (let _d = 0; _d < 16; _d++) {
       const _p = _cur.parent;
-      if (!_p || _p === _cur || _p === window.top) break;
+      if (!_p || _p === _cur || _p === _gustTop) break;
       _gustAncestors.push(_p);
       _cur = _p;
     }
@@ -23802,7 +23824,7 @@ try {
   }
   Object.defineProperty(window, '__gustTopWin', { value: _gTop, configurable: true });
   Object.defineProperty(window, '__gustParentWin', { value: _gParent, configurable: true });
-  window.__gustRealHostTop = window.top;
+  window.__gustRealHostTop = _gustTop;
   window.__gustRealHostParent = window.parent;
 } catch {}
 
@@ -24572,7 +24594,7 @@ const __extMsgListeners = {};
 const geoCbs = new Map();
 
 window.addEventListener('message', e => {
-  if (e.source !== window.top) return;
+  if (e.source !== _gustTop) return;
   const d = e.data;
   if (!d) return;
   if (d.type === 'gust:inspector:request') {
@@ -25212,7 +25234,7 @@ window.addEventListener('message', e => {
 window.addEventListener('message', e => {
   const d = e.data;
   if (!d || d.__gustFrameBridgeV1 !== true) {
-    if (e.origin === 'null' && e.source && e.source !== window && e.source !== window.top && !(d && typeof d === 'object' && d.t && typeof d.t === 'string' && d.t.startsWith('gust:'))) {
+    if (e.origin === 'null' && e.source && e.source !== window && e.source !== _gustTop && !(d && typeof d === 'object' && d.t && typeof d.t === 'string' && d.t.startsWith('gust:'))) {
       try {
         const directChild = Array.from(document.querySelectorAll('iframe[data-gust-frame-src]')).find(iframe => {
           try { return (_rawIframeCwGetter ? _rawIframeCwGetter.call(iframe) : iframe.contentWindow) === e.source; } catch { return false; }
@@ -25265,7 +25287,7 @@ window.addEventListener('message', e => {
     return;
   }
   if (d.direction === 'to-parent-direct' || d.direction === 'to-ancestor-direct') {
-    if (e.source === window || e.source === window.top) return;
+    if (e.source === window || e.source === _gustTop) return;
     if (d.targetOrigin !== '*' && d.targetOrigin !== ORIGIN && d.targetOrigin !== 'null') return;
     let senderOrigin;
     try {
@@ -25294,7 +25316,7 @@ window.addEventListener('message', e => {
     window.dispatchEvent(ev);
     return;
   }
-  if (d.direction !== 'to-parent' || e.source !== window.top || d.targetOrigin !== ORIGIN) return;
+  if (d.direction !== 'to-parent' || e.source !== _gustTop || d.targetOrigin !== ORIGIN) return;
   let childUrlObj;
   try { childUrlObj = new URL(d.frameUrl, BASE); } catch { return; }
   if (childUrlObj.origin !== d.origin) return;
@@ -28417,7 +28439,7 @@ try {
       if (this === window.__gustTopWin || this === window.__gustRealHostTop || this === window.__gustRealHostParent) return window.__gustTopWin || window;
       try {
         const t = this.top;
-        if (t === window.__gustRealHostTop || t === window.__gustRealHostParent) return window.__gustTopWin || window;
+        if (t === window.__gustRealHostTop || t === window.__gustRealHostParent || t === window.top) return window.__gustTopWin || window;
         return t;
       } catch { return window.__gustTopWin || window; }
     },
@@ -29392,7 +29414,14 @@ function _syncFakeLoc(u) {
   try {
     const _s = String(u);
     if (/^(?:blob:|file:|data:|about:|javascript:)/i.test(_s) || _s.indexOf('file:///') !== -1) return;
-    const nu = new URL(resolve(_s));
+    let nu = new URL(resolve(_s));
+    const _blobId = (/^blob:.*\\/([\\w-]{20,})/.exec(location.href) || [])[1];
+    if (_blobId && nu.href.includes(_blobId)) {
+      const _kept = new URL(fakeLoc.href);
+      nu.searchParams.forEach((v, k) => _kept.searchParams.set(k, v));
+      if (nu.hash) _kept.hash = nu.hash;
+      nu = _kept;
+    }
     fakeLoc.href = nu.href;
     fakeLoc.origin = nu.origin;
     fakeLoc.protocol = nu.protocol;
@@ -29406,8 +29435,8 @@ function _syncFakeLoc(u) {
 }
 const origPush = History.prototype.pushState;
 const origReplace = History.prototype.replaceState;
-const _gustPushState = function(s, t, u) { if (u !== undefined && u !== null && u !== '') { _syncFakeLoc(u); parent.postMessage({ t: 'uc', u: fakeLoc.href }, '*'); } try { return origPush.call(this, s, t, null); } catch (_) {} };
-const _gustReplaceState = function(s, t, u) { if (u !== undefined && u !== null && u !== '') { _syncFakeLoc(u); parent.postMessage({ t: 'uc', u: fakeLoc.href }, '*'); } try { return origReplace.call(this, s, t, null); } catch (_) {} };
+const _gustPushState = function(s, t, u) { if (u !== undefined && u !== null && u !== '') { _syncFakeLoc(u); if (!(window._gustAncestors || []).length) parent.postMessage({ t: 'uc', u: fakeLoc.href }, '*'); } try { return origPush.call(this, s, t, null); } catch (_) {} };
+const _gustReplaceState = function(s, t, u) { if (u !== undefined && u !== null && u !== '') { _syncFakeLoc(u); if (!(window._gustAncestors || []).length) parent.postMessage({ t: 'uc', u: fakeLoc.href }, '*'); } try { return origReplace.call(this, s, t, null); } catch (_) {} };
 try { History.prototype.pushState = _gustPushState; } catch (_) {}
 try { History.prototype.replaceState = _gustReplaceState; } catch (_) {}
 history.pushState = _gustPushState;
@@ -37025,7 +37054,7 @@ _VIEWER_DL_JS +
                             selectedEngine = 'ddg';
                             try { ls.setItem('gust:engine:v1', 'ddg'); } catch { }
                         }
-                        const engineNames = { brave: 'Brave', ddg: 'DuckDuckGo', ddgHtml: 'DDG HTML', bing: 'Bing', custom: getCustomEngineName() };
+                        const engineNames = { brave: 'Brave', ddg: 'DuckDuckGo full', ddgHtml: 'DuckDuckGo', bing: 'Bing', custom: getCustomEngineName() };
                         ntEngineLabel.textContent = engineNames[selectedEngine] || 'DuckDuckGo';
                         ntEngineDropdown.querySelectorAll('button').forEach(b => {
                             b.classList.toggle('active', b.dataset.engine === selectedEngine);
@@ -37631,8 +37660,8 @@ _VIEWER_DL_JS +
                 const customUrl = (function () { try { return ls.getItem(CUSTOM_SEARCH_URL_KEY); } catch { return ""; } })();
                 const engines = [
                     { key: "brave", name: "Brave", url: SEARCH_ENGINES.brave },
-                    { key: "ddg", name: "DuckDuckGo", url: SEARCH_ENGINES.ddg },
-                    { key: "ddgHtml", name: "DDG HTML", url: SEARCH_ENGINES.ddgHtml },
+                    { key: "ddg", name: "DuckDuckGo full", url: SEARCH_ENGINES.ddg },
+                    { key: "ddgHtml", name: "DuckDuckGo", url: SEARCH_ENGINES.ddgHtml },
                     { key: "bing", name: "Bing", url: SEARCH_ENGINES.bing },
                     { key: "custom", name: customName, url: customUrl || SEARCH_ENGINES.custom }
                 ];
