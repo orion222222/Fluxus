@@ -72,3 +72,8 @@
 - `ST.pinned` is flat. `it.in` names the folder (`fold:…`), `it.c`/`it.r` the grid cell, used only when `PREF.iconSort` is `free`. A shortcut whose folder is missing shows on the desktop.
 - Icon size in the stylesheet and `GRID.w`/`GRID.h` in `layoutDesktop()` must agree.
 - Keep `pointer-events:none` on `.ico .g`: a picture that takes the press starts the browser's image drag and cancels ours.
+
+## Fluxcraft (v1.11.0)
+- `fluxcraft/` is a build output: `python3 tools/build-fluxcraft.py "<single-file client>.html"` moves the built-in asset pack to `assets.epk` and renames the client. Never commit the single file; over 25 MB breaks the Cloudflare deploy, over 20 MB is refused by jsDelivr.
+- The catalogue entry loads it from jsDelivr (`@main`), so it also works when `index.html` is pasted alone. It answers only once the files are on `main`.
+- Fluxcraft's own storage keys keep the old `fluxusxp_` prefix on purpose, so saved settings survive an update.
