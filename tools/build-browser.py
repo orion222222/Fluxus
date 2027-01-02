@@ -11,6 +11,7 @@ version under the same licence (see LICENSE-AGPL-3.0.txt). What this script chan
   * the self-updater is off, because it would put plain GUST back over this file
   * the nearby / watch party feature connects when its panel is opened, not at start
   * a page can be opened from the desktop (#open=<url> or window.fluxusOpen)
+  * pages work when the browser runs inside a window of the desktop
 Every edit must match, so a GUST update that moves something stops the build.
 """
 import base64, re, sys
@@ -101,6 +102,119 @@ sub('            init();\n        })();', '''            // Fluxus: the desktop 
                 try { window.fluxusOpen(decodeURIComponent(m[1])); } catch (e) {}
             });
         })();''')
+
+# ---------- 2b. running inside a window of the desktop ----------
+# GUST expects to be the top window and its page script answers only to window.top. Inside
+# FluxusXP that is the desktop, so a page's own requests never got their replies (searches
+# stayed empty). Find the browser by its depth; this also works across origins.
+a = s.index('function makeProxyScript(')
+b = s.index('if (window.top !== window.self) {', a)
+code = s[a:b]
+if code.count('window.top') != 11:
+    sys.exit(f"expected 11 uses of window.top in the page script, found {code.count('window.top')}")
+code = code.replace('const _gustTop = window.top;', '''const _gustTop = (() => {
+  const up = [window];
+  while (up.length < 64 && up[up.length - 1].parent !== up[up.length - 1]) up.push(up[up.length - 1].parent);
+  return up[Math.max(0, up.length - 1 - ${(() => { let n = 0; for (let w = window; w.parent !== w && n < 64; w = w.parent) n++; return n; })()})];
+})();''').replace('window.top', '_gustTop')
+# the desktop above the browser is as private as the browser itself
+real = 't === window.__gustRealHostTop || t === window.__gustRealHostParent'
+if code.count(real) != 1:
+    sys.exit('__gustTop$ getter moved')
+code = code.replace(real, real + ' || t === window.top')
+s = s[:a] + code + s[b:]
+
+# A site that builds an address from the page's real one (a blob: address) showed that in the
+# address bar, and Reload then failed. Keep the site's address and take only what was added.
+sub('''    const nu = new URL(resolve(_s));
+    fakeLoc.href = nu.href;''', '''    let nu = new URL(resolve(_s));
+    const _blobId = (/^blob:.*\\\\/([\\\\w-]{20,})/.exec(location.href) || [])[1];
+    if (_blobId && nu.href.includes(_blobId)) {
+      const _kept = new URL(fakeLoc.href);
+      nu.searchParams.forEach((v, k) => _kept.searchParams.set(k, v));
+      if (nu.hash) _kept.hash = nu.hash;
+      nu = _kept;
+    }
+    fakeLoc.href = nu.href;''')
+
+# only the page itself may change the address bar, not a hidden frame in it (YouTube's sign-in)
+sub("_syncFakeLoc(u); parent.postMessage({ t: 'uc'", "_syncFakeLoc(u); if (!(window._gustAncestors || []).length) parent.postMessage({ t: 'uc'", 2)
+
+# Everyone who uses a relay looks like one visitor to a search engine, so an engine sometimes
+# refuses for a while. Start with Startpage, which held up best, and offer the others then.
+sub("return ls.getItem('gust:engine:v1') || 'ddg'; } catch { return 'ddg'; }",
+    "return ls.getItem('gust:engine:v1') || 'startpage'; } catch { return 'startpage'; }")
+sub('SEARCH_ENGINES[key] || SEARCH_ENGINES.ddg;', 'SEARCH_ENGINES[key] || SEARCH_ENGINES.startpage;')
+sub('                brave: "https://search.brave.com/search?q=",', '                startpage: "https://www.startpage.com/sp/search?query=",\n'
+    '                brave: "https://search.brave.com/search?q=",')
+sub('<button data-engine="brave">Brave</button>', '<button data-engine="startpage">Startpage</button>\n'
+    '                                    <button data-engine="brave">Brave</button>')
+sub('<button data-engine="ddgHtml">DDG HTML</button>', '<button data-engine="ddgHtml">DuckDuckGo plain</button>')
+sub("{ brave: 'Brave', ddg: 'DuckDuckGo', ddgHtml: 'DDG HTML'", "{ startpage: 'Startpage', brave: 'Brave', ddg: 'DuckDuckGo', ddgHtml: 'DuckDuckGo plain'")
+sub("engineNames[selectedEngine] || 'DuckDuckGo'", "engineNames[selectedEngine] || 'Startpage'")
+sub('                    { key: "brave", name: "Brave"', '                    { key: "startpage", name: "Startpage", url: SEARCH_ENGINES.startpage },\n'
+    '                    { key: "brave", name: "Brave"')
+sub('{ key: "ddgHtml", name: "DDG HTML"', '{ key: "ddgHtml", name: "DuckDuckGo plain"')
+sub('            // Fluxus: the desktop can hand this window a page to open.', r'''            // Fluxus: when a search engine turns a search away, say so and offer the others.
+            (() => {
+                const ENGINES = {
+                    startpage: ['Startpage', /(^|\.)startpage\.com$/, 'query'],
+                    ddgHtml: ['DuckDuckGo', /(^|\.)duckduckgo\.com$/, 'q'],
+                    brave: ['Brave', /^search\.brave\.com$/, 'q'],
+                    bing: ['Bing', /(^|\.)bing\.com$/, 'q']
+                };
+                const REFUSED = /ran into an error displaying these results|if this persists, please email us|bots use duckduckgo|solve the challenge below|verification required|not a robot|unusual (traffic|activity)|captcha/i;
+                const bar = document.createElement('div');
+                bar.id = 'searchRefused';
+                bar.setAttribute('role', 'status');
+                let shownFor = '', closedFor = '';
+                setInterval(() => {
+                    if (document.hidden) return;
+                    let key = '', query = '';
+                    try {
+                        const u = new URL(pageUrl);
+                        key = Object.keys(ENGINES).find(k => ENGINES[k][1].test(u.hostname)) || '';
+                        if (key) query = u.searchParams.get(ENGINES[key][2]) || '';
+                    } catch { }
+                    let refused = false;
+                    if (query && pageUrl !== closedFor) {
+                        for (const f of document.querySelectorAll('.view iframe')) {
+                            if (!f.offsetParent) continue;
+                            try {
+                                const text = f.contentDocument.body.innerText;
+                                if (text.length < 1500 && REFUSED.test(text)) refused = true;
+                            } catch { }
+                        }
+                    }
+                    if (!refused) { bar.remove(); shownFor = ''; return; }
+                    if (shownFor === pageUrl) return;
+                    shownFor = pageUrl;
+                    bar.textContent = ENGINES[key][0] + ' is not taking searches right now. Search with: ';
+                    for (const k of Object.keys(ENGINES)) {
+                        if (k === key) continue;
+                        const b = document.createElement('button');
+                        b.textContent = ENGINES[k][0];
+                        b.onclick = () => { bar.remove(); shownFor = ''; go(SEARCH_ENGINES[k] + encodeURIComponent(query)); };
+                        bar.append(b);
+                    }
+                    const x = document.createElement('button');
+                    x.textContent = '\u00d7';
+                    x.title = 'Close';
+                    x.onclick = () => { closedFor = pageUrl; bar.remove(); };
+                    bar.append(x);
+                    document.querySelector('.view').append(bar);
+                }, 1500);
+            })();
+            // Fluxus: the desktop can hand this window a page to open.''')
+
+# DuckDuckGo's results point at a page that only redirects, so Back bounced forward again
+sub('''/^\\/lite\\/?/.test(url.pathname)) url.hostname = "lite.duckduckgo.com";
+                }''', '''/^\\/lite\\/?/.test(url.pathname)) url.hostname = "lite.duckduckgo.com";
+                }
+                if (/(^|\\.)duckduckgo\\.com$/.test(url.hostname) && /^\\/l\\/?$/.test(url.pathname)) {
+                    const to = url.searchParams.get('uddg');
+                    if (/^https?:\\/\\//i.test(to || '')) return new URL(to);
+                }''')
 
 # ---------- 3. name, icon, colours ----------
 ROOT = Path(__file__).resolve().parent.parent

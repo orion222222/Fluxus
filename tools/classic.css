@@ -135,3 +135,21 @@ html:not([data-skin]) #gxEasy { display: none; } /* Opera GX's drawer waits off 
 @media (max-width: 420px) {
     #tutorialCard { left: 8px !important; right: 8px; width: auto !important; }
 }
+/* a phone has no room for the address bar between the buttons: give it a row of its own */
+@media (max-width: 600px) {
+    .navbar { flex-wrap: wrap; row-gap: 4px; }
+    .navbar .omnibox { order: 100; flex: 1 0 100%; height: 36px !important; }
+    .navbar .url-input, .nt-search input { font-size: 16px !important; } /* smaller text makes iPhones zoom in */
+    .navbar :is(#devToggle, #codeBtn) { display: none; }
+    html:not([data-skin]) .navbar .omni-btn { width: 32px; height: 28px; font-size: 14px; }
+    html:not([data-skin]) .navbar::after { margin-left: auto; margin-bottom: 0; height: 34px; }
+    html:not([data-skin]) .nt-brand { font-size: 42px; }
+    html:not([data-skin]) .nt-brand .gust-badge-anim { font-size: 18px !important; }
+    html:not([data-skin]) .nt-brand .fluxus-logo { width: 60px; height: 60px; }
+    html:not([data-skin]) .nt-search input { min-width: 0; }
+    html:not([data-skin]) .nt-search input, html:not([data-skin]) :is(.nt-search-engine, .nt-search > button) { height: 36px; }
+}
+/* shown when a search engine turns a search away */
+#searchRefused { position: absolute; top: 0; left: 0; right: 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; background: #ffffe1; border-bottom: 1px solid #aca899; color: #000; font: 13px Tahoma, Arial, sans-serif; }
+#searchRefused button { min-height: 28px; padding: 0 12px; border: 1px solid #003c74; border-radius: 3px; background: linear-gradient(#fff, #ecebe5 86%, #d6d0c5); color: #000; font: inherit; cursor: pointer; }
+#searchRefused button:last-child { margin-left: auto; }
