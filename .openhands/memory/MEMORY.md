@@ -4,7 +4,6 @@
 - `index.html` — the app: **v1.1.0 "FluxusXP"**, a Windows XP desktop in an obsidian palette. ~875 KB, single file, unminified, no build step; edit it directly.
 - The modular sources live only in `/tmp/xp` and are ephemeral: `b.css`, `c1_icons.html`, `c2_body.html`, `config.js`, `e_core.js`, `f_shell.js`, `k_prefs.js`, `g_apps.js`, `h_store.js`, `i_media.js`, `j_boot.js`, `fmhy.b64`, `build.py` (`python3 build.py` writes the repo file). If the dir is gone, edit the HTML.
 - `build.py` injects the version and prepends the changelog entry by string replacement, so `config.js` still says `0.14.0` on disk — change both when releasing.
-- `site.html`, `typetype.html`, `covers/` are untouched extras.
 
 ## FluxusXP shell (v1.1.0, PR #2, branch `obsidian-xp`)
 - `WM` over `.win[data-id]`; `openApp(id, arg)` (arg = CP section or media tab), `openGame(src,title,entry)`, `openGameEntry`. `balloon()`, `ctxMenu()`, `askBox()` (`dialog:true` hides min/max/grip). Apps: `steam`, `files`, `store`, `bin`, `cp`, `media`, `fmhy`.
