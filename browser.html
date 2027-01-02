@@ -7555,6 +7555,10 @@ html:not([data-skin]) #gxEasy { display: none; } /* Opera GX's drawer waits off 
     html:not([data-skin]) .nt-search input { min-width: 0; }
     html:not([data-skin]) .nt-search input, html:not([data-skin]) :is(.nt-search-engine, .nt-search > button) { height: 36px; }
 }
+/* shown when a search engine turns a search away */
+#searchRefused { position: absolute; top: 0; left: 0; right: 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; background: #ffffe1; border-bottom: 1px solid #aca899; color: #000; font: 13px Tahoma, Arial, sans-serif; }
+#searchRefused button { min-height: 28px; padding: 0 12px; border: 1px solid #003c74; border-radius: 3px; background: linear-gradient(#fff, #ecebe5 86%, #d6d0c5); color: #000; font: inherit; cursor: pointer; }
+#searchRefused button:last-child { margin-left: auto; }
     </style>
 </head>
 
@@ -8064,9 +8068,10 @@ html:not([data-skin]) #gxEasy { display: none; } /* Opera GX's drawer waits off 
                                 <span id="ntEngineLabel">Brave</span>
                                 <i class="fas fa-chevron-down"></i>
                                 <div class="nt-engine-dropdown" id="ntEngineDropdown">
+                                    <button data-engine="startpage">Startpage</button>
                                     <button data-engine="brave">Brave</button>
-                                    <button data-engine="ddg">DuckDuckGo full</button>
-                                    <button data-engine="ddgHtml">DuckDuckGo</button>
+                                    <button data-engine="ddg">DuckDuckGo</button>
+                                    <button data-engine="ddgHtml">DuckDuckGo plain</button>
                                     <button data-engine="bing">Bing</button>
                                     <button data-engine="custom">Custom</button>
                                 </div>
@@ -16061,7 +16066,7 @@ window._libcurlReady = true;
             let hist = [];
             let histIdx = -1;
             let navId = 0; 
-            let selectedEngine = (function () { try { return ls.getItem('gust:engine:v1') || 'ddgHtml'; } catch { return 'ddgHtml'; } })();
+            let selectedEngine = (function () { try { return ls.getItem('gust:engine:v1') || 'startpage'; } catch { return 'startpage'; } })();
             if (selectedEngine === 'ddgLite') {
                 selectedEngine = 'ddg';
                 try { ls.setItem('gust:engine:v1', selectedEngine); } catch { }
@@ -16783,6 +16788,7 @@ body { display: block; font-family: Tahoma, 'Segoe UI', Arial, sans-serif; }
             }
 
             const SEARCH_ENGINES = {
+                startpage: "https://www.startpage.com/sp/search?query=",
                 brave: "https://search.brave.com/search?q=",
                 ddg: "https://duckduckgo.com/?q=",
                 ddgHtml: "https://html.duckduckgo.com/html/?q=",
@@ -19153,7 +19159,7 @@ body { display: block; font-family: Tahoma, 'Segoe UI', Arial, sans-serif; }
                     const customUrl = (function () { try { return ls.getItem(CUSTOM_SEARCH_URL_KEY); } catch { return ""; } })();
                     return (customUrl || SEARCH_ENGINES.custom).replace("{q}", "");
                 }
-                return SEARCH_ENGINES[key] || SEARCH_ENGINES.ddgHtml;
+                return SEARCH_ENGINES[key] || SEARCH_ENGINES.startpage;
             }
 
             function getCustomEngineName() {
@@ -37054,8 +37060,8 @@ _VIEWER_DL_JS +
                             selectedEngine = 'ddg';
                             try { ls.setItem('gust:engine:v1', 'ddg'); } catch { }
                         }
-                        const engineNames = { brave: 'Brave', ddg: 'DuckDuckGo full', ddgHtml: 'DuckDuckGo', bing: 'Bing', custom: getCustomEngineName() };
-                        ntEngineLabel.textContent = engineNames[selectedEngine] || 'DuckDuckGo';
+                        const engineNames = { startpage: 'Startpage', brave: 'Brave', ddg: 'DuckDuckGo', ddgHtml: 'DuckDuckGo plain', bing: 'Bing', custom: getCustomEngineName() };
+                        ntEngineLabel.textContent = engineNames[selectedEngine] || 'Startpage';
                         ntEngineDropdown.querySelectorAll('button').forEach(b => {
                             b.classList.toggle('active', b.dataset.engine === selectedEngine);
                         });
@@ -37659,9 +37665,10 @@ _VIEWER_DL_JS +
                 const customName = getCustomEngineName();
                 const customUrl = (function () { try { return ls.getItem(CUSTOM_SEARCH_URL_KEY); } catch { return ""; } })();
                 const engines = [
+                    { key: "startpage", name: "Startpage", url: SEARCH_ENGINES.startpage },
                     { key: "brave", name: "Brave", url: SEARCH_ENGINES.brave },
-                    { key: "ddg", name: "DuckDuckGo full", url: SEARCH_ENGINES.ddg },
-                    { key: "ddgHtml", name: "DuckDuckGo", url: SEARCH_ENGINES.ddgHtml },
+                    { key: "ddg", name: "DuckDuckGo", url: SEARCH_ENGINES.ddg },
+                    { key: "ddgHtml", name: "DuckDuckGo plain", url: SEARCH_ENGINES.ddgHtml },
                     { key: "bing", name: "Bing", url: SEARCH_ENGINES.bing },
                     { key: "custom", name: customName, url: customUrl || SEARCH_ENGINES.custom }
                 ];
@@ -48615,6 +48622,56 @@ _VIEWER_DL_JS +
 
             })();
 
+            // Fluxus: when a search engine turns a search away, say so and offer the others.
+            (() => {
+                const ENGINES = {
+                    startpage: ['Startpage', /(^|\.)startpage\.com$/, 'query'],
+                    ddgHtml: ['DuckDuckGo', /(^|\.)duckduckgo\.com$/, 'q'],
+                    brave: ['Brave', /^search\.brave\.com$/, 'q'],
+                    bing: ['Bing', /(^|\.)bing\.com$/, 'q']
+                };
+                const REFUSED = /ran into an error displaying these results|if this persists, please email us|bots use duckduckgo|solve the challenge below|verification required|not a robot|unusual (traffic|activity)|captcha/i;
+                const bar = document.createElement('div');
+                bar.id = 'searchRefused';
+                bar.setAttribute('role', 'status');
+                let shownFor = '', closedFor = '';
+                setInterval(() => {
+                    if (document.hidden) return;
+                    let key = '', query = '';
+                    try {
+                        const u = new URL(pageUrl);
+                        key = Object.keys(ENGINES).find(k => ENGINES[k][1].test(u.hostname)) || '';
+                        if (key) query = u.searchParams.get(ENGINES[key][2]) || '';
+                    } catch { }
+                    let refused = false;
+                    if (query && pageUrl !== closedFor) {
+                        for (const f of document.querySelectorAll('.view iframe')) {
+                            if (!f.offsetParent) continue;
+                            try {
+                                const text = f.contentDocument.body.innerText;
+                                if (text.length < 1500 && REFUSED.test(text)) refused = true;
+                            } catch { }
+                        }
+                    }
+                    if (!refused) { bar.remove(); shownFor = ''; return; }
+                    if (shownFor === pageUrl) return;
+                    shownFor = pageUrl;
+                    bar.textContent = ENGINES[key][0] + ' is not taking searches right now. Search with: ';
+                    for (const k of Object.keys(ENGINES)) {
+                        if (k === key) continue;
+                        const b = document.createElement('button');
+                        b.textContent = ENGINES[k][0];
+                        b.onclick = () => { bar.remove(); shownFor = ''; go(SEARCH_ENGINES[k] + encodeURIComponent(query)); };
+                        bar.append(b);
+                    }
+                    const x = document.createElement('button');
+                    x.textContent = '\u00d7';
+                    x.title = 'Close';
+                    x.onclick = () => { closedFor = pageUrl; bar.remove(); };
+                    bar.append(x);
+                    document.querySelector('.view').append(bar);
+                }, 1500);
+            })();
             // Fluxus: the desktop can hand this window a page to open.
             window.fluxusOpen = url => { if (/^https?:\/\//i.test(String(url))) createTab(String(url)); };
             init().then(() => {

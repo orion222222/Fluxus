@@ -149,3 +149,7 @@ html:not([data-skin]) #gxEasy { display: none; } /* Opera GX's drawer waits off 
     html:not([data-skin]) .nt-search input { min-width: 0; }
     html:not([data-skin]) .nt-search input, html:not([data-skin]) :is(.nt-search-engine, .nt-search > button) { height: 36px; }
 }
+/* shown when a search engine turns a search away */
+#searchRefused { position: absolute; top: 0; left: 0; right: 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; background: #ffffe1; border-bottom: 1px solid #aca899; color: #000; font: 13px Tahoma, Arial, sans-serif; }
+#searchRefused button { min-height: 28px; padding: 0 12px; border: 1px solid #003c74; border-radius: 3px; background: linear-gradient(#fff, #ecebe5 86%, #d6d0c5); color: #000; font: inherit; cursor: pointer; }
+#searchRefused button:last-child { margin-left: auto; }

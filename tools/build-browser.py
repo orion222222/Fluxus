@@ -140,18 +140,74 @@ sub('''    const nu = new URL(resolve(_s));
 # only the page itself may change the address bar, not a hidden frame in it (YouTube's sign-in)
 sub("_syncFakeLoc(u); parent.postMessage({ t: 'uc'", "_syncFakeLoc(u); if (!(window._gustAncestors || []).length) parent.postMessage({ t: 'uc'", 2)
 
-# DuckDuckGo's full page is often refused (403) through a shared relay and then shows no
-# results. Its plain page works every time, so that is the one to start with.
+# Everyone who uses a relay looks like one visitor to a search engine, so an engine sometimes
+# refuses for a while. Start with Startpage, which held up best, and offer the others then.
 sub("return ls.getItem('gust:engine:v1') || 'ddg'; } catch { return 'ddg'; }",
-    "return ls.getItem('gust:engine:v1') || 'ddgHtml'; } catch { return 'ddgHtml'; }")
-sub('SEARCH_ENGINES[key] || SEARCH_ENGINES.ddg;', 'SEARCH_ENGINES[key] || SEARCH_ENGINES.ddgHtml;')
-sub('<button data-engine="ddg">DuckDuckGo</button>', '<button data-engine="ddg">DuckDuckGo full</button>')
-sub('<button data-engine="ddgHtml">DDG HTML</button>', '<button data-engine="ddgHtml">DuckDuckGo</button>')
-sub("ddg: 'DuckDuckGo', ddgHtml: 'DDG HTML'", "ddg: 'DuckDuckGo full', ddgHtml: 'DuckDuckGo'")
-sub('{ key: "ddg", name: "DuckDuckGo"', '{ key: "ddg", name: "DuckDuckGo full"')
-sub('{ key: "ddgHtml", name: "DDG HTML"', '{ key: "ddgHtml", name: "DuckDuckGo"')
+    "return ls.getItem('gust:engine:v1') || 'startpage'; } catch { return 'startpage'; }")
+sub('SEARCH_ENGINES[key] || SEARCH_ENGINES.ddg;', 'SEARCH_ENGINES[key] || SEARCH_ENGINES.startpage;')
+sub('                brave: "https://search.brave.com/search?q=",', '                startpage: "https://www.startpage.com/sp/search?query=",\n'
+    '                brave: "https://search.brave.com/search?q=",')
+sub('<button data-engine="brave">Brave</button>', '<button data-engine="startpage">Startpage</button>\n'
+    '                                    <button data-engine="brave">Brave</button>')
+sub('<button data-engine="ddgHtml">DDG HTML</button>', '<button data-engine="ddgHtml">DuckDuckGo plain</button>')
+sub("{ brave: 'Brave', ddg: 'DuckDuckGo', ddgHtml: 'DDG HTML'", "{ startpage: 'Startpage', brave: 'Brave', ddg: 'DuckDuckGo', ddgHtml: 'DuckDuckGo plain'")
+sub("engineNames[selectedEngine] || 'DuckDuckGo'", "engineNames[selectedEngine] || 'Startpage'")
+sub('                    { key: "brave", name: "Brave"', '                    { key: "startpage", name: "Startpage", url: SEARCH_ENGINES.startpage },\n'
+    '                    { key: "brave", name: "Brave"')
+sub('{ key: "ddgHtml", name: "DDG HTML"', '{ key: "ddgHtml", name: "DuckDuckGo plain"')
+sub('            // Fluxus: the desktop can hand this window a page to open.', r'''            // Fluxus: when a search engine turns a search away, say so and offer the others.
+            (() => {
+                const ENGINES = {
+                    startpage: ['Startpage', /(^|\.)startpage\.com$/, 'query'],
+                    ddgHtml: ['DuckDuckGo', /(^|\.)duckduckgo\.com$/, 'q'],
+                    brave: ['Brave', /^search\.brave\.com$/, 'q'],
+                    bing: ['Bing', /(^|\.)bing\.com$/, 'q']
+                };
+                const REFUSED = /ran into an error displaying these results|if this persists, please email us|bots use duckduckgo|solve the challenge below|verification required|not a robot|unusual (traffic|activity)|captcha/i;
+                const bar = document.createElement('div');
+                bar.id = 'searchRefused';
+                bar.setAttribute('role', 'status');
+                let shownFor = '', closedFor = '';
+                setInterval(() => {
+                    if (document.hidden) return;
+                    let key = '', query = '';
+                    try {
+                        const u = new URL(pageUrl);
+                        key = Object.keys(ENGINES).find(k => ENGINES[k][1].test(u.hostname)) || '';
+                        if (key) query = u.searchParams.get(ENGINES[key][2]) || '';
+                    } catch { }
+                    let refused = false;
+                    if (query && pageUrl !== closedFor) {
+                        for (const f of document.querySelectorAll('.view iframe')) {
+                            if (!f.offsetParent) continue;
+                            try {
+                                const text = f.contentDocument.body.innerText;
+                                if (text.length < 1500 && REFUSED.test(text)) refused = true;
+                            } catch { }
+                        }
+                    }
+                    if (!refused) { bar.remove(); shownFor = ''; return; }
+                    if (shownFor === pageUrl) return;
+                    shownFor = pageUrl;
+                    bar.textContent = ENGINES[key][0] + ' is not taking searches right now. Search with: ';
+                    for (const k of Object.keys(ENGINES)) {
+                        if (k === key) continue;
+                        const b = document.createElement('button');
+                        b.textContent = ENGINES[k][0];
+                        b.onclick = () => { bar.remove(); shownFor = ''; go(SEARCH_ENGINES[k] + encodeURIComponent(query)); };
+                        bar.append(b);
+                    }
+                    const x = document.createElement('button');
+                    x.textContent = '\u00d7';
+                    x.title = 'Close';
+                    x.onclick = () => { closedFor = pageUrl; bar.remove(); };
+                    bar.append(x);
+                    document.querySelector('.view').append(bar);
+                }, 1500);
+            })();
+            // Fluxus: the desktop can hand this window a page to open.''')
 
-# its results point at a page that only redirects, so Back bounced forward again
+# DuckDuckGo's results point at a page that only redirects, so Back bounced forward again
 sub('''/^\\/lite\\/?/.test(url.pathname)) url.hostname = "lite.duckduckgo.com";
                 }''', '''/^\\/lite\\/?/.test(url.pathname)) url.hostname = "lite.duckduckgo.com";
                 }
