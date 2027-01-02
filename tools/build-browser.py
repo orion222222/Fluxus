@@ -216,6 +216,271 @@ sub('''/^\\/lite\\/?/.test(url.pathname)) url.hostname = "lite.duckduckgo.com";
                     if (/^https?:\\/\\//i.test(to || '')) return new URL(to);
                 }''')
 
+# ---------- 2c. page history ----------
+# GUST knew nothing of pages that change their own address (pushState): Back left the whole
+# site, and a page's own history.back() or an inline location.replace() gave a blank page.
+# The page script now keeps its own list of addresses and tells the browser where it is.
+sub('''try { History.prototype.pushState = _gustPushState; } catch (_) {}
+''', '''const _spa = [fakeLoc.href], _spaKeys = new Map();
+let _spaI = 0;
+const _spaNested = () => !!(window._gustAncestors || []).length;
+const _spaKey = () => { try { return window.navigation.currentEntry.key; } catch (_) { return null; } };
+const _spaTell = added => { if (!_spaNested()) parent.postMessage({ t: 'spa', u: _spa[_spaI], i: _spaI, n: _spa.length, added, list: _spa.slice(Math.max(0, _spaI - 30), _spaI + 1).filter((u, i, a) => u !== a[i - 1]) }, '*'); };
+const _spaPush = function(s, t, u) {
+  _spaKeys.set(_spaKey(), _spaI);
+  const r = _gustPushStateRaw.call(this, s, t, u);
+  _spa.length = ++_spaI; _spa.push(fakeLoc.href); _spaKeys.set(_spaKey(), _spaI); _spaTell(1);
+  return r;
+};
+const _spaReplace = function(s, t, u) { const r = _gustReplaceStateRaw.call(this, s, t, u); _spa[_spaI] = fakeLoc.href; _spaTell(); return r; };
+const _spaGoRaw = History.prototype.go;
+let _spaWant = null;
+const _spaGo = function(n) {
+  n = n | 0;
+  if (!n) { parent.postMessage({ t: 'rl' }, '*'); return; }
+  const to = _spaI + n;
+  if (to >= 0 && to < _spa.length) { _spaWant = to; _spaGoRaw.call(history, n); return; }
+  if (!_spaNested()) parent.postMessage({ t: 'hg', n }, '*');
+};
+window.addEventListener('popstate', () => {
+  const key = _spaKey();
+  const to = key && _spaKeys.has(key) ? _spaKeys.get(key) : _spaWant;
+  _spaWant = null;
+  if (to == null || to === _spaI || !_spa[to]) return;
+  _spaI = to; _syncFakeLoc(_spa[to]);
+  if (!_spaNested()) parent.postMessage({ t: 'uc', u: fakeLoc.href }, '*');
+  _spaTell();
+}, true);
+window.addEventListener('message', e => {
+  if (e.source !== _gustTop || !e.data) return;
+  if (e.data.t === 'gust:spa-go') { e.stopImmediatePropagation(); _spaGo(e.data.n); }
+  else if (e.data.t === 'gust:spa-sync') { e.stopImmediatePropagation(); _spa[_spaI] = fakeLoc.href; _spaTell(); }
+}, true);
+for (const [name, fn] of [['go', _spaGo], ['back', () => _spaGo(-1)], ['forward', () => _spaGo(1)]]) {
+  try { History.prototype[name] = fn; } catch (_) {}
+}
+try { History.prototype.pushState = _gustPushState; } catch (_) {}
+''')
+sub('const _gustPushState = function(s, t, u) {', 'const _gustPushState = function(s, t, u) { return _spaPush.call(this, s, t, u); };\nconst _gustPushStateRaw = function(s, t, u) {')
+sub('const _gustReplaceState = function(s, t, u) {', 'const _gustReplaceState = function(s, t, u) { return _spaReplace.call(this, s, t, u); };\nconst _gustReplaceStateRaw = function(s, t, u) {')
+# location.replace: no extra step for Back (it would only bounce forward again)
+sub("if (p === 'assign' || p === 'replace') return u => _locNavigate(u);",
+    "if (p === 'assign') return u => _locNavigate(u); if (p === 'replace') return u => _locNavigate(u, 1);")
+sub('const _locNavigate = (u) => {', 'const _locNavigate = (u, rp) => {')
+sub('''      parent.postMessage({ t: 'n', u: _r }, '*');
+      return;
+    }
+    parent.postMessage({ t: 'n', u: _r }, '*');
+  } catch {
+    parent.postMessage({ t: 'n', u: resolve(u) }, '*');''', '''      parent.postMessage({ t: 'n', u: _r, rp }, '*');
+      return;
+    }
+    parent.postMessage({ t: 'n', u: _r, rp }, '*');
+  } catch {
+    parent.postMessage({ t: 'n', u: resolve(u), rp }, '*');''')
+sub("if (navType === 'replace' || navType === 'reload' || navType === 'traverse') return;",
+    "if (navType === 'reload' || navType === 'traverse') return;\n"
+    "      if (navType === 'replace' && e.destination.sameDocument !== false) return;")
+sub("parent.postMessage({ t: 'n', u: resolve(dest), nav: 1 }, '*');",
+    "parent.postMessage({ t: 'n', u: resolve(dest), nav: 1, rp: navType === 'replace' ? 1 : 0 }, '*');")
+# the browser's side
+sub('''                    go(navTarget, true, d.m, d.b, false, fromURL, navTabId,''', '''                    let pushNav = true;
+                    if (d.rp) {
+                        const here = navTabId === activeTabId;
+                        const list = here ? hist : navTab?.history, at = here ? histIdx : navTab?.historyIndex;
+                        if (list && /^https?:/i.test(list[at] || '')) { list[at] = normUrl(navTarget) || navTarget; pushNav = false; }
+                    }
+                    go(navTarget, pushNav, d.m, d.b, false, fromURL, navTabId,''')
+sub('''                if (d.t === "rl") {
+''', '''                if (d.t === "hg") {
+                    if (!fromPageFrame || !_msgMeta.isTopPageFrame || srcTabId !== activeTabId) return;
+                    const to = histIdx + (d.n | 0);
+                    if (to === histIdx || to < 0 || to >= hist.length) return;
+                    histIdx = to;
+                    updateNav();
+                    go(hist[histIdx], false);
+                    return;
+                }
+                if (d.t === "spa") {
+                    const spaTab = tabs.find(t => t.id === srcTabId);
+                    if (!spaTab || !fromPageFrame || !_msgMeta.isTopPageFrame || !spaTab._spaLive || !/^https?:/i.test(d.u || '')) return;
+                    spaTab._spa = { i: d.i | 0, n: d.n | 0 };
+                    if (srcTabId === activeTabId) {
+                        if (/^https?:/i.test(hist[histIdx] || '')) hist[histIdx] = d.u;
+                        if (d.added) hist.length = histIdx + 1;
+                        updateNav();
+                    } else if (spaTab.history && /^https?:/i.test(spaTab.history[spaTab.historyIndex] || '')) {
+                        spaTab.history[spaTab.historyIndex] = d.u;
+                    }
+                    return;
+                }
+                if (d.t === "rl") {
+''')
+sub('''                    log("Page ready", "info");
+''', '''                    log("Page ready", "info");
+                    if (readyTab && fromPageFrame && _msgMeta.isTopPageFrame) {
+                        readyTab._spaLive = true;
+                        try { _sendToFrame(_replyTo, { t: 'gust:spa-sync' }, '*'); } catch { }
+                    }
+''')
+sub('''                if (!_isRetry) resetBlockedRequestCount(initiatorTabId);
+''', '''                if (!_isRetry) resetBlockedRequestCount(initiatorTabId);
+                { const navigating = tabs.find(t => t.id === initiatorTabId); if (navigating) { navigating._spa = null; navigating._spaLive = false; } }
+''')
+sub('''            function updateNav() {
+                $("back").disabled = histIdx <= 0;
+                $("fwd").disabled = histIdx >= hist.length - 1;
+''', '''            function spaStep(n) {
+                const s = getActiveTab()?._spa;
+                return !!s && /^https?:/i.test(pageUrl || '') && s.i + n >= 0 && s.i + n < s.n;
+            }
+            function updateNav() {
+                $("back").disabled = histIdx <= 0 && !spaStep(-1);
+                $("fwd").disabled = histIdx >= hist.length - 1 && !spaStep(1);
+''')
+for btn, n in (('back', '-1'), ('fwd', '1')):
+    sub('            $("%s").onclick = () => {\n' % btn, '            $("%s").onclick = () => {\n'
+        '                if (spaStep(%s)) { _sendToFrame(frame.contentWindow, { t: "gust:spa-go", n: %s }, "*"); return; }\n' % (btn, n, n))
+# the page reports its own title; the host name only covered it up
+sub('''                        try {
+                            const host = parsed.hostname.replace(/^www\\./, "");
+                            setTabTitle(host || "Loading...");
+                        } catch { }
+                        updateBookmarkButton();
+                        if (typeof updatePauseSiteBtn''', '''                        updateBookmarkButton();
+                        if (typeof updatePauseSiteBtn''')
+
+# "#" links are steps too: they show in the address bar and Back undoes them
+sub('const _locNavigate = (u, rp) => {', '''const _hashGo = h => {
+  const before = fakeLoc.href;
+  fakeLoc.hash = h;
+  if (fakeLoc.href !== before) _spaPush.call(history, null, '', fakeLoc.href);
+  window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: before, newURL: fakeLoc.href }));
+};
+const _locNavigate = (u, rp) => {''')
+sub('''        fakeLoc.hash = du.hash;
+        window.dispatchEvent(new HashChangeEvent('hashchange'));''', '        _hashGo(du.hash);')
+sub("fakeLoc.hash = v; window.dispatchEvent(new HashChangeEvent('hashchange'));", '_hashGo(v);', 2)
+sub('''    fakeLoc.hash = href;
+    window.dispatchEvent(new HashChangeEvent('hashchange'));''', '    _hashGo(href);')
+sub('''  _spaI = to; _syncFakeLoc(_spa[to]);
+''', '''  const before = fakeLoc.href;
+  _spaI = to; _syncFakeLoc(_spa[to]);
+  if (before !== fakeLoc.href && before.split('#')[0] === fakeLoc.href.split('#')[0])
+    setTimeout(() => window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: before, newURL: fakeLoc.href })));
+''')
+# leaving a page that changed its own address keeps the steps made inside it
+t_old = '{ const navigating = tabs.find(t => t.id === initiatorTabId); if (navigating) { navigating._spa = null; navigating._spaLive = false; } }'
+sub(t_old, '''const navToken = (_isRetry && tabs.find(t => t.id === initiatorTabId)?._navToken) || {};
+                {
+                    const navigating = tabs.find(t => t.id === initiatorTabId);
+                    if (navigating) {
+                        const steps = navigating._spa?.i > 0 && push && initiatorTabId === activeTabId && /^https?:/i.test(hist[histIdx] || '') ? navigating._spa.list : null;
+                        if (steps?.length) { hist.splice(histIdx, 1, ...steps); histIdx += steps.length - 1; }
+                        navigating._spa = null; navigating._spaLive = false; navigating._navToken = navToken;
+                    }
+                }''')
+sub("spaTab._spa = { i: d.i | 0, n: d.n | 0 };", "spaTab._spa = { i: d.i | 0, n: d.n | 0, list: Array.isArray(d.list) ? d.list.filter(u => /^https?:/i.test(u)) : [] };")
+# a page that forwards after a few seconds did so even when the visitor had moved on,
+# and Back bounced forward again
+sub('''                                    try { go(new URL(refreshUrl, url).href, true); }
+                                    catch (e) { go(refreshUrl, true); }''', '''                                    const fwdTab = tabs.find(t => t.id === initiatorTabId);
+                                    if (!fwdTab || fwdTab._navToken !== navToken) return;
+                                    let to = refreshUrl;
+                                    try { to = new URL(refreshUrl, url).href; } catch (e) { }
+                                    const replaces = initiatorTabId === activeTabId && /^https?:/i.test(hist[histIdx] || '');
+                                    if (replaces) hist[histIdx] = to;
+                                    go(to, !replaces, "GET", null, false, null, initiatorTabId);''')
+# tab titles: follow the page after it has loaded, and no "&amp;" in them
+sub('if (tabEl) tabEl.textContent = escapeHtml(title);', 'if (tabEl) tabEl.textContent = title;')
+sub('''parent.postMessage({ t: 'ready' }, '*');
+})();''', '''if (!_spaNested()) {
+  let _shownTitle = '';
+  setInterval(() => {
+    const title = document.title.trim();
+    if (title && title !== _shownTitle) parent.postMessage({ t: 'ttl', v: _shownTitle = title }, '*');
+  }, 1000);
+}
+parent.postMessage({ t: 'ready' }, '*');
+})();''')
+sub('''                if (d.t === "spa") {
+''', '''                if (d.t === "ttl") {
+                    const titled = tabs.find(t => t.id === srcTabId);
+                    if (!titled || !fromPageFrame || !_msgMeta.isTopPageFrame || !titled._spaLive) return;
+                    const title = String(d.v || '').slice(0, 300);
+                    if (srcTabId === activeTabId) { if (titled.title !== title) setTabTitle(title); return; }
+                    titled.title = title;
+                    const label = document.querySelector(`.tab[data-tab-id="${titled.id}"] .tab-title`);
+                    if (label) label.textContent = title;
+                    return;
+                }
+                if (d.t === "spa") {
+''')
+
+# ---------- 2e. pages that fail ----------
+# Retrying went on after the visitor had opened something else and pulled the tab back to the
+# failed page, or put the error over another tab. A mistyped address took minutes to fail.
+ABORTED = 'tabAbortControllers.get(initiatorTabId)?.signal?.aborted'
+sub(ABORTED, 'navGone()', 7)
+sub('await go(url, false, method, body, true);', 'await go(url, false, method, body, true, referrerURL, initiatorTabId, navOpts);', 2)
+sub('''                    // ── Fallback retry logic ──────────────────────────────────
+''', '''                    const navGone = () => {
+                        const t = tabs.find(t => t.id === initiatorTabId);
+                        return !t || t._navToken !== navToken || !!tabAbortControllers.get(initiatorTabId)?.signal?.aborted;
+                    };
+                    if (navGone()) return;
+                    // ask, through the same relay, whether the site's name exists at all
+                    let nameMissing = false;
+                    try {
+                        const name = new URL(url).hostname;
+                        if (/[a-z]$/i.test(name) && name.includes('.')) {
+                            const r = await queueFetchWithTimeout('https://cloudflare-dns.com/dns-query?type=A&name=' + encodeURIComponent(name), { headers: { accept: 'application/dns-json' } }, PRIORITY.js, 6000);
+                            nameMissing = JSON.parse(new TextDecoder().decode(r.buf)).Status === 3;
+                        }
+                    } catch { }
+                    if (navGone()) return;
+                    if (nameMissing) e = new Error('DNS: there is no site with this name');
+                    // ── Fallback retry logic ──────────────────────────────────
+''')
+sub("if (!_isRetry && _triggerMatches && !navGone())", "if (!_isRetry && !nameMissing && _triggerMatches && !navGone())")
+sub('''                    log("Failed: " + e.message, "err");
+                    pendingFrameLoads.delete(initiatorTabId);
+''', '''                    log("Failed: " + e.message, "err");
+                    pendingFrameLoads.delete(initiatorTabId);
+                    if (navGone()) return;
+                    if (initiatorTabId !== activeTabId) {
+                        const failed = tabs.find(t => t.id === initiatorTabId);
+                        failed.title = 'Error';
+                        failed.hasError = true;
+                        renderTabs();
+                        return;
+                    }
+''')
+
+# a page was given 12 s before other relays were tried for up to a minute: a slow but working site never showed
+sub("useFastFailover ? 12000 : requestTimeoutMs", "isNavigationFetch ? 20000 : useFastFailover ? 12000 : requestTimeoutMs")
+
+# ---------- 2f. tabs ----------
+# a page that finished loading in the background put its title on the tab in front
+sub('if (docTitle) setTabTitle(docTitle);', '''if (docTitle && initiatorTabId === activeTabId) setTabTitle(docTitle);
+                    else if (docTitle) {
+                        const loaded = tabs.find(t => t.id === initiatorTabId);
+                        if (loaded) { loaded.title = docTitle; renderTabs(); }
+                    }''')
+# the cross on the only tab did nothing
+sub("if (!tabs.some(t => t.id === tabId) || tabs.length === 1) return;", '''if (!tabs.some(t => t.id === tabId)) return;
+                if (tabs.length === 1) { if (pageUrl !== HOME_INTERNAL) go(HOME_INTERNAL); return; }''')
+
+# ---------- 2d. page content ----------
+# scripts that only said parent.postMessage(...) were passed over, so embedded frames
+# (players, sign-in boxes, widgets) talked to the browser instead of their page
+BARE = "/(?:^|[^\\w$.'\"-])(?:top|parent)\\s*(?:\\??\\.|\\[|[!=]==?)|[!=]==?\\s*(?:top|parent)\\b/"
+sub("text.indexOf('.top') !== -1 || text.indexOf('.parent') !== -1)", "text.indexOf('.top') !== -1 || text.indexOf('.parent') !== -1 || " + BARE + ".test(text))")
+sub("code.indexOf('.parent') === -1 &&", "code.indexOf('.parent') === -1 && !" + BARE + ".test(code) &&")
+# a web page whose address ends in .webm, .jpg or .pdf (Wikipedia's File: pages) is a page
+sub('''                if (m === 'application/pdf' || ext === 'pdf') return 'pdf';''', '''                if ((m === 'text/html' || m === 'application/xhtml+xml') && !isRawSource(url)) return 'html';
+                if (m === 'application/pdf' || ext === 'pdf') return 'pdf';''')
+
 # ---------- 3. name, icon, colours ----------
 ROOT = Path(__file__).resolve().parent.parent
 ICON = 'data:image/png;base64,' + base64.b64encode((ROOT / 'fluxusxp-logo.png').read_bytes()).decode()
