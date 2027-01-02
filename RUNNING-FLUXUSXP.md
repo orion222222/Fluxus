@@ -98,8 +98,8 @@ FluxusXP needs the internet. A school, work or parental filter, or an ad blocker
 
 | If this is blocked | You lose |
 | --- | --- |
-| `cdn.jsdelivr.net` | Most games, all covers, themes, and Fluxus Browser and Fluxus AI in a pasted copy |
-| `raw.githack.com`, `raw.githubusercontent.com` | The backup copies of many games |
+| `cdn.jsdelivr.net` | Most games, all covers, themes, and the backup of Fluxus Browser and Fluxus AI in a pasted copy |
+| `raw.githack.com`, `raw.githubusercontent.com` | Fluxus Browser and Fluxus AI in a pasted copy, and the backup copies of many games |
 | `truffled.lol` | Some games, including Slay the Spire |
 | `code.run` | FluxTube |
 

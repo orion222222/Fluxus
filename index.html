@@ -2038,7 +2038,7 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
   } catch (e) { /* private mode, nothing to do */ }
 
   const CONFIG = {
-    version: '1.11.3',
+    version: '1.11.4',
     links: {
       discord: 'https://discord.gg/WVRkbfg2uk',
       yappin: 'https://yappin.gg',
@@ -2050,6 +2050,18 @@ select.txt{background-position:calc(100% - 12px) 12px,calc(100% - 7px) 12px}
       help: 'https://docs.google.com/forms/d/e/1FAIpQLSfBHmjuj9wXPTVkeiEWSakB_IBMs3GUJaIoE-RXTDcS31t9Nw/viewform?embedded=true'
     },
     changelog: [
+      {
+        version: 'v1.11.4 \u2014 browser bug hunt',
+        date: '2027 \u00b7 fixes',
+        items: [
+          ['fix', 'Back and Forward in Fluxus Browser go one step at a time on YouTube, GitHub and similar sites. Back used to leave the site.'],
+          ['fix', 'A mistyped address says so within seconds, and a failed page no longer takes over the tab you moved to.'],
+          ['fix', 'Players and sign-in boxes placed inside other pages can talk to the page around them again.'],
+          ['fix', 'Tabs show the right title, and the cross on the last tab opens a new tab.'],
+          ['fix', 'On a phone, every browser setting fits on the screen.'],
+          ['fix', 'Pages that are slow to answer get more time. A pasted or downloaded FluxusXP picks up the newest browser sooner.']
+        ]
+      },
       {
         version: 'v1.11.3 \u2014 fluxcraft shows up',
         date: '2027 \u00b7 fixes',
@@ -10389,8 +10401,9 @@ function buildYouTube(body) {
    browser.html is built from github.com/nautilus-os/GUST by tools/build-browser.py;
    ai.html is GUST's assistant on its own. Both are AGPL-3.0, credits inside.
    ============================================================ */
-const OWN_PAGE_HOSTS = ['https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/', 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@obsidian-xp/',
-  'https://raw.githubusercontent.com/orion222222/Fluxus/main/', 'https://raw.githubusercontent.com/orion222222/Fluxus/obsidian-xp/'];
+/* GitHub first: jsDelivr can hand out a copy that is days old */
+const OWN_PAGE_HOSTS = ['https://raw.githubusercontent.com/orion222222/Fluxus/main/', 'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@main/',
+  'https://cdn.jsdelivr.net/gh/orion222222/Fluxus@obsidian-xp/', 'https://raw.githubusercontent.com/orion222222/Fluxus/obsidian-xp/'];
 const ownPageJobs = new Map();
 
 /* { src } when the file sits beside index.html, { html } when it had to be downloaded.

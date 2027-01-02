@@ -153,3 +153,15 @@ html:not([data-skin]) #gxEasy { display: none; } /* Opera GX's drawer waits off 
 #searchRefused { position: absolute; top: 0; left: 0; right: 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; background: #ffffe1; border-bottom: 1px solid #aca899; color: #000; font: 13px Tahoma, Arial, sans-serif; }
 #searchRefused button { min-height: 28px; padding: 0 12px; border: 1px solid #003c74; border-radius: 3px; background: linear-gradient(#fff, #ecebe5 86%, #d6d0c5); color: #000; font: inherit; cursor: pointer; }
 #searchRefused button:last-child { margin-left: auto; }
+/* settings on a phone: the sections run along the top, so the settings themselves get the width */
+@media (max-width: 600px) {
+    #settingsPage > div:last-child { flex-direction: column !important; }
+    #settingsPage [style*="width:200px; min-width:200px"] { width: 100% !important; min-width: 0 !important; height: auto !important; padding: 6px 0 !important; flex: none; }
+    #settingsPage [style*="width:200px; min-width:200px"] nav { flex-direction: row !important; height: auto !important; padding: 0 6px !important; overflow-x: auto; }
+    #settingsPage [style*="width:200px; min-width:200px"] nav > div { flex-direction: row !important; flex: none !important; overflow: visible !important; }
+    #settingsPage [style*="width:200px; min-width:200px"] hr { display: none; }
+    #settingsPage .settings-nav-item { flex: none; width: auto; min-height: 36px; white-space: nowrap; }
+    #settingsPage [style*="width:200px; min-width:200px"] + div { min-height: 0; padding: 10px !important; }
+    #settingsPage [style*="width:200px; min-width:200px"] + div > div { padding-left: 0 !important; padding-right: 0 !important; }
+}
+@media (max-width: 600px) { #settingsLanguageTrigger { min-width: 0 !important; max-width: 62vw; } }

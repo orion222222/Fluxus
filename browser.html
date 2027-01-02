@@ -7559,6 +7559,18 @@ html:not([data-skin]) #gxEasy { display: none; } /* Opera GX's drawer waits off 
 #searchRefused { position: absolute; top: 0; left: 0; right: 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; background: #ffffe1; border-bottom: 1px solid #aca899; color: #000; font: 13px Tahoma, Arial, sans-serif; }
 #searchRefused button { min-height: 28px; padding: 0 12px; border: 1px solid #003c74; border-radius: 3px; background: linear-gradient(#fff, #ecebe5 86%, #d6d0c5); color: #000; font: inherit; cursor: pointer; }
 #searchRefused button:last-child { margin-left: auto; }
+/* settings on a phone: the sections run along the top, so the settings themselves get the width */
+@media (max-width: 600px) {
+    #settingsPage > div:last-child { flex-direction: column !important; }
+    #settingsPage [style*="width:200px; min-width:200px"] { width: 100% !important; min-width: 0 !important; height: auto !important; padding: 6px 0 !important; flex: none; }
+    #settingsPage [style*="width:200px; min-width:200px"] nav { flex-direction: row !important; height: auto !important; padding: 0 6px !important; overflow-x: auto; }
+    #settingsPage [style*="width:200px; min-width:200px"] nav > div { flex-direction: row !important; flex: none !important; overflow: visible !important; }
+    #settingsPage [style*="width:200px; min-width:200px"] hr { display: none; }
+    #settingsPage .settings-nav-item { flex: none; width: auto; min-height: 36px; white-space: nowrap; }
+    #settingsPage [style*="width:200px; min-width:200px"] + div { min-height: 0; padding: 10px !important; }
+    #settingsPage [style*="width:200px; min-width:200px"] + div > div { padding-left: 0 !important; padding-right: 0 !important; }
+}
+@media (max-width: 600px) { #settingsLanguageTrigger { min-width: 0 !important; max-width: 62vw; } }
     </style>
 </head>
 
@@ -17048,7 +17060,8 @@ body { display: block; font-family: Tahoma, 'Segoe UI', Arial, sans-serif; }
             }
 
             function closeTabAnimated(tabId) {
-                if (!tabs.some(t => t.id === tabId) || tabs.length === 1) return;
+                if (!tabs.some(t => t.id === tabId)) return;
+                if (tabs.length === 1) { if (pageUrl !== HOME_INTERNAL) go(HOME_INTERNAL); return; }
                 cancelTabActivity(tabId, true);
                 const tabStrip = document.querySelector('.tab-strip');
                 const tabEl = tabStrip?.querySelector(`.tab[data-tab-id="${tabId}"]`);
@@ -19121,7 +19134,7 @@ body { display: block; font-family: Tahoma, 'Segoe UI', Arial, sans-serif; }
                 if (tab) {
                     tab.title = title;
                     const tabEl = document.querySelector(`.tab[data-tab-id="${tab.id}"] .tab-title`);
-                    if (tabEl) tabEl.textContent = escapeHtml(title);
+                    if (tabEl) tabEl.textContent = title;
                     saveTabs();
                 }
             }
@@ -21396,9 +21409,13 @@ body { display: block; font-family: Tahoma, 'Segoe UI', Arial, sans-serif; }
                 if (_overlayDotsInterval) { clearInterval(_overlayDotsInterval); _overlayDotsInterval = null; }
             }
 
+            function spaStep(n) {
+                const s = getActiveTab()?._spa;
+                return !!s && /^https?:/i.test(pageUrl || '') && s.i + n >= 0 && s.i + n < s.n;
+            }
             function updateNav() {
-                $("back").disabled = histIdx <= 0;
-                $("fwd").disabled = histIdx >= hist.length - 1;
+                $("back").disabled = histIdx <= 0 && !spaStep(-1);
+                $("fwd").disabled = histIdx >= hist.length - 1 && !spaStep(1);
 
                 const isLoading = progressBar && progressBar.classList.contains("loading");
                 if ($("reload") && $("stop")) {
@@ -22801,7 +22818,7 @@ body { display: block; font-family: Tahoma, 'Segoe UI', Arial, sans-serif; }
                     } catch {}
                 }
                 const initialAttemptTimeoutMs = hasAlternateWisp && (method === 'GET' || method === 'HEAD')
-                    ? Math.max(1, Math.min(Math.floor(requestTimeoutMs / 2), useFastFailover ? 12000 : requestTimeoutMs))
+                    ? Math.max(1, Math.min(Math.floor(requestTimeoutMs / 2), isNavigationFetch ? 20000 : useFastFailover ? 12000 : requestTimeoutMs))
                     : requestTimeoutMs;
                 let r;
                 let transferError = null;
@@ -28370,26 +28387,31 @@ const fakeLoc = new URL(BASE);
 // __gustLoc yielded {} — SPAs (e.g. play2048's Svelte router does {...location})
 // then read pathname=undefined and crashed on undefined.split('?').
 const LOC_KEYS = ['ancestorOrigins','href','origin','protocol','host','hostname','port','pathname','search','hash','assign','reload','replace','toString'];
-const _locNavigate = (u) => {
+const _hashGo = h => {
+  const before = fakeLoc.href;
+  fakeLoc.hash = h;
+  if (fakeLoc.href !== before) _spaPush.call(history, null, '', fakeLoc.href);
+  window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: before, newURL: fakeLoc.href }));
+};
+const _locNavigate = (u, rp) => {
   if (!u || /^about:/i.test(u) || /^javascript:/i.test(u)) return;
   try {
     const _r = resolve(u);
     const du = new URL(_r);
     if (du.origin === fakeLoc.origin && du.pathname === fakeLoc.pathname && du.search === fakeLoc.search) {
       if (du.hash && du.hash !== fakeLoc.hash) {
-        fakeLoc.hash = du.hash;
-        window.dispatchEvent(new HashChangeEvent('hashchange'));
+        _hashGo(du.hash);
         return;
       }
-      parent.postMessage({ t: 'n', u: _r }, '*');
+      parent.postMessage({ t: 'n', u: _r, rp }, '*');
       return;
     }
-    parent.postMessage({ t: 'n', u: _r }, '*');
+    parent.postMessage({ t: 'n', u: _r, rp }, '*');
   } catch {
-    parent.postMessage({ t: 'n', u: resolve(u) }, '*');
+    parent.postMessage({ t: 'n', u: resolve(u), rp }, '*');
   }
 };
-const locProxy = new Proxy({}, { get(_, p) { if (p === 'href') return fakeLoc.href; if (p === 'origin') return fakeLoc.origin; if (p === 'protocol') return fakeLoc.protocol; if (p === 'host') return fakeLoc.host; if (p === 'hostname') return fakeLoc.hostname; if (p === 'port') return fakeLoc.port; if (p === 'pathname') return fakeLoc.pathname; if (p === 'search') return fakeLoc.search; if (p === 'hash') return fakeLoc.hash; if (p === 'assign' || p === 'replace') return u => _locNavigate(u); if (p === 'reload') return () => parent.postMessage({ t: 'rl' }, '*'); if (p === 'toString' || p === Symbol.toPrimitive) return () => fakeLoc.href; if (p === 'ancestorOrigins') { const _ao = []; try { if (INIT_REFERRER) _ao.push(new URL(INIT_REFERRER).origin); } catch {} _ao.item = i => _ao[i] ?? null; _ao.contains = s => _ao.includes(s); return _ao; } }, set(_, p, v) { if (p === 'href') { _locNavigate(v); return true; } if (p === 'hash') { fakeLoc.hash = v; window.dispatchEvent(new HashChangeEvent('hashchange')); return true; } if (p === 'search') { parent.postMessage({ t: 'n', u: fakeLoc.origin + fakeLoc.pathname + v + fakeLoc.hash }, '*'); return true; } return true; }, has(_, p) { return LOC_KEYS.includes(p) || p === Symbol.toPrimitive; }, ownKeys() { return LOC_KEYS.slice(); }, getOwnPropertyDescriptor(_, p) { if (typeof p === 'string' && LOC_KEYS.includes(p)) return { enumerable: true, configurable: true, value: locProxy[p] }; return undefined; } });
+const locProxy = new Proxy({}, { get(_, p) { if (p === 'href') return fakeLoc.href; if (p === 'origin') return fakeLoc.origin; if (p === 'protocol') return fakeLoc.protocol; if (p === 'host') return fakeLoc.host; if (p === 'hostname') return fakeLoc.hostname; if (p === 'port') return fakeLoc.port; if (p === 'pathname') return fakeLoc.pathname; if (p === 'search') return fakeLoc.search; if (p === 'hash') return fakeLoc.hash; if (p === 'assign') return u => _locNavigate(u); if (p === 'replace') return u => _locNavigate(u, 1); if (p === 'reload') return () => parent.postMessage({ t: 'rl' }, '*'); if (p === 'toString' || p === Symbol.toPrimitive) return () => fakeLoc.href; if (p === 'ancestorOrigins') { const _ao = []; try { if (INIT_REFERRER) _ao.push(new URL(INIT_REFERRER).origin); } catch {} _ao.item = i => _ao[i] ?? null; _ao.contains = s => _ao.includes(s); return _ao; } }, set(_, p, v) { if (p === 'href') { _locNavigate(v); return true; } if (p === 'hash') { _hashGo(v); return true; } if (p === 'search') { parent.postMessage({ t: 'n', u: fakeLoc.origin + fakeLoc.pathname + v + fakeLoc.hash }, '*'); return true; } return true; }, has(_, p) { return LOC_KEYS.includes(p) || p === Symbol.toPrimitive; }, ownKeys() { return LOC_KEYS.slice(); }, getOwnPropertyDescriptor(_, p) { if (typeof p === 'string' && LOC_KEYS.includes(p)) return { enumerable: true, configurable: true, value: locProxy[p] }; return undefined; } });
 try { Object.defineProperty(window, 'location', { value: locProxy }); } catch {}
 // __gustLoc: alias for locProxy that page JS is textually rewritten to use
 // (window.location itself is unforgeable, so GUST rewrites location references
@@ -28494,7 +28516,7 @@ try {
   const locObj = window.location;
   const locProto = Object.getPrototypeOf(locObj);
   const setHref = v => { if (!v || /^about:/i.test(v) || /^javascript:/i.test(v)) return; parent.postMessage({ t: 'n', u: resolve(v) }, '*'); };
-  const setHash = v => { fakeLoc.hash = v; window.dispatchEvent(new HashChangeEvent('hashchange')); };
+  const setHash = v => { _hashGo(v); };
   const setSearch = v => { parent.postMessage({ t: 'n', u: fakeLoc.origin + fakeLoc.pathname + v + fakeLoc.hash }, '*'); };
   const defineLoc = (target, prop, get, set) => { try { Object.defineProperty(target, prop, { get, set, configurable: true }); } catch {} };
   ['href','origin','protocol','host','hostname','port','pathname','search','hash'].forEach(p => {
@@ -28632,8 +28654,7 @@ document.addEventListener('click', e => {
     const id = href.slice(1);
     const el = document.getElementById(id);
     if (el) el.scrollIntoView();
-    fakeLoc.hash = href;
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    _hashGo(href);
     e.preventDefault();
     return;
   }
@@ -29335,7 +29356,8 @@ try {
       // 'replace' and 'reload' are used by SPAs for state management — intercepting
       // them can cause single-page apps to reload mid-initialization.
       const navType = e.navigationType;
-      if (navType === 'replace' || navType === 'reload' || navType === 'traverse') return;
+      if (navType === 'reload' || navType === 'traverse') return;
+      if (navType === 'replace' && e.destination.sameDocument !== false) return;
       // Don't intercept navigations to the exact same URL (minus hash) — these
       // are SPA hash/state updates, not real navigations. We still intercept if
       // origin+path are the same but the search string changed (e.g. new search query).
@@ -29348,7 +29370,7 @@ try {
       // nav:1 = real forward navigation (push), bypasses parent's same-page
       // guard. Without this flag, a preceding pushState 'uc' message would
       // have already updated pageUrl, making the guard treat this as no-op.
-      parent.postMessage({ t: 'n', u: resolve(dest), nav: 1 }, '*');
+      parent.postMessage({ t: 'n', u: resolve(dest), nav: 1, rp: navType === 'replace' ? 1 : 0 }, '*');
       // Then try to prevent the native navigation.
       try {
         if (e.canIntercept) {
@@ -29441,8 +29463,51 @@ function _syncFakeLoc(u) {
 }
 const origPush = History.prototype.pushState;
 const origReplace = History.prototype.replaceState;
-const _gustPushState = function(s, t, u) { if (u !== undefined && u !== null && u !== '') { _syncFakeLoc(u); if (!(window._gustAncestors || []).length) parent.postMessage({ t: 'uc', u: fakeLoc.href }, '*'); } try { return origPush.call(this, s, t, null); } catch (_) {} };
-const _gustReplaceState = function(s, t, u) { if (u !== undefined && u !== null && u !== '') { _syncFakeLoc(u); if (!(window._gustAncestors || []).length) parent.postMessage({ t: 'uc', u: fakeLoc.href }, '*'); } try { return origReplace.call(this, s, t, null); } catch (_) {} };
+const _gustPushState = function(s, t, u) { return _spaPush.call(this, s, t, u); };
+const _gustPushStateRaw = function(s, t, u) { if (u !== undefined && u !== null && u !== '') { _syncFakeLoc(u); if (!(window._gustAncestors || []).length) parent.postMessage({ t: 'uc', u: fakeLoc.href }, '*'); } try { return origPush.call(this, s, t, null); } catch (_) {} };
+const _gustReplaceState = function(s, t, u) { return _spaReplace.call(this, s, t, u); };
+const _gustReplaceStateRaw = function(s, t, u) { if (u !== undefined && u !== null && u !== '') { _syncFakeLoc(u); if (!(window._gustAncestors || []).length) parent.postMessage({ t: 'uc', u: fakeLoc.href }, '*'); } try { return origReplace.call(this, s, t, null); } catch (_) {} };
+const _spa = [fakeLoc.href], _spaKeys = new Map();
+let _spaI = 0;
+const _spaNested = () => !!(window._gustAncestors || []).length;
+const _spaKey = () => { try { return window.navigation.currentEntry.key; } catch (_) { return null; } };
+const _spaTell = added => { if (!_spaNested()) parent.postMessage({ t: 'spa', u: _spa[_spaI], i: _spaI, n: _spa.length, added, list: _spa.slice(Math.max(0, _spaI - 30), _spaI + 1).filter((u, i, a) => u !== a[i - 1]) }, '*'); };
+const _spaPush = function(s, t, u) {
+  _spaKeys.set(_spaKey(), _spaI);
+  const r = _gustPushStateRaw.call(this, s, t, u);
+  _spa.length = ++_spaI; _spa.push(fakeLoc.href); _spaKeys.set(_spaKey(), _spaI); _spaTell(1);
+  return r;
+};
+const _spaReplace = function(s, t, u) { const r = _gustReplaceStateRaw.call(this, s, t, u); _spa[_spaI] = fakeLoc.href; _spaTell(); return r; };
+const _spaGoRaw = History.prototype.go;
+let _spaWant = null;
+const _spaGo = function(n) {
+  n = n | 0;
+  if (!n) { parent.postMessage({ t: 'rl' }, '*'); return; }
+  const to = _spaI + n;
+  if (to >= 0 && to < _spa.length) { _spaWant = to; _spaGoRaw.call(history, n); return; }
+  if (!_spaNested()) parent.postMessage({ t: 'hg', n }, '*');
+};
+window.addEventListener('popstate', () => {
+  const key = _spaKey();
+  const to = key && _spaKeys.has(key) ? _spaKeys.get(key) : _spaWant;
+  _spaWant = null;
+  if (to == null || to === _spaI || !_spa[to]) return;
+  const before = fakeLoc.href;
+  _spaI = to; _syncFakeLoc(_spa[to]);
+  if (before !== fakeLoc.href && before.split('#')[0] === fakeLoc.href.split('#')[0])
+    setTimeout(() => window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: before, newURL: fakeLoc.href })));
+  if (!_spaNested()) parent.postMessage({ t: 'uc', u: fakeLoc.href }, '*');
+  _spaTell();
+}, true);
+window.addEventListener('message', e => {
+  if (e.source !== _gustTop || !e.data) return;
+  if (e.data.t === 'gust:spa-go') { e.stopImmediatePropagation(); _spaGo(e.data.n); }
+  else if (e.data.t === 'gust:spa-sync') { e.stopImmediatePropagation(); _spa[_spaI] = fakeLoc.href; _spaTell(); }
+}, true);
+for (const [name, fn] of [['go', _spaGo], ['back', () => _spaGo(-1)], ['forward', () => _spaGo(1)]]) {
+  try { History.prototype[name] = fn; } catch (_) {}
+}
 try { History.prototype.pushState = _gustPushState; } catch (_) {}
 try { History.prototype.replaceState = _gustReplaceState; } catch (_) {}
 history.pushState = _gustPushState;
@@ -30697,6 +30762,13 @@ document.addEventListener('DOMContentLoaded', _applyGustSpellcheck);
 
 ${_buildSpotifyFileBridge(baseUrl)}
 ${_buildCoBrowseBridge()}
+if (!_spaNested()) {
+  let _shownTitle = '';
+  setInterval(() => {
+    const title = document.title.trim();
+    if (title && title !== _shownTitle) parent.postMessage({ t: 'ttl', v: _shownTitle = title }, '*');
+  }, 1000);
+}
 parent.postMessage({ t: 'ready' }, '*');
 })();`;
             }
@@ -33033,7 +33105,45 @@ parent.postMessage({ t: 'ready' }, '*');
                             }
                         }
                     }
-                    go(navTarget, true, d.m, d.b, false, fromURL, navTabId, d.ct ? { contentType: d.ct, bodyB64: !!d.b64 } : null);
+                    let pushNav = true;
+                    if (d.rp) {
+                        const here = navTabId === activeTabId;
+                        const list = here ? hist : navTab?.history, at = here ? histIdx : navTab?.historyIndex;
+                        if (list && /^https?:/i.test(list[at] || '')) { list[at] = normUrl(navTarget) || navTarget; pushNav = false; }
+                    }
+                    go(navTarget, pushNav, d.m, d.b, false, fromURL, navTabId, d.ct ? { contentType: d.ct, bodyB64: !!d.b64 } : null);
+                    return;
+                }
+                if (d.t === "hg") {
+                    if (!fromPageFrame || !_msgMeta.isTopPageFrame || srcTabId !== activeTabId) return;
+                    const to = histIdx + (d.n | 0);
+                    if (to === histIdx || to < 0 || to >= hist.length) return;
+                    histIdx = to;
+                    updateNav();
+                    go(hist[histIdx], false);
+                    return;
+                }
+                if (d.t === "ttl") {
+                    const titled = tabs.find(t => t.id === srcTabId);
+                    if (!titled || !fromPageFrame || !_msgMeta.isTopPageFrame || !titled._spaLive) return;
+                    const title = String(d.v || '').slice(0, 300);
+                    if (srcTabId === activeTabId) { if (titled.title !== title) setTabTitle(title); return; }
+                    titled.title = title;
+                    const label = document.querySelector(`.tab[data-tab-id="${titled.id}"] .tab-title`);
+                    if (label) label.textContent = title;
+                    return;
+                }
+                if (d.t === "spa") {
+                    const spaTab = tabs.find(t => t.id === srcTabId);
+                    if (!spaTab || !fromPageFrame || !_msgMeta.isTopPageFrame || !spaTab._spaLive || !/^https?:/i.test(d.u || '')) return;
+                    spaTab._spa = { i: d.i | 0, n: d.n | 0, list: Array.isArray(d.list) ? d.list.filter(u => /^https?:/i.test(u)) : [] };
+                    if (srcTabId === activeTabId) {
+                        if (/^https?:/i.test(hist[histIdx] || '')) hist[histIdx] = d.u;
+                        if (d.added) hist.length = histIdx + 1;
+                        updateNav();
+                    } else if (spaTab.history && /^https?:/i.test(spaTab.history[spaTab.historyIndex] || '')) {
+                        spaTab.history[spaTab.historyIndex] = d.u;
+                    }
                     return;
                 }
                 if (d.t === "rl") {
@@ -33082,10 +33192,6 @@ parent.postMessage({ t: 'ready' }, '*');
                         urlInput.value = d.u;
                         pageUrl = d.u;
                         if (!isErrorPage) updateSecurityChip(d.u);
-                        try {
-                            const host = parsed.hostname.replace(/^www\./, "");
-                            setTabTitle(host || "Loading...");
-                        } catch { }
                         updateBookmarkButton();
                         if (typeof updatePauseSiteBtn === 'function') updatePauseSiteBtn();
                     }
@@ -33097,6 +33203,10 @@ parent.postMessage({ t: 'ready' }, '*');
                     if (!inactivePageFrame) _lastPageLoadTime = Date.now();
                     cookieChangedTabs.delete(readyTabId);
                     log("Page ready", "info");
+                    if (readyTab && fromPageFrame && _msgMeta.isTopPageFrame) {
+                        readyTab._spaLive = true;
+                        try { _sendToFrame(_replyTo, { t: 'gust:spa-sync' }, '*'); } catch { }
+                    }
                     const syncUrl = readyTab?.url || pageUrl;
                     if (syncUrl) { try { syncCookiesToFrame(new URL(syncUrl).origin); } catch { } }
                     if (readyTab?.winId && windowBridgeQueues.has(readyTab.winId)) {
@@ -33235,6 +33345,7 @@ parent.postMessage({ t: 'ready' }, '*');
                 const m = (mime || '').toLowerCase().split(';')[0].trim();
                 const ext = (url || '').split('?')[0].split('.').pop().toLowerCase();
                 
+                if ((m === 'text/html' || m === 'application/xhtml+xml') && !isRawSource(url)) return 'html';
                 if (m === 'application/pdf' || ext === 'pdf') return 'pdf';
                 if (m.startsWith('image/') || /^(png|jpe?g|gif|webp|svg|bmp|ico|avif|tiff?)$/.test(ext)) return 'image';
                 if (m.startsWith('video/') || /^(mp4|webm|ogv|mov|avi|mkv|m4v)$/.test(ext)) return 'video';
@@ -33816,6 +33927,15 @@ _VIEWER_DL_JS +
                     }
                 }
                 if (!_isRetry) resetBlockedRequestCount(initiatorTabId);
+                const navToken = (_isRetry && tabs.find(t => t.id === initiatorTabId)?._navToken) || {};
+                {
+                    const navigating = tabs.find(t => t.id === initiatorTabId);
+                    if (navigating) {
+                        const steps = navigating._spa?.i > 0 && push && initiatorTabId === activeTabId && /^https?:/i.test(hist[histIdx] || '') ? navigating._spa.list : null;
+                        if (steps?.length) { hist.splice(histIdx, 1, ...steps); histIdx += steps.length - 1; }
+                        navigating._spa = null; navigating._spaLive = false; navigating._navToken = navToken;
+                    }
+                }
                 if (!_isRetry && /^https?:/i.test(url)) cookieChangedTabs.delete(initiatorTabId);
                 if (activeTabId === initiatorTabId && !/^https?:/i.test(url)) {
                     pendingFrameLoads.delete(initiatorTabId);
@@ -34187,7 +34307,11 @@ _VIEWER_DL_JS +
                     // retained one-per-tab for nothing. That was the main RAM sink.
 
                     const docTitle = (doc.title || "").trim();
-                    if (docTitle) setTabTitle(docTitle);
+                    if (docTitle && initiatorTabId === activeTabId) setTabTitle(docTitle);
+                    else if (docTitle) {
+                        const loaded = tabs.find(t => t.id === initiatorTabId);
+                        if (loaded) { loaded.title = docTitle; renderTabs(); }
+                    }
 
                     // Remove all CSP and framing meta tags (case-insensitive).
                     // Also intercept <meta http-equiv="refresh"> to route through GUST
@@ -34215,8 +34339,13 @@ _VIEWER_DL_JS +
                                 const delayMatch = content.match(/^\s*(\d+)/);
                                 const delay = delayMatch ? (parseInt(delayMatch[1], 10) * 1000) : 0;
                                 setTimeout(() => {
-                                    try { go(new URL(refreshUrl, url).href, true); }
-                                    catch (e) { go(refreshUrl, true); }
+                                    const fwdTab = tabs.find(t => t.id === initiatorTabId);
+                                    if (!fwdTab || fwdTab._navToken !== navToken) return;
+                                    let to = refreshUrl;
+                                    try { to = new URL(refreshUrl, url).href; } catch (e) { }
+                                    const replaces = initiatorTabId === activeTabId && /^https?:/i.test(hist[histIdx] || '');
+                                    if (replaces) hist[histIdx] = to;
+                                    go(to, !replaces, "GET", null, false, null, initiatorTabId);
                                 }, Math.max(delay, 0));
                             }
                             // Plain "N" with no URL = page reload; dropping the tag suppresses it.
@@ -34961,7 +35090,7 @@ _VIEWER_DL_JS +
                     }
                     function _needsJsRewrite(text, classicScript) {
                         if (!text) return false;
-                        if (text.indexOf('location') !== -1 || text.indexOf('.top') !== -1 || text.indexOf('.parent') !== -1) return true;
+                        if (text.indexOf('location') !== -1 || text.indexOf('.top') !== -1 || text.indexOf('.parent') !== -1 || /(?:^|[^\w$.'"-])(?:top|parent)\s*(?:\??\.|\[|[!=]==?)|[!=]==?\s*(?:top|parent)\b/.test(text)) return true;
                         if (classicScript && text.indexOf('currentScript') !== -1) return true;
                         if (_GUST_DYNIMP_RE.test(text)) return true;
                         return false;
@@ -35193,7 +35322,7 @@ _VIEWER_DL_JS +
                         const code = scr.textContent;
                         if (!code) return;
                         if (t === 'module' && /\bimport\b|\bexport\b/.test(code)) return;
-                        if (code.indexOf('location') === -1 && code.indexOf('.top') === -1 && code.indexOf('.parent') === -1 && !_GUST_DYNIMP_RE.test(code)) return;
+                        if (code.indexOf('location') === -1 && code.indexOf('.top') === -1 && code.indexOf('.parent') === -1 && !/(?:^|[^\w$.'"-])(?:top|parent)\s*(?:\??\.|\[|[!=]==?)|[!=]==?\s*(?:top|parent)\b/.test(code) && !_GUST_DYNIMP_RE.test(code)) return;
                         try { scr.textContent = await rewriteJsTextAsync(code, url, false); } catch {}
                     }));
 
@@ -35557,6 +35686,22 @@ _VIEWER_DL_JS +
                     // rather than rendering an error page or spawning another retry sequence.
                     if (_isRetry) throw e;
 
+                    const navGone = () => {
+                        const t = tabs.find(t => t.id === initiatorTabId);
+                        return !t || t._navToken !== navToken || !!tabAbortControllers.get(initiatorTabId)?.signal?.aborted;
+                    };
+                    if (navGone()) return;
+                    // ask, through the same relay, whether the site's name exists at all
+                    let nameMissing = false;
+                    try {
+                        const name = new URL(url).hostname;
+                        if (/[a-z]$/i.test(name) && name.includes('.')) {
+                            const r = await queueFetchWithTimeout('https://cloudflare-dns.com/dns-query?type=A&name=' + encodeURIComponent(name), { headers: { accept: 'application/dns-json' } }, PRIORITY.js, 6000);
+                            nameMissing = JSON.parse(new TextDecoder().decode(r.buf)).Status === 3;
+                        }
+                    } catch { }
+                    if (navGone()) return;
+                    if (nameMissing) e = new Error('DNS: there is no site with this name');
                     // ── Fallback retry logic ──────────────────────────────────
                     const _fbEnabled = (() => { try { return ls.getItem('gust:fallback:enabled') !== '0'; } catch { return true; } })();
                     const _fbWisp    = (() => { try { return ls.getItem('gust:fallback:wisp') || DEFAULT_FALLBACK_WISP; } catch { return DEFAULT_FALLBACK_WISP; } })();
@@ -35577,19 +35722,19 @@ _VIEWER_DL_JS +
                     const _mainRetries = e?.isRelayBlock ? 0 : (() => { try { return parseInt(ls.getItem('gust:main:retries'), 10) || 3; } catch { return 3; } })();
                     const _primaryHost = WISP.replace(/^wss?:\/\//, '').split('/')[0];
 
-                    if (!_isRetry && _triggerMatches && !tabAbortControllers.get(initiatorTabId)?.signal?.aborted) {
+                    if (!_isRetry && !nameMissing && _triggerMatches && !navGone()) {
 
                         // ── Phase 1: retry on primary WISP ──────────────────────
                         log(`<i class="fas fa-rotate-left" style="color:var(--warn)"></i><span style="color:var(--warn)">Initial attempt failed (${_primaryHost}):</span> <span style="color:var(--tx3)">${e.message.slice(0, 55)}</span>`, 'warn');
 
                         let _mainSuccess = false;
                         for (let _mi = 0; _mi < _mainRetries; _mi++) {
-                            if (tabAbortControllers.get(initiatorTabId)?.signal?.aborted) break;
+                            if (navGone()) break;
                             try {
                                 log(`<i class="fas fa-rotate-left" style="color:var(--warn)"></i><span style="color:var(--warn)">Main retry ${_mi + 1}/${_mainRetries}</span> <span style="color:var(--tx3);font-family:var(--mono)">via ${_primaryHost}</span>`, 'warn');
                                 if (_fbDelay > 0 && _mi > 0) await new Promise(r => setTimeout(r, _fbDelay * 1000));
-                                if (tabAbortControllers.get(initiatorTabId)?.signal?.aborted) break;
-                                await go(url, false, method, body, true);
+                                if (navGone()) break;
+                                await go(url, false, method, body, true, referrerURL, initiatorTabId, navOpts);
                                 _mainSuccess = true;
                                 log(`<i class="fas fa-circle-check" style="color:var(--ok)"></i>Loaded: ${url} <span style="color:var(--tx3);font-size:11px;font-family:var(--mono)">via ${_primaryHost} (main retry ${_mi + 1}/${_mainRetries})</span>`, 'ok');
                                 break;
@@ -35603,7 +35748,7 @@ _VIEWER_DL_JS +
                             }
                         }
                         if (_mainSuccess) return;
-                        if (tabAbortControllers.get(initiatorTabId)?.signal?.aborted) return;
+                        if (navGone()) return;
 
                         // ── Phase 2: rotate through the WISP pool / fallback ─────
                         const _navHost = (() => { try { return new URL(url).hostname; } catch { return ''; } })();
@@ -35615,7 +35760,7 @@ _VIEWER_DL_JS +
                         if (_candidates.length) {
                             let _poolSuccess = false;
                             for (const _cand of _candidates) {
-                                if (tabAbortControllers.get(initiatorTabId)?.signal?.aborted) break;
+                                if (navGone()) break;
                                 const _candHost = _cand.replace(/^wss?:\/\//, '').split('/')[0];
                                 log(`<i class="fas fa-rotate-left" style="color:var(--warn)"></i><span style="color:var(--warn)">Switching WISP</span> <span style="color:var(--tx3);font-family:var(--mono)">${_candHost}</span>`, 'warn');
 
@@ -35630,12 +35775,12 @@ _VIEWER_DL_JS +
 
                                 let _candSuccess = false;
                                 for (let _ri = 0; _ri < _fbRetries; _ri++) {
-                                    if (tabAbortControllers.get(initiatorTabId)?.signal?.aborted) break;
+                                    if (navGone()) break;
                                     try {
                                         log(`<i class="fas fa-rotate-left" style="color:var(--warn)"></i><span style="color:var(--warn)">Retry ${_ri + 1}/${_fbRetries}</span> <span style="color:var(--tx3);font-family:var(--mono)">via ${_candHost}</span>${_fbDelay > 0 && _ri > 0 ? ` <span style="color:var(--tx3)">(after ${_fbDelay}s)</span>` : ''}`, 'warn');
                                         if (_fbDelay > 0 && _ri > 0) await new Promise(r => setTimeout(r, _fbDelay * 1000));
-                                        if (tabAbortControllers.get(initiatorTabId)?.signal?.aborted) break;
-                                        await go(url, false, method, body, true);
+                                        if (navGone()) break;
+                                        await go(url, false, method, body, true, referrerURL, initiatorTabId, navOpts);
                                         _candSuccess = true;
                                         WISP = _cand;
                                         _navWispGeneration++;
@@ -35666,6 +35811,14 @@ _VIEWER_DL_JS +
 
                     log("Failed: " + e.message, "err");
                     pendingFrameLoads.delete(initiatorTabId);
+                    if (navGone()) return;
+                    if (initiatorTabId !== activeTabId) {
+                        const failed = tabs.find(t => t.id === initiatorTabId);
+                        failed.title = 'Error';
+                        failed.hasError = true;
+                        renderTabs();
+                        return;
+                    }
                     progressBar.classList.add("error");
                     hideOverlay();
                     setStatus("error", "Error");
@@ -35996,6 +36149,7 @@ _VIEWER_DL_JS +
             });
 
             $("back").onclick = () => {
+                if (spaStep(-1)) { _sendToFrame(frame.contentWindow, { t: "gust:spa-go", n: -1 }, "*"); return; }
                 if (histIdx > 0) {
                     histIdx--;
                     updateNav();
@@ -36003,6 +36157,7 @@ _VIEWER_DL_JS +
                 }
             };
             $("fwd").onclick = () => {
+                if (spaStep(1)) { _sendToFrame(frame.contentWindow, { t: "gust:spa-go", n: 1 }, "*"); return; }
                 if (histIdx < hist.length - 1) {
                     histIdx++;
                     updateNav();
